@@ -109,7 +109,7 @@ Playwright (Chromium). The config starts the frontend dev server automatically (
 
 - Follow the code patterns in @.claude/rules/code-standarts.md (no comments, size limits, guard clauses, constants, enums, etc.).
 - Follow the test rules in @.claude/rules/tests.md (mandatory automated tests, 80% minimum coverage, FIRST, AAA / Given-When-Then, test pyramid, E2E in `e2e/`).
-- Follow the React rules in @.claude/rules/react.md for all code in `frontend/` (components up to 30 lines, no prop spreading, hooks, services for API access, `aria-*`, Tailwind).
+- Invoke the `react` skill (`.claude/skills/react/SKILL.md`) before writing or changing any code in `frontend/` (components up to 30 lines, no prop spreading, hooks, services for API access, `aria-*`, Tailwind, keys, typing, immutability, async states, context, error boundaries, lazy loading).
 - Follow the Java rules in @.claude/rules/java.md for all code in `backend/` (`Optional`, `Objects.isNull`/`nonNull`, records, Lombok, constants, `final`, custom exceptions).
 - Follow the Spring rules in @.claude/rules/spring.md for all code in `backend/` (constructor injection without `@Autowired`, transactions, error handling, data access).
 - Follow the Spring infrastructure rules in @.claude/rules/spring-infrastructure.md for all code in `backend/` (external integrations, configuration and secrets, observability, Spring tests).
