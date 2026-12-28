@@ -1,17 +1,17 @@
 ---
 name: commit-and-push
-description: "Commit finished work with Conventional Commits 1.0.0 messages and push it safely to the remote. Use when the user asks to commit, push, ship, send up, save or publish completed changes to the remote, including informal phrasing (\"commita isso\", \"sobe isso\", \"manda pro remoto\", \"ship it\", \"send it up\") in any language. Do not use for questions about Git, for explaining commands, or while the implementation is still in progress. If work is finished but the user has not asked to push, offer once; never push on your own."
+description: "Commit finished work with Conventional Commits 1.0.0 messages, merge the current branch into main and push safely to the remote. Use when the user asks to commit, push, ship, send up, save or publish completed changes to the remote, including informal phrasing (\"commita isso\", \"sobe isso\", \"manda pro remoto\", \"ship it\", \"send it up\") in any language. Do not use for questions about Git, for explaining commands, or while the implementation is still in progress. The executar-task and executar-qa skills call it when a task or bug fix is done, and that call counts as the request. Otherwise, if work is finished but the user has not asked to push, offer once; never push on your own."
 ---
 
 # Commit and Push
 
-Commit finished work as clean Conventional Commits and push it without risking the user's history. Run the steps in order. Stop and report whenever a step says so: a pause costs little, a bad push is hard to undo.
+Commit finished work as clean Conventional Commits on its own branch, merge that branch into `main` and push, without risking the user's history. **Always merge the current branch into `main`, then push**: in this project, task branches exist only to keep a history, so there is no pull request or review gate. Run the steps in order. Stop and report whenever a step says so: a pause costs little, a bad push is hard to undo.
 
 ## 1. Inspect
 
 Run `git status`, `git diff`, `git diff --staged`, `git branch --show-current`, `git remote -v` and `git log --oneline -10`. Untracked files appear in `git status`; read the ones you intend to commit.
 
-If there is nothing to commit, run `git log @{u}..HEAD` (or `git log origin/<branch>..HEAD`) to find unpushed commits. If there are some, go to step 8. If not, say there is nothing to do and stop.
+If there is nothing to commit, run `git log @{u}..HEAD` (or `git log origin/<branch>..HEAD`) to find unpushed commits, and `git log main..HEAD` to find unmerged ones. If there are any of either, go to step 8. If not, say there is nothing to do and stop.
 
 ## 2. Follow the repository
 
@@ -19,9 +19,9 @@ Read `CONTRIBUTING*`, `commitlint.config.*` or the `commitlint` key in `package.
 
 ## 3. Check the branch
 
-Find the default branch (`git symbolic-ref refs/remotes/origin/HEAD`, else `main`/`master`). Treat it, and any branch the repo documents as protected, as off limits: committing there bypasses review.
+Each task or bug fix has its own branch: `feature/nome_task`, or `fix/nome_bug` for a bug fix. Use lowercase, no accents, words joined by `_` (e.g. `fix/arredondamento_da_taxa`). Work that is not a bug fix uses `feature/`.
 
-If you are on one, create `<type>/<short-description>` in kebab-case (e.g. `fix/rounding-in-fee`) with `git switch -c`, unless the user explicitly asked to commit on that branch. A detached HEAD also needs a branch first.
+Never commit directly on the default branch (`git symbolic-ref refs/remotes/origin/HEAD`, else `main`/`master`): it receives work only through the merge in step 8, so the history of each task stays visible. If you are on it, or on a detached HEAD, create the branch with `git switch -c` before committing.
 
 ## 4. Check the content
 
@@ -60,15 +60,24 @@ One commit = one logical change that could be reverted alone. If the diff mixes 
 - Pass multi-line messages with several `-m` flags or a heredoc.
 - Commit without `--no-verify`. If a hook fails, fix the cause or report it; if the hook rewrote files, re-stage them and make a new commit.
 
-## 8. Push
+## 8. Merge into main
 
-Push the current branch with `git push`; if it has no upstream, use `git push -u origin <branch>`. Push only to the remote the repo already uses.
+Always do this, without asking. `<branch>` is the branch you committed on; `main` stands for the default branch.
 
-If it is rejected as non-fast-forward: `git fetch`, then `git rebase origin/<branch>` only when the commits being rebased are all yours and unpublished. Re-run the checks from step 5 after a rebase. If conflicts appear, run `git rebase --abort`, then stop and ask. If rebasing would touch published commits, stop and ask. Other rejections (permissions, protected branch, hook) are reported, not worked around.
+1. `git switch main`, then `git pull --ff-only`. If local `main` has diverged from the remote, stop and ask.
+2. `git merge --no-ff --no-commit <branch>`. `--no-ff` keeps the task visible in the history. On conflicts, run `git merge --abort`, then stop and ask.
+3. If `main` had commits that the branch did not (`git log <branch>..main`), run the checks from step 5 on the merged result. If they fail, run `git merge --abort`, then stop and report.
+4. `git commit --no-edit`, adding the attribution trailer if one is required.
 
-## 9. Report
+## 9. Push
 
-Give the branch, each commit as `<short hash> <header>`, the checks run and their result (or why they did not run), whether the push succeeded, and anything left uncommitted or deliberately excluded.
+Push `main` with `git push origin main`, then push the task branch with `git push -u origin <branch>` to keep it on the remote. Do not delete the branch. Push only to the remote the repo already uses.
+
+If `main` is rejected as non-fast-forward: `git pull --no-rebase origin main`, re-run the checks from step 5 and push again. On conflicts, run `git merge --abort`, then stop and ask. Other rejections (permissions, protected branch, hook) are reported, not worked around.
+
+## 10. Report
+
+Give the branch, each commit as `<short hash> <header>`, the merge commit on `main`, the checks run and their result (or why they did not run), whether each push succeeded, and anything left uncommitted or deliberately excluded.
 
 ## Safety rules
 
