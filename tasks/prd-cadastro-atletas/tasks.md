@@ -3,7 +3,7 @@
 ## Tarefas
 
 - [x] 1.0 Preparação do backend
-- [ ] 2.0 Domínio e persistência de atletas
+- [x] 2.0 Domínio e persistência de atletas
 - [ ] 3.0 Serviço e contratos de atletas
 - [ ] 4.0 API REST de atletas documentada
 - [ ] 5.0 Preparação do frontend

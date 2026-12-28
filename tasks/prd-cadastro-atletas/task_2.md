@@ -42,12 +42,12 @@ Desvios: nenhum.
 
 ## Subtarefas
 
-- [ ] 2.1 Criar `enums/Position` com `GOALKEEPER`, `DEFENDER`, `WINGER`, `MIDFIELDER`, `FORWARD` e `PIVOT`.
-- [ ] 2.2 Criar `persistence/AthleteEntity`, com a fábrica `register(name, position, createdAt)` e o método `update(name, position)`.
-- [ ] 2.3 Criar `db/migration/V2__create_athlete.sql` com a tabela `athlete`, a restrição `ck_athlete_position` e o índice `ix_athlete_created_at_id`.
-- [ ] 2.4 Criar `persistence/AthleteRepository` (`JpaRepository<AthleteEntity, UUID>`).
-- [ ] 2.5 Escrever os testes de persistência TI-11 e TI-12 com `@DataJpaTest` e Testcontainers.
-- [ ] 2.6 Executar `./gradlew check` em `backend/` e garantir que passa.
+- [x] 2.1 Criar `enums/Position` com `GOALKEEPER`, `DEFENDER`, `WINGER`, `MIDFIELDER`, `FORWARD` e `PIVOT`.
+- [x] 2.2 Criar `persistence/AthleteEntity`, com a fábrica `register(name, position, createdAt)` e o método `update(name, position)`.
+- [x] 2.3 Criar `db/migration/V2__create_athlete.sql` com a tabela `athlete`, a restrição `ck_athlete_position` e o índice `ix_athlete_created_at_id`.
+- [x] 2.4 Criar `persistence/AthleteRepository` (`JpaRepository<AthleteEntity, UUID>`).
+- [x] 2.5 Escrever os testes de persistência TI-11 e TI-12 com `@DataJpaTest` e Testcontainers.
+- [x] 2.6 Executar `./gradlew check` em `backend/` e garantir que passa.
 
 ## Detalhes de implementação
 
@@ -70,8 +70,8 @@ Consulte no `techspec.md`:
 
 ### Testes de integração
 
-- [ ] TI-11 — Repositório pagina 23 atletas em 10, 10 e 3, sem repetir nem omitir, inclusive com `created_at` empatado
-- [ ] TI-12 — O schema do Flyway recusa posição fora da lista inserida diretamente
+- [x] TI-11 — Repositório pagina 23 atletas em 10, 10 e 3, sem repetir nem omitir, inclusive com `created_at` empatado
+- [x] TI-12 — O schema do Flyway recusa posição fora da lista inserida diretamente
 
 ## Arquivos relevantes
 
