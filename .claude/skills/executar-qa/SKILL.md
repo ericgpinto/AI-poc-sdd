@@ -8,6 +8,12 @@ O argumento `--prd` identifica o slug da funcionalidade. Sem argumento, localize
 
 O QA só estará **APROVADO** quando todos os critérios de aceitação do PRD tiverem sido verificados e estiverem atendidos. Se encontrar bugs, corrija-os na causa raiz, crie testes de regressão e repita a validação. Para os fluxos de interface, use a ferramenta de navegador disponível no ambiente, como Playwright MCP, Vercel Agent Browser ou outra ferramenta equivalente.
 
+## Branch por bug
+
+**Cada bug é corrigido em uma branch própria**, `fix/nome_bug`, nunca direto na `main`. O relatório final e as evidências vão para a branch `feature/qa_[slug]`. Os nomes usam minúsculas, sem acentos, com `_` entre as palavras (ex.: `fix/nome_aceita_espacos`).
+
+Ao concluir cada correção e ao concluir o QA, **chame obrigatoriamente a skill `commit-and-push`** (`.claude/skills/commit-and-push/SKILL.md`), que commita na branch, faz o merge na `main` e faz o push. Essa chamada já está autorizada: não peça confirmação. As branches servem para manter o histórico do projeto e não são apagadas.
+
 ## Fluxo
 
 1. **Analisar** — leia o `CLAUDE.md`, todas as rules em `.claude/rules/`, o PRD, a TechSpec e cada arquivo de tarefa; monte um checklist com um item de verificação por critério de aceitação (`CA-*`) e associe os casos de teste correspondentes (`TU-*`, `TI-*` e `E2E-*`).
@@ -40,12 +46,14 @@ O QA só estará **APROVADO** quando todos os critérios de aceitação do PRD t
 
 7. **Corrigir os bugs encontrados** — para cada bug registrado no `qa.md`:
 
+   - antes de alterar o código, crie a branch `fix/nome_bug` a partir da `main` atualizada (`git switch main`, `git pull --ff-only`, `git switch -c fix/nome_bug`);
    - localize e corrija a causa raiz, sem mascarar o sintoma;
    - crie um teste de regressão que falhe sem a correção;
    - registre no `qa.md` o status, a correção aplicada e o teste criado;
+   - com as validações passando, chame a skill `commit-and-push` só com a correção e o teste, antes de iniciar o próximo bug (o `qa.md` e as evidências ficam para o passo 11);
    - se a correção exigir alteração do PRD, da TechSpec ou do escopo, pare e solicite uma decisão ao usuário.
 
-   **Conclua quando:** cada bug registrado no `qa.md` tiver uma correção e um teste de regressão, ou estiver explicitamente bloqueado por uma decisão do usuário.
+   **Conclua quando:** cada bug registrado no `qa.md` tiver uma correção e um teste de regressão já incorporados à `main`, ou estiver explicitamente bloqueado por uma decisão do usuário.
 
 8. **Revalidar** — repita os fluxos que falharam, execute os testes de regressão e verifique novamente os critérios de aceitação afetados. Se alguma validação falhar, volte ao passo 7.
    **Conclua quando:** todos os critérios de aceitação estiverem marcados como PASSOU, sem bugs não resolvidos.
@@ -54,3 +62,6 @@ O QA só estará **APROVADO** quando todos os critérios de aceitação do PRD t
    **Conclua quando:** o `qa.md` estiver gerado conforme o template e atualizado com os resultados finais.
 
 10. **Encerrar o ambiente** — desligue todos os serviços iniciados por esta execução, encerre os processos de forma graciosa e confirme que as portas, bancos temporários, containers e demais recursos foram liberados. Não encerre processos pertencentes a outra worktree ou ao usuário. Faça essa limpeza também se o QA for interrompido, bloqueado ou reprovado.
+
+11. **Registrar o QA** — crie a branch `feature/qa_[slug]` a partir da `main` atualizada, ou mude para ela se já existir, e chame a skill `commit-and-push` com o `qa.md` e as evidências. Faça isso mesmo que o QA termine reprovado ou bloqueado, mas não inclua correções incompletas ou com testes falhando.
+    **Conclua quando:** a skill tiver relatado os commits, o merge na `main` e o push, ou o impedimento encontrado.
