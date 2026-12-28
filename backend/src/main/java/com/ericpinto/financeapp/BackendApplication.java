@@ -1,4 +1,4 @@
-package com.ericpinto.backend;
+package com.ericpinto.financeapp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

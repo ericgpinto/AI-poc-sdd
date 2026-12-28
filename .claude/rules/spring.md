@@ -12,9 +12,9 @@ Before writing or changing code, check:
 - `backend/src/main/resources/`: existing configuration and profiles.
 - The module being changed and its neighbors: structure, naming, established conventions.
 
-Do not blindly apply generic best practices when they conflict with the project's actual context. APIs and examples must be valid for the versions in use (currently Java 17, Spring Boot 4, Spring Framework 7), and features from newer Java versions (e.g. virtual threads from Java 21) are not available.
+Do not blindly apply generic best practices when they conflict with the project's actual context. APIs and examples must be valid for the versions in use (currently Java 27, Spring Boot 4, Spring Framework 7).
 
-Some sections here and in [spring-infrastructure.md](spring-infrastructure.md) depend on libraries that may not be installed (MongoDB, Testcontainers, Actuator, Resilience4j, tracing). Check `build.gradle` first. Add a dependency only when the task needs it, and say so.
+Some sections here and in [spring-infrastructure.md](spring-infrastructure.md) depend on libraries that may not be installed (MongoDB, Actuator, Resilience4j, tracing). Check `build.gradle` first. Add a dependency only when the task needs it, and say so.
 
 ---
 

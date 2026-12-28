@@ -99,7 +99,7 @@ Prioritize unit and integration tests, following [tests.md](tests.md).
 | Module boundaries | Spring Modulith `ApplicationModules.of(...).verify()` |
 | External clients | Stubbed HTTP server, including timeout and failure paths |
 
-The current test configuration uses H2 in PostgreSQL mode, which does not reproduce PostgreSQL's locking, isolation or native SQL. Use Testcontainers when the behavior under test depends on the real database.
+Tests that need a database run against a real PostgreSQL through Testcontainers; there is no in-memory database. In `@SpringBootTest` and `@DataJpaTest` classes, import `TestcontainersConfiguration` instead of declaring a container per class.
 
 ```java
 @ExtendWith(MockitoExtension.class)
@@ -120,11 +120,8 @@ class AccountServiceTest {
 
 ```java
 @DataJpaTest
-@Testcontainers
+@Import(TestcontainersConfiguration.class)
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 class TransactionRepositoryTest {
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17-alpine");
 }
 ```
