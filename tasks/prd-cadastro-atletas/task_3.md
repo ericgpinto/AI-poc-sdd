@@ -52,12 +52,12 @@ Desvios: nenhum. A pasta `dto/` e a pasta `exception/` são permitidas pela regr
 
 ## Subtarefas
 
-- [ ] 3.1 Criar os records `AthleteRequest`, `AthleteResponse`, `AthletePageResponse` e `InvalidField` em `dto/`, documentados com `@Schema`. O construtor compacto de `AthleteRequest` apara o nome, que é validado com `@NotNull` e `@Size(min = 2, max = 100)`; a posição é validada com `@NotNull`. As mensagens são as da tabela de `InvalidField`.
-- [ ] 3.2 Criar `exception/AthleteNotFoundException`.
-- [ ] 3.3 Criar `service/AthleteMapper` (`toResponse` e `toPageResponse`).
-- [ ] 3.4 Criar `service/AthleteService` com `list`, `create`, `update` e `delete`, registrando os logs previstos na TechSpec.
-- [ ] 3.5 Escrever os testes de unidade TU-01 a TU-14.
-- [ ] 3.6 Executar `./gradlew check` em `backend/` e garantir que passa.
+- [x] 3.1 Criar os records `AthleteRequest`, `AthleteResponse`, `AthletePageResponse` e `InvalidField` em `dto/`, documentados com `@Schema`. O construtor compacto de `AthleteRequest` apara o nome, que é validado com `@NotNull` e `@Size(min = 2, max = 100)`; a posição é validada com `@NotNull`. As mensagens são as da tabela de `InvalidField`.
+- [x] 3.2 Criar `exception/AthleteNotFoundException`.
+- [x] 3.3 Criar `service/AthleteMapper` (`toResponse` e `toPageResponse`).
+- [x] 3.4 Criar `service/AthleteService` com `list`, `create`, `update` e `delete`, registrando os logs previstos na TechSpec.
+- [x] 3.5 Escrever os testes de unidade TU-01 a TU-14.
+- [x] 3.6 Executar `./gradlew check` em `backend/` e garantir que passa.
 
 ## Detalhes de implementação
 
@@ -93,20 +93,20 @@ A mensagem "Escolha uma das posições da lista." para valores fora do enum não
 
 ### Testes de unidade
 
-- [ ] TU-01 — `AthleteRequest` remove espaços das extremidades do nome
-- [ ] TU-02 — Validação de `AthleteRequest` rejeita nome ausente, vazio, só com espaços, com 1 ou com 101 caracteres
-- [ ] TU-03 — Validação de `AthleteRequest` aceita nomes com 2 e com 100 caracteres
-- [ ] TU-04 — Validação de `AthleteRequest` rejeita posição ausente
-- [ ] TU-05 — `AthleteService.create` grava nome aparado, posição e `createdAt` do relógio
-- [ ] TU-06 — `AthleteService.update` altera nome e posição e preserva `createdAt`
-- [ ] TU-07 — `AthleteService.update` com id inexistente lança `AthleteNotFoundException`
-- [ ] TU-08 — `AthleteService.delete` exclui atleta existente
-- [ ] TU-09 — `AthleteService.delete` com id inexistente lança `AthleteNotFoundException`
-- [ ] TU-10 — `AthleteService.list` pede 10 itens ordenados por `createdAt` e `id` decrescentes
-- [ ] TU-11 — `AthleteService.list` com página além da última devolve a última página
-- [ ] TU-12 — `AthleteService.list` sem atletas devolve página vazia sem nova consulta
-- [ ] TU-13 — `AthleteMapper` converte `createdAt` para o dia de Brasília
-- [ ] TU-14 — `AthleteMapper` converte `Page` em `AthletePageResponse`
+- [x] TU-01 — `AthleteRequest` remove espaços das extremidades do nome
+- [x] TU-02 — Validação de `AthleteRequest` rejeita nome ausente, vazio, só com espaços, com 1 ou com 101 caracteres
+- [x] TU-03 — Validação de `AthleteRequest` aceita nomes com 2 e com 100 caracteres
+- [x] TU-04 — Validação de `AthleteRequest` rejeita posição ausente
+- [x] TU-05 — `AthleteService.create` grava nome aparado, posição e `createdAt` do relógio
+- [x] TU-06 — `AthleteService.update` altera nome e posição e preserva `createdAt`
+- [x] TU-07 — `AthleteService.update` com id inexistente lança `AthleteNotFoundException`
+- [x] TU-08 — `AthleteService.delete` exclui atleta existente
+- [x] TU-09 — `AthleteService.delete` com id inexistente lança `AthleteNotFoundException`
+- [x] TU-10 — `AthleteService.list` pede 10 itens ordenados por `createdAt` e `id` decrescentes
+- [x] TU-11 — `AthleteService.list` com página além da última devolve a última página
+- [x] TU-12 — `AthleteService.list` sem atletas devolve página vazia sem nova consulta
+- [x] TU-13 — `AthleteMapper` converte `createdAt` para o dia de Brasília
+- [x] TU-14 — `AthleteMapper` converte `Page` em `AthletePageResponse`
 
 ## Arquivos relevantes
 
