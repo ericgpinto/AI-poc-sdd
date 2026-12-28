@@ -8,21 +8,23 @@ Each folder is built, run and tested **from inside its own directory** (`cd back
 
 ## Backend (`backend/`)
 
-**Role:** REST API, business logic, persistence and AI features. It is the only layer that talks to the database and to the Anthropic API. The frontend consumes it under the `/api` prefix.
+**Role:** REST API, business logic, persistence and AI features (none yet). It is the only layer that talks to the database and, once AI features exist, to the Anthropic API. The frontend consumes it under the `/api` prefix.
 
 **Stack**
-- Java 17 (Gradle toolchain), Gradle wrapper 9.9.4 (Groovy DSL)
-- Spring Boot 4.2.0 (`spring-boot-starter-webmvc`, `spring-boot-starter-data-jpa`)
-- Spring Modulith 2.2.0-M1 (modular monolith; `-starter-core`, `-starter-jpa`, `-starter-test`)
-- Spring AI 2.1.0 with the Anthropic starter (`spring-ai-starter-model-anthropic`)
-- PostgreSQL (runtime driver), Lombok, Spring Boot DevTools
-- Tests: JUnit Platform via `spring-boot-starter-*-test`
+- Java 27 (Gradle toolchain), Gradle wrapper 9.9.4 (Groovy DSL)
+- Spring Boot 4.2.1 (`spring-boot-starter-webmvc`, `spring-boot-starter-data-jpa`, `spring-boot-starter-validation`)
+- Spring Modulith 2.2.0 (modular monolith; `-starter-core`, `-starter-jpa`, `-starter-test`)
+- PostgreSQL 18 with Flyway migrations (Hibernate only validates the schema), Lombok, Spring Boot DevTools
+- API documentation: springdoc-openapi 3.3.1 (Swagger UI at `/swagger-ui.html`, spec at `/v3/api-docs`, both disabled in the `prod` profile)
+- Tests: JUnit Platform via `spring-boot-starter-*-test`, Testcontainers (PostgreSQL), JaCoCo 0.8.16
+- Spring AI is not in the build yet
 
 **Runs on:** `http://localhost:8080` (Spring Boot default; no `server.port` override).
 
-**Not configured yet** (the app will not fully start until these exist in `application.yaml` or env vars):
-- PostgreSQL datasource (`spring.datasource.url/username/password`) — the driver is on the classpath but no connection is defined
-- Anthropic API key (`spring.ai.anthropic.api-key`, or env `SPRING_AI_ANTHROPIC_API_KEY`) — never hardcode or commit it
+**Requirements**
+- Docker accessible to your user: `bootRun` starts PostgreSQL from `compose.yaml` (`spring-boot-docker-compose`, which also provides the dev datasource) and the tests use Testcontainers
+- JDK 27 installed where Gradle can detect it
+- Outside dev, set the datasource through `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`; never hardcode or commit credentials or API keys
 
 **Commands** (run in `backend/`; use the wrapper `./gradlew`, not a system Gradle)
 
@@ -93,7 +95,7 @@ Playwright (Chromium). The config starts the frontend dev server automatically (
 
 ## Running the whole project
 
-1. Start PostgreSQL and set the datasource + Anthropic key for the backend (see "Not configured yet").
+1. Make sure Docker is running (the backend starts PostgreSQL through Docker Compose).
 2. Terminal 1: `cd backend && ./gradlew bootRun` → API on `:8080`
 3. Terminal 2: `cd frontend && npm install && npm run dev` → UI on `:5173`
 4. Open `http://localhost:5173`.
@@ -103,7 +105,7 @@ Playwright (Chromium). The config starts the frontend dev server automatically (
 | Frontend (Vite dev) | 5173 |
 | Frontend (Vite preview) | 4173 |
 | Backend (Spring Boot) | 8080 |
-| PostgreSQL | 5432 (default; not yet defined in the repo) |
+| PostgreSQL | 5432 in the container; Docker Compose picks a random host port |
 
 ## Conventions for Claude
 
