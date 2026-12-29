@@ -28,6 +28,13 @@ class AthleteRequestTest {
         assertThat(requestNamed("  Ana Lima  ").name()).isEqualTo("Ana Lima");
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"\u00a0", "\u2007", "\u202f", "\ufeff", "\u3000", "\t"})
+    void givenOuterUnicodeSpaces_whenCreated_thenTheyAreRemoved(final String space) {
+        assertThat(requestNamed(space + "Ana Lima" + space).name()).isEqualTo("Ana Lima");
+        assertThat(requestNamed(space + space).name()).isEmpty();
+    }
+
     @Test
     void givenNullName_whenCreated_thenItStaysNull() {
         assertThat(requestNamed(null).name()).isNull();

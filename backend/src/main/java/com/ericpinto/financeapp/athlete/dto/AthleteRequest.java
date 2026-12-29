@@ -28,6 +28,6 @@ public record AthleteRequest(
     static final String POSITION_REQUIRED_MESSAGE = "Escolha a posição do atleta.";
 
     public AthleteRequest {
-        name = Objects.isNull(name) ? null : name.strip();
+        name = Objects.isNull(name) ? null : EdgeSpaces.strip(name);
     }
 }
