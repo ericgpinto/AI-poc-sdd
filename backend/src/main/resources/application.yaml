@@ -1,6 +1,15 @@
 spring:
   application:
     name: backend
+  jackson:
+    datatype:
+      enum:
+        fail-on-numbers-for-enums: true
+  mvc:
+    log-resolved-exception: false
+  datasource:
+    hikari:
+      connection-timeout: 5000
   jpa:
     open-in-view: false
     hibernate:
@@ -11,5 +20,6 @@ spring:
           time_zone: UTC
 
 springdoc:
+  override-with-generic-response: false
   swagger-ui:
     path: /swagger-ui.html
