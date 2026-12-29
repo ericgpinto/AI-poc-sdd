@@ -26,7 +26,7 @@ public class AthleteRequestExceptionHandler {
             final MethodArgumentNotValidException exception, final HttpServletRequest request) {
         final List<InvalidField> fields = exception.getBindingResult().getFieldErrors().stream()
                 .map(error -> new InvalidField(error.getField(), error.getDefaultMessage()))
-                .sorted(Comparator.comparing(InvalidField::field))
+                .sorted(Comparator.comparing(InvalidField::field).thenComparing(InvalidField::message))
                 .toList();
         return refuse(fields, request);
     }

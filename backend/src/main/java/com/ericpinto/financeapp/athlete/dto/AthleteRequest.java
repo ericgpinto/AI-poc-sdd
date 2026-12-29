@@ -3,6 +3,7 @@ package com.ericpinto.financeapp.athlete.dto;
 import com.ericpinto.financeapp.athlete.enums.Position;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.util.Objects;
 
@@ -12,6 +13,7 @@ public record AthleteRequest(
         @NotNull(message = AthleteRequest.NAME_REQUIRED_MESSAGE)
         @Size(min = AthleteRequest.MIN_NAME_LENGTH, max = AthleteRequest.MAX_NAME_LENGTH,
                 message = AthleteRequest.NAME_LENGTH_MESSAGE)
+        @Pattern(regexp = AthleteRequest.STORABLE_TEXT, message = AthleteRequest.NAME_CHARACTERS_MESSAGE)
         String name,
         @Schema(description = AthleteRequest.POSITION_DESCRIPTION, example = AthleteRequest.POSITION_EXAMPLE)
         @NotNull(message = AthleteRequest.POSITION_REQUIRED_MESSAGE)
@@ -25,6 +27,9 @@ public record AthleteRequest(
     static final int MAX_NAME_LENGTH = 100;
     static final String NAME_REQUIRED_MESSAGE = "Informe o nome do atleta.";
     static final String NAME_LENGTH_MESSAGE = "Informe um nome com 2 a 100 caracteres.";
+    static final String NAME_CHARACTERS_MESSAGE = "Informe um nome sem caracteres inválidos.";
+    // Matches text without the NUL character and without unpaired surrogates, which the database cannot store
+    static final String STORABLE_TEXT = "[^\\x00\\p{Cs}]*";
     static final String POSITION_REQUIRED_MESSAGE = "Escolha a posição do atleta.";
 
     public AthleteRequest {
