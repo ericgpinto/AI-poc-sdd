@@ -46,14 +46,14 @@ Desvios: apenas os das skills, descritos acima.
 
 ## Subtarefas
 
-- [ ] 8.1 Criar `ModalDialog` sobre o `<dialog>` nativo (`showModal()` ao montar, `onCancel` chamando `onClose` e `aria-labelledby` com `useId`).
-- [ ] 8.2 Criar `useAthleteDialogs`, com o estado `DialogState` (cadastro, edição e exclusão), o gatilho guardado e o foco devolvido ao fechar.
-- [ ] 8.3 Criar `useAthleteForm`, `AthleteNameField`, `AthletePositionField`, `AthleteFormActions` e `AthleteFormDialog`.
-- [ ] 8.4 Criar `useSaveAthlete`, que traduz `AthleteApiError` em `SaveResult`.
-- [ ] 8.5 Criar `useStatusMessage` e `StatusMessage`.
-- [ ] 8.6 Criar `useAthletesScreen` com as reações de cadastro e edição, e atualizar a `AthletesView` para renderizar o diálogo de formulário e o `StatusMessage` e ligar "Novo atleta", "Cadastrar primeiro atleta" e "Editar {nome}".
-- [ ] 8.7 Escrever os testes TU-26, TU-29 a TU-31, TI-24 a TI-28 e o cenário de edição do TI-29.
-- [ ] 8.8 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm test` em `e2e/`, garantindo que tudo passa.
+- [x] 8.1 Criar `ModalDialog` sobre o `<dialog>` nativo (`showModal()` ao montar, `onCancel` chamando `onClose` e `aria-labelledby` com `useId`).
+- [x] 8.2 Criar `useAthleteDialogs`, com o estado `DialogState` (cadastro, edição e exclusão), o gatilho guardado e o foco devolvido ao fechar.
+- [x] 8.3 Criar `useAthleteForm`, `AthleteNameField`, `AthletePositionField`, `AthleteFormActions` e `AthleteFormDialog`.
+- [x] 8.4 Criar `useSaveAthlete`, que traduz `AthleteApiError` em `SaveResult`.
+- [x] 8.5 Criar `useStatusMessage` e `StatusMessage`.
+- [x] 8.6 Criar `useAthletesScreen` com as reações de cadastro e edição, e atualizar a `AthletesView` para renderizar o diálogo de formulário e o `StatusMessage` e ligar "Novo atleta", "Cadastrar primeiro atleta" e "Editar {nome}".
+- [x] 8.7 Escrever os testes TU-26, TU-29 a TU-31, TI-24 a TI-28 e o cenário de edição do TI-29.
+- [x] 8.8 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm test` em `e2e/`, garantindo que tudo passa.
 
 ## Detalhes de implementação
 
@@ -84,19 +84,19 @@ Consulte no `techspec.md`:
 
 ### Testes de unidade
 
-- [ ] TU-26 — `useAthleteForm` não envia com dados inválidos, desabilita durante o envio e mantém os valores em caso de falha
-- [ ] TU-29 — `StatusMessage` anuncia sucesso em `role="status"` e erro em `role="alert"`, e some após o tempo definido
-- [ ] TU-30 — `AthleteFormDialog` em edição vem preenchido e não tem campo de data
-- [ ] TU-31 — `ModalDialog` fecha com Esc e devolve o foco ao gatilho
+- [x] TU-26 — `useAthleteForm` não envia com dados inválidos, desabilita durante o envio e mantém os valores em caso de falha
+- [x] TU-29 — `StatusMessage` anuncia sucesso em `role="status"` e erro em `role="alert"`, e some após o tempo definido
+- [x] TU-30 — `AthleteFormDialog` em edição vem preenchido e não tem campo de data
+- [x] TU-31 — `ModalDialog` fecha com Esc e devolve o foco ao gatilho
 
 ### Testes de integração
 
-- [ ] TI-24 — Cadastro com sucesso volta para a página 1
-- [ ] TI-25 — Cadastro com dados inválidos não chama o serviço
-- [ ] TI-26 — Cadastro com servidor indisponível mantém o formulário
-- [ ] TI-27 — Edição salva na página 2 permanece na página 2
-- [ ] TI-28 — Edição cancelada não altera nada
-- [ ] TI-29 — "Não encontrado" ao editar ou excluir atualiza a listagem (cenário de edição; o de exclusão fica na tarefa 9.0)
+- [x] TI-24 — Cadastro com sucesso volta para a página 1
+- [x] TI-25 — Cadastro com dados inválidos não chama o serviço
+- [x] TI-26 — Cadastro com servidor indisponível mantém o formulário
+- [x] TI-27 — Edição salva na página 2 permanece na página 2
+- [x] TI-28 — Edição cancelada não altera nada
+- [x] TI-29 — "Não encontrado" ao editar ou excluir atualiza a listagem (cenário de edição; o de exclusão fica na tarefa 9.0)
 
 ## Arquivos relevantes
 

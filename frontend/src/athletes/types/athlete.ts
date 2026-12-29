@@ -46,3 +46,14 @@ export interface AthleteActions {
   onEdit: (athlete: Athlete, trigger: HTMLElement) => void;
   onDelete: (athlete: Athlete, trigger: HTMLElement) => void;
 }
+
+export type SaveResult =
+  | { outcome: "saved"; athlete: Athlete }
+  | { outcome: "invalid"; fieldErrors: AthleteFieldErrors }
+  | { outcome: "not-found" }
+  | { outcome: "unavailable" };
+
+export interface StatusMessageState {
+  kind: "success" | "error";
+  text: string;
+}

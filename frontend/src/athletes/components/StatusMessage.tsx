@@ -1,0 +1,27 @@
+import type { StatusMessageState } from "@/athletes/types/athlete";
+
+const REGION_CLASSES =
+  "w-full max-w-md rounded-lg border px-4 py-3 text-sm font-medium shadow-lg empty:sr-only";
+
+interface StatusMessageProps {
+  message: StatusMessageState | null;
+}
+
+export function StatusMessage({ message }: StatusMessageProps) {
+  return (
+    <div className="pointer-events-none fixed inset-x-4 bottom-4 flex flex-col items-center">
+      <p
+        role="status"
+        className={`${REGION_CLASSES} border-emerald-300 bg-emerald-50 text-emerald-900`}
+      >
+        {message?.kind === "success" ? message.text : null}
+      </p>
+      <p
+        role="alert"
+        className={`${REGION_CLASSES} border-red-300 bg-red-50 text-red-900`}
+      >
+        {message?.kind === "error" ? message.text : null}
+      </p>
+    </div>
+  );
+}

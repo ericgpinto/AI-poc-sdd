@@ -30,6 +30,11 @@ export const ATHLETE_MESSAGES = {
     "Atleta não encontrado. Ele pode ter sido excluído; a listagem foi atualizada.",
   deleteTitle: "Excluir atleta?",
   cancel: "Cancelar",
+  save: "Salvar",
+  editTitle: "Editar atleta",
+  nameLabel: "Nome",
+  positionLabel: "Posição",
+  positionPlaceholder: "Selecione a posição",
   confirmDelete: "Excluir atleta",
 } as const;
 
