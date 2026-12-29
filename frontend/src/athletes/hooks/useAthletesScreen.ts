@@ -4,8 +4,7 @@ import { useDeleteReactions } from "@/athletes/hooks/useDeleteReactions";
 import { usePageParam } from "@/athletes/hooks/usePageParam";
 import { useSaveReactions } from "@/athletes/hooks/useSaveReactions";
 import { useStatusMessage } from "@/athletes/hooks/useStatusMessage";
-
-const FIRST_PAGE_NUMBER = 1;
+import { FIRST_PAGE_NUMBER } from "@/athletes/lib/pagination";
 
 export function useAthletesScreen() {
   const { pageNumber, setPageNumber } = usePageParam();

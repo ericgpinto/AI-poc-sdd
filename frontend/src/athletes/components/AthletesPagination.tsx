@@ -5,6 +5,7 @@ import {
 } from "@/athletes/lib/athleteMessages";
 import { PageButton } from "@/athletes/components/PageButton";
 import { usePaginationFocus } from "@/athletes/hooks/usePaginationFocus";
+import { FIRST_PAGE_NUMBER } from "@/athletes/lib/pagination";
 import type { AthletePage } from "@/athletes/types/athlete";
 
 const NAV_CLASSES = "flex flex-wrap items-center justify-between gap-3 text-sm";
@@ -25,7 +26,7 @@ export function AthletesPagination(props: AthletesPaginationProps) {
         <PageButton
           ref={previousRef}
           label={ATHLETE_MESSAGES.previousPage}
-          disabled={pageNumber <= 1}
+          disabled={pageNumber <= FIRST_PAGE_NUMBER}
           onClick={() => onPageChange(pageNumber - 1)}
         />
         <span aria-current="page" aria-live="polite" className="tabular-nums">

@@ -1,12 +1,12 @@
 package com.ericpinto.financeapp.athlete.dto;
 
+import com.ericpinto.financeapp.athlete.enums.AthleteField;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description = InvalidField.DESCRIPTION)
 public record InvalidField(
-        @Schema(description = InvalidField.FIELD_DESCRIPTION, example = InvalidField.FIELD_EXAMPLE,
-                allowableValues = {"name", "position"})
-        String field,
+        @Schema(description = InvalidField.FIELD_DESCRIPTION, example = InvalidField.FIELD_EXAMPLE)
+        AthleteField field,
         @Schema(description = InvalidField.MESSAGE_DESCRIPTION, example = InvalidField.MESSAGE_EXAMPLE)
         String message) {
     static final String DESCRIPTION = "Campo recusado pela validação";
