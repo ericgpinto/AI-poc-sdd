@@ -44,3 +44,15 @@ test("given a save in progress, when Esc is pressed repeatedly, then the form st
   server.fail();
   await expect(form.dialog.getByRole("alert")).toBeVisible();
 });
+
+test("given a save from the button, when it fails, then the focus stays in the form", async ({
+  page,
+}) => {
+  const server = await holdRegistration(page);
+  const form = await submitRegistration(page);
+  await expect(form.save).toBeDisabled();
+  await nextFrame(page);
+  server.fail();
+  await expect(form.dialog.getByRole("alert")).toBeVisible();
+  await expect(form.save).toBeFocused();
+});
