@@ -1,0 +1,8 @@
+NBSP x2            400 created=0 {"detail":"Corrija os campos indicados e tente novamente.","instance":"/api/athletes","status":400,"title":"Dados inválidos","type":"about:blank","errors":[{"field":"name","message":"Informe um nome c
+NBSP+A             400 created=0 {"detail":"Corrija os campos indicados e tente novamente.","instance":"/api/athletes","status":400,"title":"Dados inválidos","type":"about:blank","errors":[{"field":"name","message":"Informe um nome c
+figure space       400 created=0 {"detail":"Corrija os campos indicados e tente novamente.","instance":"/api/athletes","status":400,"title":"Dados inválidos","type":"about:blank","errors":[{"field":"name","message":"Informe um nome c
+BOM                400 created=0 {"detail":"Corrija os campos indicados e tente novamente.","instance":"/api/athletes","status":400,"title":"Dados inválidos","type":"about:blank","errors":[{"field":"name","message":"Informe um nome c
+NUL                400 created=0 {"detail":"Corrija os campos indicados e tente novamente.","instance":"/api/athletes","status":400,"title":"Dados inválidos","type":"about:blank","errors":[{"field":"name","message":"Informe um nome s
+surrogate solto    400 created=0 {"detail":"Corrija os campos indicados e tente novamente.","instance":"/api/athletes","status":400,"title":"Dados inválidos","type":"about:blank","errors":[{"field":"name","message":"Informe um nome s
+PUT NBSP x2 400 4361726c6f7320536f757a61 MIDFIELDER
+PUT NUL 400 4361726c6f7320536f757a61 MIDFIELDER

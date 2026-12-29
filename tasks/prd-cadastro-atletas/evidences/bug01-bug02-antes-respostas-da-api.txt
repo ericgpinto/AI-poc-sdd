@@ -1,0 +1,8 @@
+NBSP x2            201 created=1 {"id":"6c7aec05-3dcc-46a9-b33f-642c71a2c810","name":"  ","position":"PIVOT","registeredOn":"2026-12-28"}
+NBSP+A             201 created=1 {"id":"5ada186c-9bf9-43b1-b117-d31aa3c641d5","name":" A ","position":"PIVOT","registeredOn":"2026-12-28"}
+figure space       201 created=1 {"id":"e1d01674-9f5a-4a84-931b-c4f2dcbc9ec6","name":"  ","position":"PIVOT","registeredOn":"2026-12-28"}
+BOM                201 created=1 {"id":"2936c56c-69df-40c6-a6df-0c313c7e8d34","name":"﻿﻿","position":"PIVOT","registeredOn":"2026-12-28"}
+NUL                500 created=0 {"timestamp":"2026-12-29T02:15:36.669Z","status":500,"error":"Internal Server Error","path":"/api/athletes"}
+surrogate solto    201 created=1 {"id":"ac019771-7ad3-4dc8-83a2-3c03ef4956c2","name":"Ana\uD800Lima","position":"PIVOT","registeredOn":"2026-12-28"}
+PUT NBSP x2 200 c2a0c2a0 PIVOT
+PUT NUL 500 c2a0c2a0 PIVOT

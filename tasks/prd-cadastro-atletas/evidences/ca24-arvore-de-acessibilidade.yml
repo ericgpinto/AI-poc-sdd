@@ -1,0 +1,88 @@
+- main:
+  - heading "Atletas" [level=1]
+  - button "Novo atleta"
+  - table "Atletas":
+    - rowgroup:
+      - row "Nome Posição Data de cadastro Ações":
+        - columnheader "Nome"
+        - columnheader "Posição"
+        - columnheader "Data de cadastro"
+        - columnheader "Ações"
+    - rowgroup:
+      - row "Ana Lima Goleiro 28/12/2026 Editar Ana Lima Excluir Ana Lima":
+        - cell "Ana Lima"
+        - cell "Goleiro"
+        - cell "28/12/2026"
+        - cell "Editar Ana Lima Excluir Ana Lima":
+          - button "Editar Ana Lima": Editar
+          - button "Excluir Ana Lima": Excluir
+      - row "Atleta 12 Meia 13/01/2026 Editar Atleta 12 Excluir Atleta 12":
+        - cell "Atleta 12"
+        - cell "Meia"
+        - cell "13/01/2026"
+        - cell "Editar Atleta 12 Excluir Atleta 12":
+          - button "Editar Atleta 12": Editar
+          - button "Excluir Atleta 12": Excluir
+      - row "Atleta 11 Meia 12/01/2026 Editar Atleta 11 Excluir Atleta 11":
+        - cell "Atleta 11"
+        - cell "Meia"
+        - cell "12/01/2026"
+        - cell "Editar Atleta 11 Excluir Atleta 11":
+          - button "Editar Atleta 11": Editar
+          - button "Excluir Atleta 11": Excluir
+      - row "Atleta 10 Meia 11/01/2026 Editar Atleta 10 Excluir Atleta 10":
+        - cell "Atleta 10"
+        - cell "Meia"
+        - cell "11/01/2026"
+        - cell "Editar Atleta 10 Excluir Atleta 10":
+          - button "Editar Atleta 10": Editar
+          - button "Excluir Atleta 10": Excluir
+      - row "Atleta 09 Meia 10/01/2026 Editar Atleta 09 Excluir Atleta 09":
+        - cell "Atleta 09"
+        - cell "Meia"
+        - cell "10/01/2026"
+        - cell "Editar Atleta 09 Excluir Atleta 09":
+          - button "Editar Atleta 09": Editar
+          - button "Excluir Atleta 09": Excluir
+      - row "Atleta 08 Meia 09/01/2026 Editar Atleta 08 Excluir Atleta 08":
+        - cell "Atleta 08"
+        - cell "Meia"
+        - cell "09/01/2026"
+        - cell "Editar Atleta 08 Excluir Atleta 08":
+          - button "Editar Atleta 08": Editar
+          - button "Excluir Atleta 08": Excluir
+      - row "Atleta 07 Meia 08/01/2026 Editar Atleta 07 Excluir Atleta 07":
+        - cell "Atleta 07"
+        - cell "Meia"
+        - cell "08/01/2026"
+        - cell "Editar Atleta 07 Excluir Atleta 07":
+          - button "Editar Atleta 07": Editar
+          - button "Excluir Atleta 07": Excluir
+      - row "Atleta 06 Meia 07/01/2026 Editar Atleta 06 Excluir Atleta 06":
+        - cell "Atleta 06"
+        - cell "Meia"
+        - cell "07/01/2026"
+        - cell "Editar Atleta 06 Excluir Atleta 06":
+          - button "Editar Atleta 06": Editar
+          - button "Excluir Atleta 06": Excluir
+      - row "Atleta 05 Meia 06/01/2026 Editar Atleta 05 Excluir Atleta 05":
+        - cell "Atleta 05"
+        - cell "Meia"
+        - cell "06/01/2026"
+        - cell "Editar Atleta 05 Excluir Atleta 05":
+          - button "Editar Atleta 05": Editar
+          - button "Excluir Atleta 05": Excluir
+      - row "Atleta 04 Meia 05/01/2026 Editar Atleta 04 Excluir Atleta 04":
+        - cell "Atleta 04"
+        - cell "Meia"
+        - cell "05/01/2026"
+        - cell "Editar Atleta 04 Excluir Atleta 04":
+          - button "Editar Atleta 04": Editar
+          - button "Excluir Atleta 04": Excluir
+  - navigation "Paginação de atletas":
+    - paragraph: 13 atletas
+    - button "Anterior" [disabled]
+    - text: Página 1 de 2
+    - button "Próxima"
+  - status
+  - alert
