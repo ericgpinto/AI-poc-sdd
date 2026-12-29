@@ -1,0 +1,43 @@
+export type Position =
+  "GOALKEEPER" | "DEFENDER" | "WINGER" | "MIDFIELDER" | "FORWARD" | "PIVOT";
+
+export interface Athlete {
+  id: string;
+  name: string;
+  position: Position;
+  registeredOn: string;
+}
+
+export interface AthletePage {
+  content: Athlete[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+}
+
+export interface AthleteInput {
+  name: string;
+  position: Position;
+}
+
+export interface AthleteFormValues {
+  name: string;
+  position: Position | "";
+}
+
+export interface AthleteFieldErrors {
+  name?: string;
+  position?: string;
+}
+
+export type AthletesPageState =
+  | { status: "loading" }
+  | { status: "error" }
+  | { status: "success"; page: AthletePage; isRefreshing: boolean };
+
+export type DialogState =
+  | { kind: "closed" }
+  | { kind: "create" }
+  | { kind: "edit"; athlete: Athlete }
+  | { kind: "delete"; athlete: Athlete };
