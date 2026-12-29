@@ -43,13 +43,13 @@ Desvio justificado: a pasta `lib/` do módulo não aparece na lista do `folder-s
 
 ## Subtarefas
 
-- [ ] 6.1 Criar `types/athlete.ts` com `Position`, `Athlete`, `AthletePage`, `AthleteInput`, `AthleteFieldErrors`, `AthletesPageState` e `DialogState`.
-- [ ] 6.2 Criar `lib/positions.ts`, `lib/athleteValidation.ts`, `lib/formatRegistrationDate.ts` e `lib/athleteMessages.ts`.
-- [ ] 6.3 Criar `services/athleteGuards.ts` e `services/athletesService.ts` (`list`, `create`, `update`, `remove` e `AthleteApiError`).
-- [ ] 6.4 Criar `hooks/usePageParam.ts`.
-- [ ] 6.5 Criar `hooks/useAthletesPage.ts`, com `AbortController`, `reload()`, `isRefreshing` e sincronização da página ajustada pelo servidor.
-- [ ] 6.6 Escrever os testes TU-15 a TU-19 e TU-22 a TU-25 em `src/athletes/test/`.
-- [ ] 6.7 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e garantir que passa.
+- [x] 6.1 Criar `types/athlete.ts` com `Position`, `Athlete`, `AthletePage`, `AthleteInput`, `AthleteFieldErrors`, `AthletesPageState` e `DialogState`.
+- [x] 6.2 Criar `lib/positions.ts`, `lib/athleteValidation.ts`, `lib/formatRegistrationDate.ts` e `lib/athleteMessages.ts`.
+- [x] 6.3 Criar `services/athleteGuards.ts` e `services/athletesService.ts` (`list`, `create`, `update`, `remove` e `AthleteApiError`).
+- [x] 6.4 Criar `hooks/usePageParam.ts`.
+- [x] 6.5 Criar `hooks/useAthletesPage.ts`, com `AbortController`, `reload()`, `isRefreshing` e sincronização da página ajustada pelo servidor.
+- [x] 6.6 Escrever os testes TU-15 a TU-19 e TU-22 a TU-25 em `src/athletes/test/`.
+- [x] 6.7 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e garantir que passa.
 
 ## Detalhes de implementação
 
@@ -84,15 +84,15 @@ Consulte no `techspec.md`:
 
 ### Testes de unidade
 
-- [ ] TU-15 — `validateAthleteInput` rejeita nome vazio, só com espaços, com 1 e com 101 caracteres
-- [ ] TU-16 — `validateAthleteInput` aceita 2 e 100 caracteres após aparar
-- [ ] TU-17 — `validateAthleteInput` exige posição
-- [ ] TU-18 — `formatRegistrationDate` formata `AAAA-MM-DD` como `dd/mm/aaaa`
-- [ ] TU-19 — `POSITION_OPTIONS` lista as 6 posições na ordem do PRD com rótulos PT-BR
-- [ ] TU-22 — `athletesService` monta as requisições de `list`, `create`, `update` e `remove`
-- [ ] TU-23 — `athletesService` traduz 404, 400 com `errors` e 5xx/rede em `AthleteApiError`
-- [ ] TU-24 — `usePageParam` lê `?pagina=`, trata valor inválido como 1 e grava a nova página
-- [ ] TU-25 — `useAthletesPage` passa de carregando para sucesso, de erro para sucesso via `reload` e sincroniza a página ajustada pelo servidor
+- [x] TU-15 — `validateAthleteInput` rejeita nome vazio, só com espaços, com 1 e com 101 caracteres
+- [x] TU-16 — `validateAthleteInput` aceita 2 e 100 caracteres após aparar
+- [x] TU-17 — `validateAthleteInput` exige posição
+- [x] TU-18 — `formatRegistrationDate` formata `AAAA-MM-DD` como `dd/mm/aaaa`
+- [x] TU-19 — `POSITION_OPTIONS` lista as 6 posições na ordem do PRD com rótulos PT-BR
+- [x] TU-22 — `athletesService` monta as requisições de `list`, `create`, `update` e `remove`
+- [x] TU-23 — `athletesService` traduz 404, 400 com `errors` e 5xx/rede em `AthleteApiError`
+- [x] TU-24 — `usePageParam` lê `?pagina=`, trata valor inválido como 1 e grava a nova página
+- [x] TU-25 — `useAthletesPage` passa de carregando para sucesso, de erro para sucesso via `reload` e sincroniza a página ajustada pelo servidor
 
 ## Arquivos relevantes
 
