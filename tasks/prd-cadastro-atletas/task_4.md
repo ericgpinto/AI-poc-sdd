@@ -48,13 +48,13 @@ Desvio justificado: os handlers ficam no módulo, com escopo `assignableTypes = 
 
 ## Subtarefas
 
-- [ ] 4.1 Criar `controller/AthleteApiDocs` com as constantes de texto do OpenAPI.
-- [ ] 4.2 Criar `controller/AthleteController` com os quatro endpoints, `@Valid` no corpo, `@Min(0)` em `page` e as anotações do OpenAPI.
-- [ ] 4.3 Criar `controller/AthleteProblemFactory` (`notFound`, `unavailable`, `invalidFields` e `malformedRequest`).
-- [ ] 4.4 Criar `controller/AthleteExceptionHandler` (404 e 503) e `controller/AthleteRequestExceptionHandler` (400 para corpo inválido, enum desconhecido, parâmetro ou UUID inválido e violações de validação), com os logs previstos.
-- [ ] 4.5 Escrever os testes de integração da camada HTTP (`@WebMvcTest`) TI-01 a TI-10.
-- [ ] 4.6 Escrever os testes de integração com banco real (`@SpringBootTest` com Testcontainers) TI-13 a TI-17 e TI-19.
-- [ ] 4.7 Executar `./gradlew check` em `backend/` e garantir que passa, com cobertura de no mínimo 80%.
+- [x] 4.1 Criar `controller/AthleteApiDocs` com as constantes de texto do OpenAPI.
+- [x] 4.2 Criar `controller/AthleteController` com os quatro endpoints, `@Valid` no corpo, `@Min(0)` em `page` e as anotações do OpenAPI.
+- [x] 4.3 Criar `controller/AthleteProblemFactory` (`notFound`, `unavailable`, `invalidFields` e `malformedRequest`).
+- [x] 4.4 Criar `controller/AthleteExceptionHandler` (404 e 503) e `controller/AthleteRequestExceptionHandler` (400 para corpo inválido, enum desconhecido, parâmetro ou UUID inválido e violações de validação), com os logs previstos.
+- [x] 4.5 Escrever os testes de integração da camada HTTP (`@WebMvcTest`) TI-01 a TI-10.
+- [x] 4.6 Escrever os testes de integração com banco real (`@SpringBootTest` com Testcontainers) TI-13 a TI-17 e TI-19.
+- [x] 4.7 Executar `./gradlew check` em `backend/` e garantir que passa, com cobertura de no mínimo 80%.
 
 ## Detalhes de implementação
 
@@ -68,6 +68,15 @@ Consulte no `techspec.md`:
 - "Abordagem de testes" → "Testes de integração", parte **Backend**: preparação dos testes e semeadura do TI-17 com `generate_series`.
 - "Monitoramento e observabilidade": eventos de log de não encontrado, validação recusada e banco indisponível.
 - "Considerações técnicas" → "Principais decisões" (handlers com escopo no controller, sem `GET /api/athletes/{id}`) e "Riscos conhecidos" (compatibilidade do springdoc).
+
+## Notas de implementação
+
+- `JpaSystemException` e `TransactionSystemException` com causa raiz `SQLException` também viram 503: quando a conexão cai no meio da transação, a falha do rollback substitui o erro original (`AthleteConnectionLossTest`).
+- `spring.datasource.hikari.connection-timeout: 5000`, abaixo do timeout de 10 s previsto para o frontend (padrão do Hikari: 30 s).
+- `spring.mvc.log-resolved-exception: false`: o DevTools o liga em dev e o log incluiria o nome recusado (LGPD).
+- `spring.jackson.datatype.enum.fail-on-numbers-for-enums: true`: sem isso, `"position": 1` era aceito (RF12).
+- `springdoc.override-with-generic-response: false`: cada operação documenta só os próprios status.
+- O Spring 7.1 não preenche `instance`; `AthleteProblemFactory` recebe o `HttpServletRequest` para preenchê-lo.
 
 ## Critérios de aceitação relacionados
 
@@ -93,22 +102,22 @@ Consulte no `techspec.md`:
 
 ### Testes de integração
 
-- [ ] TI-01 — `GET /api/athletes` devolve o contrato `AthletePageResponse`
-- [ ] TI-02 — `GET /api/athletes?page=-1` e `?page=abc` são recusados
-- [ ] TI-03 — `POST /api/athletes` válido devolve 201 com o atleta
-- [ ] TI-04 — `POST` com nome inválido (vazio, só espaços, 1 ou 101 caracteres) devolve 400 em `name`
-- [ ] TI-05 — `POST` com posição ausente ou `"Lateral"` devolve 400 em `position`
-- [ ] TI-06 — `POST` com JSON malformado devolve 400
-- [ ] TI-07 — `PUT` e `DELETE` de id inexistente devolvem 404
-- [ ] TI-08 — `PUT` e `DELETE` com id que não é UUID devolvem 400
-- [ ] TI-09 — `DELETE` existente devolve 204
-- [ ] TI-10 — Banco indisponível devolve 503
-- [ ] TI-13 — Fluxo da API com banco real: cadastrar com espaços e homônimo, depois listar
-- [ ] TI-14 — Requisição inválida não cria nem altera dados
-- [ ] TI-15 — `PUT` ignora `registeredOn` enviado no corpo e preserva a data
-- [ ] TI-16 — Excluir o único atleta da página 2 (base 1) com 11 cadastrados devolve a página 1
-- [ ] TI-17 — Desempenho da listagem com 10.000 atletas
-- [ ] TI-19 — O OpenAPI documenta os quatro endpoints e os records de resposta
+- [x] TI-01 — `GET /api/athletes` devolve o contrato `AthletePageResponse`
+- [x] TI-02 — `GET /api/athletes?page=-1` e `?page=abc` são recusados
+- [x] TI-03 — `POST /api/athletes` válido devolve 201 com o atleta
+- [x] TI-04 — `POST` com nome inválido (vazio, só espaços, 1 ou 101 caracteres) devolve 400 em `name`
+- [x] TI-05 — `POST` com posição ausente ou `"Lateral"` devolve 400 em `position`
+- [x] TI-06 — `POST` com JSON malformado devolve 400
+- [x] TI-07 — `PUT` e `DELETE` de id inexistente devolvem 404
+- [x] TI-08 — `PUT` e `DELETE` com id que não é UUID devolvem 400
+- [x] TI-09 — `DELETE` existente devolve 204
+- [x] TI-10 — Banco indisponível devolve 503
+- [x] TI-13 — Fluxo da API com banco real: cadastrar com espaços e homônimo, depois listar
+- [x] TI-14 — Requisição inválida não cria nem altera dados
+- [x] TI-15 — `PUT` ignora `registeredOn` enviado no corpo e preserva a data
+- [x] TI-16 — Excluir o único atleta da página 2 (base 1) com 11 cadastrados devolve a página 1
+- [x] TI-17 — Desempenho da listagem com 10.000 atletas
+- [x] TI-19 — O OpenAPI documenta os quatro endpoints e os records de resposta
 
 ## Arquivos relevantes
 
