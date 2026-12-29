@@ -1,18 +1,23 @@
 import { useRef } from "react";
+import { useSaveAthlete } from "@/athletes/hooks/useSaveAthlete";
 import { ATHLETE_MESSAGES } from "@/athletes/lib/athleteMessages";
-import type { SaveResult } from "@/athletes/types/athlete";
+import { finishNotFound } from "@/athletes/lib/finishNotFound";
+import type {
+  AthleteInput,
+  DialogFeedback,
+  DialogState,
+  SaveResult,
+} from "@/athletes/types/athlete";
 
-interface UseSaveReactionsOptions {
-  closeDialog: (focusTarget?: HTMLElement | null) => void;
-  announceSuccess: (text: string) => void;
-  announceError: (text: string) => void;
-  reload: () => void;
+interface UseSaveReactionsOptions extends DialogFeedback {
+  dialog: DialogState;
   showNewest: () => void;
 }
 
 export function useSaveReactions(options: UseSaveReactionsOptions) {
-  const { closeDialog, announceSuccess, announceError } = options;
+  const { dialog, closeDialog, announceSuccess } = options;
   const createButtonRef = useRef<HTMLButtonElement>(null);
+  const { save } = useSaveAthlete();
   const finishCreate = () => {
     closeDialog(createButtonRef.current);
     announceSuccess(ATHLETE_MESSAGES.created);
@@ -23,16 +28,18 @@ export function useSaveReactions(options: UseSaveReactionsOptions) {
     announceSuccess(ATHLETE_MESSAGES.updated);
     options.reload();
   };
-  const finishNotFound = () => {
-    closeDialog(createButtonRef.current);
-    announceError(ATHLETE_MESSAGES.notFound);
-    options.reload();
-  };
   const react = (result: SaveResult, isEdit: boolean) => {
-    if (result.outcome === "not-found") return finishNotFound();
+    if (result.outcome === "not-found")
+      return finishNotFound(options, createButtonRef.current);
     if (result.outcome !== "saved") return;
     if (isEdit) return finishUpdate();
     finishCreate();
   };
-  return { react, createButtonRef };
+  const saveAthlete = async (input: AthleteInput) => {
+    const athleteId = dialog.kind === "edit" ? dialog.athlete.id : undefined;
+    const result = await save(input, athleteId);
+    react(result, Boolean(athleteId));
+    return result;
+  };
+  return { saveAthlete, createButtonRef };
 }

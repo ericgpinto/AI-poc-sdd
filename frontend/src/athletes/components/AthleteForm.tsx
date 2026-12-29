@@ -1,6 +1,7 @@
 import { AthleteFormActions } from "@/athletes/components/AthleteFormActions";
 import { AthleteNameField } from "@/athletes/components/AthleteNameField";
 import { AthletePositionField } from "@/athletes/components/AthletePositionField";
+import { DialogError } from "@/athletes/components/DialogError";
 import type { AthleteFormState } from "@/athletes/hooks/useAthleteForm";
 
 interface AthleteFormProps {
@@ -21,11 +22,7 @@ export function AthleteForm({ form, onCancel }: AthleteFormProps) {
         error={form.errors.position}
         onChange={form.setPosition}
       />
-      {form.submitError && (
-        <p role="alert" className="text-sm text-red-800">
-          {form.submitError}
-        </p>
-      )}
+      <DialogError message={form.submitError} />
       <AthleteFormActions
         isSubmitting={form.isSubmitting}
         onCancel={onCancel}
