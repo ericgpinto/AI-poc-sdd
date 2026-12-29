@@ -11,6 +11,7 @@ import com.ericpinto.financeapp.athlete.persistence.AthleteEntity;
 import com.ericpinto.financeapp.athlete.persistence.AthleteRepository;
 import java.time.Clock;
 import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -29,7 +30,8 @@ class AthleteServiceLoggingTest {
 
     @Test
     void givenWriteOperations_whenLogged_thenTheAthleteNameNeverAppears(final CapturedOutput output) {
-        final AthleteService service = new AthleteService(repository, new AthleteMapper(), Clock.systemUTC());
+        final AthleteService service =
+                new AthleteService(repository, new AthleteMapper(), Clock.fixed(Instant.EPOCH, ZoneOffset.UTC));
         final AthleteEntity athlete = AthleteEntity.register("Ana Lima", Position.PIVOT, Instant.EPOCH);
         when(repository.save(any(AthleteEntity.class))).then(returnsFirstArg());
         when(repository.findById(ID)).thenReturn(Optional.of(athlete));

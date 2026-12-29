@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 import { useSearchParams } from "react-router";
+import { FIRST_PAGE_NUMBER } from "@/athletes/lib/pagination";
 
 const PAGE_PARAM = "pagina";
-const FIRST_PAGE_NUMBER = 1;
 const MAX_PAGE_NUMBER = 2_147_483_647;
 
 interface SetPageOptions {

@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.NestedRuntimeException;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.http.ProblemDetail;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.orm.jpa.JpaSystemException;
 import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.transaction.TransactionSystemException;
@@ -16,9 +17,19 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @Slf4j
 @RestControllerAdvice(assignableTypes = AthleteController.class)
 public class AthleteExceptionHandler {
+    private static final String ID_KEY = "athleteId";
 
     @ExceptionHandler(AthleteNotFoundException.class)
     public ProblemDetail handleNotFound(final HttpServletRequest request) {
+        return AthleteProblemFactory.notFound(request);
+    }
+
+    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    public ProblemDetail handleRemovedConcurrently(
+            final ObjectOptimisticLockingFailureException exception, final HttpServletRequest request) {
+        log.atInfo()
+                .addKeyValue(ID_KEY, exception.getIdentifier())
+                .log("Athlete removed by a concurrent request");
         return AthleteProblemFactory.notFound(request);
     }
 

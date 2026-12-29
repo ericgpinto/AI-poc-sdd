@@ -43,8 +43,10 @@ class AthleteControllerCreateTest {
                         .content("{\"name\": \"  Ana Lima  \", \"position\": \"GOALKEEPER\"}"))
                 .hasStatus(HttpStatus.CREATED)
                 .bodyJson()
-                .extractingPath("$.id")
-                .isEqualTo(response.id().toString());
+                .isStrictlyEqualTo("""
+                        {"id": "5b0c6f7e-2a4d-4d0e-9f38-1c2a7d9e4b11", "name": "Ana Lima",
+                         "position": "GOALKEEPER", "registeredOn": "2026-03-15"}
+                        """);
     }
 
     @Test

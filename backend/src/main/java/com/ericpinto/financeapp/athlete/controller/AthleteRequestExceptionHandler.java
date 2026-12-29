@@ -1,6 +1,7 @@
 package com.ericpinto.financeapp.athlete.controller;
 
 import com.ericpinto.financeapp.athlete.dto.InvalidField;
+import com.ericpinto.financeapp.athlete.enums.AthleteField;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Comparator;
 import java.util.List;
@@ -17,7 +18,6 @@ import tools.jackson.databind.exc.InvalidFormatException;
 @Slf4j
 @RestControllerAdvice(assignableTypes = AthleteController.class)
 public class AthleteRequestExceptionHandler {
-    private static final String POSITION_FIELD = "position";
     private static final String UNKNOWN_POSITION_MESSAGE = "Escolha uma das posições da lista.";
     private static final String FIELDS_KEY = "fields";
 
@@ -25,7 +25,8 @@ public class AthleteRequestExceptionHandler {
     public ProblemDetail handleInvalidBody(
             final MethodArgumentNotValidException exception, final HttpServletRequest request) {
         final List<InvalidField> fields = exception.getBindingResult().getFieldErrors().stream()
-                .map(error -> new InvalidField(error.getField(), error.getDefaultMessage()))
+                .map(error -> new InvalidField(
+                        AthleteField.fromProperty(error.getField()), error.getDefaultMessage()))
                 .sorted(Comparator.comparing(InvalidField::field).thenComparing(InvalidField::message))
                 .toList();
         return refuse(fields, request);
@@ -35,7 +36,7 @@ public class AthleteRequestExceptionHandler {
     public ProblemDetail handleUnreadableBody(
             final HttpMessageNotReadableException exception, final HttpServletRequest request) {
         if (!isUnknownPosition(exception.getCause())) return AthleteProblemFactory.malformedRequest(request);
-        return refuse(List.of(new InvalidField(POSITION_FIELD, UNKNOWN_POSITION_MESSAGE)), request);
+        return refuse(List.of(new InvalidField(AthleteField.POSITION, UNKNOWN_POSITION_MESSAGE)), request);
     }
 
     @ExceptionHandler({MethodArgumentTypeMismatchException.class, HandlerMethodValidationException.class})
@@ -46,12 +47,12 @@ public class AthleteRequestExceptionHandler {
     private static boolean isUnknownPosition(final Throwable cause) {
         return cause instanceof InvalidFormatException invalidFormat
                 && invalidFormat.getPath().stream()
-                        .anyMatch(reference -> POSITION_FIELD.equals(reference.getPropertyName()));
+                        .anyMatch(reference -> AthleteField.POSITION.property().equals(reference.getPropertyName()));
     }
 
     private static ProblemDetail refuse(final List<InvalidField> fields, final HttpServletRequest request) {
         log.atDebug()
-                .addKeyValue(FIELDS_KEY, fields.stream().map(InvalidField::field).toList())
+                .addKeyValue(FIELDS_KEY, fields.stream().map(invalid -> invalid.field().property()).toList())
                 .log("Request refused by validation");
         return AthleteProblemFactory.invalidFields(fields, request);
     }

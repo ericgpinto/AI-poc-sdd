@@ -70,6 +70,15 @@ class AthleteApiSpecificationTest {
     }
 
     @Test
+    void givenTheApi_whenDocumented_thenTheInvalidFieldListsItsClosedSet() {
+        assertThat(mvc.get().uri(API_DOCS_PATH))
+                .bodyJson()
+                .extractingPath("$.components.schemas.InvalidField.properties.field.enum")
+                .asArray()
+                .containsExactly("name", "position");
+    }
+
+    @Test
     void givenTheApi_whenDocumented_thenEveryReferenceResolves() throws UnsupportedEncodingException {
         final String specification =
                 mvc.get().uri(API_DOCS_PATH).exchange().getResponse().getContentAsString();
