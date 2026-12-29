@@ -12,6 +12,7 @@ import com.ericpinto.financeapp.athlete.persistence.AthleteEntity;
 import com.ericpinto.financeapp.athlete.persistence.AthleteRepository;
 import java.time.Clock;
 import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,7 +36,7 @@ class AthleteServiceListTest {
 
     @BeforeEach
     void createService() {
-        service = new AthleteService(repository, new AthleteMapper(), Clock.systemUTC());
+        service = new AthleteService(repository, new AthleteMapper(), Clock.fixed(Instant.EPOCH, ZoneOffset.UTC));
     }
 
     @Test
