@@ -11,6 +11,11 @@ const INVALID_FIELD_SELECTOR = '[aria-invalid="true"]';
 
 export type SubmitAthlete = (input: AthleteInput) => Promise<SaveResult>;
 
+function restoreLostFocus(form: HTMLFormElement, previous: Element | null) {
+  if (form.contains(document.activeElement)) return;
+  if (previous instanceof HTMLElement) previous.focus();
+}
+
 export function useFormSubmission(onSubmit: SubmitAthlete) {
   const [errors, setErrors] = useState<AthleteFieldErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -20,14 +25,16 @@ export function useFormSubmission(onSubmit: SubmitAthlete) {
     form.querySelector<HTMLElement>(INVALID_FIELD_SELECTOR)?.focus();
   };
   const submit = async (form: HTMLFormElement, input: AthleteInput) => {
+    const focused = document.activeElement;
     setErrors({});
     setSubmitError(null);
     setIsSubmitting(true);
     const result = await onSubmit(input);
-    setIsSubmitting(false);
+    flushSync(() => setIsSubmitting(false));
     if (result.outcome === "invalid") showErrors(form, result.fieldErrors);
     if (result.outcome !== "unavailable") return;
     setSubmitError(ATHLETE_MESSAGES.saveFailed);
+    restoreLostFocus(form, focused);
   };
   return { errors, submitError, isSubmitting, showErrors, submit };
 }

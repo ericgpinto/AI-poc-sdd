@@ -1,5 +1,6 @@
-import { screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { AthleteApiError } from "@/athletes/services/athleteApiError";
 import { athletesService } from "@/athletes/services/athletesService";
 import { ANA, athletePage } from "@/athletes/test/athleteFixtures";
 import { button, fillAthleteForm } from "@/athletes/test/athleteFormDriver";
@@ -41,5 +42,20 @@ describe("first athlete registration", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(button(FIRST_ACTION)).toHaveFocus();
     expect(create).not.toHaveBeenCalled();
+  });
+
+  it("given the focus lost while saving, when it fails, then returns it to Save", async () => {
+    let fail = () => {};
+    create.mockReturnValue(
+      new Promise((_, reject) => {
+        fail = () => reject(new AthleteApiError("unavailable"));
+      }),
+    );
+    const user = await openFirstRegistration();
+    await fillAthleteForm(user, "Ana Lima", "Goleiro");
+    await user.click(button("Salvar"));
+    act(() => button("Salvar").blur());
+    await act(async () => fail());
+    expect(button("Salvar")).toHaveFocus();
   });
 });
