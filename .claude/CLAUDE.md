@@ -79,7 +79,9 @@ Each folder is built, run and tested **from inside its own directory** (`cd back
 
 ## E2E (`e2e/`)
 
-Playwright (Chromium). The config starts the frontend dev server automatically (or reuses a running one); it does not start the backend.
+Playwright (Chromium). The config starts the backend (`./gradlew bootRun`, which brings up PostgreSQL through Docker Compose) and the frontend dev server automatically, or reuses running ones outside CI. It therefore needs Docker and JDK 27. The tests use the dev database and remove the athletes they create.
+
+**Environment:** `E2E_BACKEND_PORT` (default `8080`) and `E2E_FRONTEND_PORT` (default `5173`) run the suite on other ports.
 
 **Commands** (run in `e2e/`)
 
