@@ -6,6 +6,7 @@ import { renderAthletesView } from "@/athletes/test/renderAthletesView";
 
 vi.mock("@/athletes/services/athletesService");
 const list = vi.mocked(athletesService.list);
+const LOAD_ERROR = /Não foi possível carregar os atletas\./;
 const emptyPage = { ...athletePage(0, 0), content: [] };
 
 beforeEach(() => {
@@ -20,7 +21,7 @@ describe("athletes screen states", () => {
   it("given a pending request, then announces the loading", () => {
     list.mockReturnValue(new Promise(() => {}));
     renderAthletesView();
-    expect(screen.getByRole("status")).toHaveTextContent("Carregando atletas…");
+    expect(screen.getByText("Carregando atletas…")).toHaveRole("status");
     expect(screen.getByRole("button", { name: "Novo atleta" })).toBeVisible();
   });
 
@@ -40,13 +41,12 @@ describe("athletes screen states", () => {
     list.mockRejectedValueOnce(new Error("offline"));
     list.mockResolvedValue(athletePage(0));
     renderAthletesView();
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Não foi possível carregar os atletas.",
-    );
+    const failure = await screen.findByText(LOAD_ERROR);
+    expect(failure).toHaveRole("alert");
     await userEvent.click(
       screen.getByRole("button", { name: "Tentar novamente" }),
     );
     expect(await screen.findByText(ANA.name)).toBeVisible();
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByText(LOAD_ERROR)).not.toBeInTheDocument();
   });
 });
