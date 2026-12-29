@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ModalDialog } from "@/athletes/components/ModalDialog";
 import { useAthleteDialogs } from "@/athletes/hooks/useAthleteDialogs";
@@ -41,6 +41,15 @@ async function openAndPressEscape(isBusy: boolean) {
   return onClose;
 }
 
+async function openAndCloseNatively(isBusy: boolean) {
+  const onClose = vi.fn();
+  const user = userEvent.setup();
+  render(<Harness isBusy={isBusy} onClose={onClose} />);
+  await user.click(button("Abrir"));
+  act(() => screen.getByRole<HTMLDialogElement>("dialog").close());
+  return onClose;
+}
+
 describe("ModalDialog", () => {
   it("given an open dialog, when Esc is pressed, then closes and focuses the trigger", async () => {
     const onClose = await openAndPressEscape(false);
@@ -53,5 +62,17 @@ describe("ModalDialog", () => {
     const onClose = await openAndPressEscape(true);
     expect(onClose).not.toHaveBeenCalled();
     expect(screen.getByRole("dialog")).toHaveAccessibleName("Novo atleta");
+  });
+
+  it("given a busy dialog, when the browser closes it anyway, then reopens it", async () => {
+    const onClose = await openAndCloseNatively(true);
+    expect(await screen.findByRole("dialog")).toHaveAttribute("open");
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("given an idle dialog, when the browser closes it, then reports the closing", async () => {
+    const onClose = await openAndCloseNatively(false);
+    await vi.waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });
