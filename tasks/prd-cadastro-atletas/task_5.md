@@ -39,14 +39,14 @@ Desvios: apenas os das skills, descritos acima.
 
 ## Subtarefas
 
-- [ ] 5.1 Adicionar as dependências e os scripts ao `package.json`, com as versões da TechSpec, e atualizar o `package-lock.json` com `npm install`.
-- [ ] 5.2 Configurar o `vite.config.ts`: plugins React e Tailwind, alias `@`, proxy com `loadEnv`, bloco `test` com `jsdom`, `setupFiles` e cobertura v8 de 80% (excluindo `main.tsx`, tipos e testes).
-- [ ] 5.3 Configurar o `tsconfig.app.json` (`paths` e `types`), criar `.env.example`, `.prettierrc.json` e `.prettierignore` e definir `lang="pt-BR"` no `index.html`.
-- [ ] 5.4 Remover o template (`src/App.tsx`, `src/App.css` e `src/assets/*`), deixar o `src/index.css` só com `@import "tailwindcss"` e fazer o `main.tsx` renderizar `app/App`.
-- [ ] 5.5 Criar `shared/lib/env.ts`, `shared/services/http.ts`, `shared/services/httpErrors.ts` e `shared/test/setup.ts` (jest-dom e polyfill de `HTMLDialogElement.showModal` e `close`).
-- [ ] 5.6 Criar `app/App`, `app/AppLayout`, `app/AppRoutes` e `app/ScreenErrorBoundary`, além da primeira versão de `athletes/views/AthletesView` com `<h1 tabIndex={-1}>Atletas</h1>`.
-- [ ] 5.7 Escrever os testes TU-20, TU-21 e TI-33.
-- [ ] 5.8 Executar `npm run typecheck && npm run lint && npm run test:coverage` e `npm run format:check` em `frontend/`, e `npm test` em `e2e/` para confirmar que `tests/app.spec.ts` continua passando com o redirecionamento.
+- [x] 5.1 Adicionar as dependências e os scripts ao `package.json`, com as versões da TechSpec, e atualizar o `package-lock.json` com `npm install`.
+- [x] 5.2 Configurar o `vite.config.ts`: plugins React e Tailwind, alias `@`, proxy com `loadEnv`, bloco `test` com `jsdom`, `setupFiles` e cobertura v8 de 80% (excluindo `main.tsx`, tipos e testes).
+- [x] 5.3 Configurar o `tsconfig.app.json` (`paths` e `types`), criar `.env.example`, `.prettierrc.json` e `.prettierignore` e definir `lang="pt-BR"` no `index.html`.
+- [x] 5.4 Remover o template (`src/App.tsx`, `src/App.css` e `src/assets/*`), deixar o `src/index.css` só com `@import "tailwindcss"` e fazer o `main.tsx` renderizar `app/App`.
+- [x] 5.5 Criar `shared/lib/env.ts`, `shared/services/http.ts`, `shared/services/httpErrors.ts` e `shared/test/setup.ts` (jest-dom e polyfill de `HTMLDialogElement.showModal` e `close`).
+- [x] 5.6 Criar `app/App`, `app/AppLayout`, `app/AppRoutes` e `app/ScreenErrorBoundary`, além da primeira versão de `athletes/views/AthletesView` com `<h1 tabIndex={-1}>Atletas</h1>`.
+- [x] 5.7 Escrever os testes TU-20, TU-21 e TI-33.
+- [x] 5.8 Executar `npm run typecheck && npm run lint && npm run test:coverage` e `npm run format:check` em `frontend/`, e `npm test` em `e2e/` para confirmar que `tests/app.spec.ts` continua passando com o redirecionamento.
 
 ## Detalhes de implementação
 
@@ -69,12 +69,12 @@ O TI-33 não tem critério de aceitação próprio: ele cobre o fluxo "Consultar
 
 ### Testes de unidade
 
-- [ ] TU-20 — `http` usa a base `VITE_API_URL`, envia JSON e devolve o corpo como `unknown`
-- [ ] TU-21 — `http` lança `HttpError` para respostas não 2xx e `NetworkError` para falha de rede ou timeout
+- [x] TU-20 — `http` usa a base `VITE_API_URL`, envia JSON e devolve o corpo como `unknown`
+- [x] TU-21 — `http` lança `HttpError` para respostas não 2xx e `NetworkError` para falha de rede ou timeout
 
 ### Testes de integração
 
-- [ ] TI-33 — Shell redireciona `/` para `/atletas`, e o menu leva à tela
+- [x] TI-33 — Shell redireciona `/` para `/atletas`, e o menu leva à tela
 
 ## Arquivos relevantes
 
