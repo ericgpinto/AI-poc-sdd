@@ -57,4 +57,13 @@ describe("StatusMessage", () => {
     elapse(1);
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
+
+  it("given the same message again, then adds it anew so it is announced", () => {
+    announce("sucesso");
+    const region = screen.getByRole("status");
+    const first = region.firstChild;
+    fireEvent.click(screen.getByRole("button", { name: "sucesso" }));
+    expect(region).toHaveTextContent("Salvo.");
+    expect(region.firstChild).not.toBe(first);
+  });
 });

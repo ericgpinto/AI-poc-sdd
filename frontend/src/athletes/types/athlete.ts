@@ -66,6 +66,7 @@ export interface DialogFeedback {
 }
 
 export interface StatusMessageState {
+  id: number;
   kind: "success" | "error";
   text: string;
 }
