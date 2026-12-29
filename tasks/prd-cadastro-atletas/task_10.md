@@ -40,12 +40,12 @@ Desvios: nenhum. A seção "E2E" do `CLAUDE.md` diz que o Playwright não sobe o
 
 ## Subtarefas
 
-- [ ] 10.1 Atualizar o `playwright.config.ts` para que o `webServer` seja uma lista: o backend (`./gradlew bootRun`, `cwd: ../backend`, `url: http://localhost:8080/v3/api-docs`, `timeout: 180_000`) e o frontend já existente, com `reuseExistingServer` desligado apenas em CI.
-- [ ] 10.2 Adicionar `@axe-core/playwright` (^4.14) ao `e2e/package.json` e atualizar o `package-lock.json`.
-- [ ] 10.3 Criar `tests/support/athletes.ts` com os helpers: nome único, criação e exclusão via `request` e data de hoje em `America/Sao_Paulo`.
-- [ ] 10.4 Criar `tests/athletes.spec.ts` com os casos E2E-01 a E2E-04.
-- [ ] 10.5 Atualizar a seção "E2E" do `.claude/CLAUDE.md`: o Playwright sobe também o backend, o que exige Docker e JDK 27.
-- [ ] 10.6 Executar `npm run typecheck` e `npm test` em `e2e/`, garantindo que tudo passa, incluindo `tests/app.spec.ts`.
+- [x] 10.1 Atualizar o `playwright.config.ts` para que o `webServer` seja uma lista: o backend (`./gradlew bootRun`, `cwd: ../backend`, `url: http://localhost:8080/v3/api-docs`, `timeout: 180_000`) e o frontend já existente, com `reuseExistingServer` desligado apenas em CI.
+- [x] 10.2 Adicionar `@axe-core/playwright` (^4.14) ao `e2e/package.json` e atualizar o `package-lock.json`.
+- [x] 10.3 Criar `tests/support/athletes.ts` com os helpers: nome único, criação e exclusão via `request` e data de hoje em `America/Sao_Paulo`.
+- [x] 10.4 Criar `tests/athletes.spec.ts` com os casos E2E-01 a E2E-04.
+- [x] 10.5 Atualizar a seção "E2E" do `.claude/CLAUDE.md`: o Playwright sobe também o backend, o que exige Docker e JDK 27.
+- [x] 10.6 Executar `npm run typecheck` e `npm test` em `e2e/`, garantindo que tudo passa, incluindo `tests/app.spec.ts`.
 
 ## Detalhes de implementação
 
@@ -73,10 +73,10 @@ Se a execução precisar de portas isoladas (skill `executar-task`), as URLs do 
 
 ### Testes E2E
 
-- [ ] E2E-01 — Jornada principal: cadastrar, ver, editar e excluir
-- [ ] E2E-02 — Jornada apenas com teclado, com foco visível
-- [ ] E2E-03 — Verificação automatizada de acessibilidade
-- [ ] E2E-04 — Layout em 360 px sem rolagem horizontal
+- [x] E2E-01 — Jornada principal: cadastrar, ver, editar e excluir
+- [x] E2E-02 — Jornada apenas com teclado, com foco visível
+- [x] E2E-03 — Verificação automatizada de acessibilidade
+- [x] E2E-04 — Layout em 360 px sem rolagem horizontal
 
 ## Arquivos relevantes
 

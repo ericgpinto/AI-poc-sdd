@@ -11,4 +11,4 @@
 - [x] 7.0 Listagem paginada de atletas
 - [x] 8.0 Cadastro e edição de atletas
 - [x] 9.0 Exclusão de atletas e jornada por teclado
-- [ ] 10.0 Testes E2E de atletas
+- [x] 10.0 Testes E2E de atletas
