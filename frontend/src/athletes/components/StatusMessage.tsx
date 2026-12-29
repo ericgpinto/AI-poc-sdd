@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { StatusMessageState } from "@/athletes/types/athlete";
 
 const REGION_CLASSES =
@@ -8,19 +9,22 @@ interface StatusMessageProps {
 }
 
 export function StatusMessage({ message }: StatusMessageProps) {
+  const announcement = message && (
+    <Fragment key={message.id}>{message.text}</Fragment>
+  );
   return (
     <div className="pointer-events-none fixed inset-x-4 bottom-4 flex flex-col items-center">
       <p
         role="status"
         className={`${REGION_CLASSES} border-emerald-300 bg-emerald-50 text-emerald-900`}
       >
-        {message?.kind === "success" ? message.text : null}
+        {message?.kind === "success" ? announcement : null}
       </p>
       <p
         role="alert"
         className={`${REGION_CLASSES} border-red-300 bg-red-50 text-red-900`}
       >
-        {message?.kind === "error" ? message.text : null}
+        {message?.kind === "error" ? announcement : null}
       </p>
     </div>
   );
