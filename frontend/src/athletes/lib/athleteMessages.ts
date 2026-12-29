@@ -1,4 +1,16 @@
 export const ATHLETE_MESSAGES = {
+  title: "Atletas",
+  newAthlete: "Novo atleta",
+  nameColumn: "Nome",
+  positionColumn: "Posição",
+  registeredOnColumn: "Data de cadastro",
+  actionsColumn: "Ações",
+  registeredOnPrefix: "Cadastrado em",
+  edit: "Editar",
+  delete: "Excluir",
+  paginationLabel: "Paginação de atletas",
+  previousPage: "Anterior",
+  nextPage: "Próxima",
   loading: "Carregando atletas…",
   loadError:
     "Não foi possível carregar os atletas. Verifique sua conexão e tente novamente.",
@@ -23,4 +35,20 @@ export const ATHLETE_MESSAGES = {
 
 export function deleteConfirmationMessage(athleteName: string) {
   return `Tem certeza de que deseja excluir ${athleteName}? Esta ação não pode ser desfeita.`;
+}
+
+export function editAthleteLabel(athleteName: string) {
+  return `${ATHLETE_MESSAGES.edit} ${athleteName}`;
+}
+
+export function deleteAthleteLabel(athleteName: string) {
+  return `${ATHLETE_MESSAGES.delete} ${athleteName}`;
+}
+
+export function pageIndicator(pageNumber: number, totalPages: number) {
+  return `Página ${pageNumber} de ${totalPages}`;
+}
+
+export function athleteCount(total: number) {
+  return total === 1 ? "1 atleta" : `${total} atletas`;
 }

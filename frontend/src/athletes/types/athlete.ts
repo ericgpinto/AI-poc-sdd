@@ -41,3 +41,8 @@ export type DialogState =
   | { kind: "create" }
   | { kind: "edit"; athlete: Athlete }
   | { kind: "delete"; athlete: Athlete };
+
+export interface AthleteActions {
+  onEdit: (athlete: Athlete, trigger: HTMLElement) => void;
+  onDelete: (athlete: Athlete, trigger: HTMLElement) => void;
+}
