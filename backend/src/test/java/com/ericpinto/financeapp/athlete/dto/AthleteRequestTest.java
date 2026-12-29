@@ -18,6 +18,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 class AthleteRequestTest {
     private static final String REQUIRED = "Informe o nome do atleta.";
     private static final String LENGTH = "Informe um nome com 2 a 100 caracteres.";
+    private static final String CHARACTERS = "Informe um nome sem caracteres inválidos.";
 
     @AutoClose
     private final ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
@@ -55,6 +56,11 @@ class AthleteRequestTest {
     }
 
     @Test
+    void givenNameWithSurrogatePairs_whenValidated_thenThereIsNoViolation() {
+        assertThat(validator.validate(requestNamed("Ana \uD83D\uDE00"))).isEmpty();
+    }
+
+    @Test
     void givenMissingPosition_whenValidated_thenReportsOneViolationOnPosition() {
         assertThat(validator.validate(new AthleteRequest("Ana Lima", null)))
                 .extracting(violation -> violation.getPropertyPath().toString(), violation -> violation.getMessage())
@@ -67,7 +73,10 @@ class AthleteRequestTest {
                 Arguments.of("", LENGTH),
                 Arguments.of("     ", LENGTH),
                 Arguments.of(" a ", LENGTH),
-                Arguments.of("a".repeat(101), LENGTH));
+                Arguments.of("a".repeat(101), LENGTH),
+                Arguments.of("Ana\0Lima", CHARACTERS),
+                Arguments.of("Ana\uD800Lima", CHARACTERS),
+                Arguments.of("Ana\uDC00Lima", CHARACTERS));
     }
 
     private static AthleteRequest requestNamed(final String name) {
