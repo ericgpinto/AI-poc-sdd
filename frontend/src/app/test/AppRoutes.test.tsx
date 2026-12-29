@@ -3,6 +3,13 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { App } from "@/app/App";
 import { AppRoutes } from "@/app/AppRoutes";
+import { athletesService } from "@/athletes/services/athletesService";
+
+vi.mock("@/athletes/services/athletesService");
+
+beforeEach(() => {
+  vi.mocked(athletesService.list).mockReturnValue(new Promise(() => {}));
+});
 
 function findScreenTitle() {
   return screen.findByRole("heading", { level: 1, name: "Atletas" });

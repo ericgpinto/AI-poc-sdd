@@ -16,3 +16,19 @@ export function athletePage(page: number, totalPages = 3): AthletePage {
     totalPages,
   };
 }
+
+export function numberedPage(page: number, totalElements: number): AthletePage {
+  const size = 10;
+  const length = Math.min(size, totalElements - page * size);
+  return {
+    content: Array.from({ length }, (_, index) => ({
+      ...ANA,
+      id: `athlete-${page * size + index}`,
+      name: `Atleta ${page * size + index + 1}`,
+    })),
+    page,
+    size,
+    totalElements,
+    totalPages: Math.ceil(totalElements / size),
+  };
+}
