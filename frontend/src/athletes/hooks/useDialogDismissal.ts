@@ -14,5 +14,11 @@ export function useDialogDismissal(options: UseDialogDismissalOptions) {
   const handleKeyDown = (event: KeyboardEvent) => {
     if (isBusy && event.key === "Escape") event.preventDefault();
   };
-  return { handleCancel, handleKeyDown };
+  const handleClose = (event: SyntheticEvent<HTMLDialogElement>) => {
+    const dialog = event.currentTarget;
+    if (dialog.open || !dialog.isConnected) return;
+    if (isBusy) return dialog.showModal();
+    onClose();
+  };
+  return { handleCancel, handleKeyDown, handleClose };
 }

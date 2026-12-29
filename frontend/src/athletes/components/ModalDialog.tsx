@@ -30,6 +30,7 @@ export function ModalDialog(props: ModalDialogProps) {
       className={DIALOG_CLASSES}
       onCancel={dismissal.handleCancel}
       onKeyDown={dismissal.handleKeyDown}
+      onClose={dismissal.handleClose}
     >
       <h2 id={titleId} className="mb-4 text-lg font-semibold">
         {title}
