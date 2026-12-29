@@ -6,7 +6,7 @@
 - [x] 2.0 Domínio e persistência de atletas
 - [x] 3.0 Serviço e contratos de atletas
 - [x] 4.0 API REST de atletas documentada
-- [ ] 5.0 Preparação do frontend
+- [x] 5.0 Preparação do frontend
 - [ ] 6.0 Camada de dados do módulo de atletas
 - [ ] 7.0 Listagem paginada de atletas
 - [ ] 8.0 Cadastro e edição de atletas
