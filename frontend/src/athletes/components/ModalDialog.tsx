@@ -6,6 +6,7 @@ const DIALOG_CLASSES =
 
 interface ModalDialogProps {
   title: string;
+  descriptionId?: string;
   isBusy?: boolean;
   onClose: () => void;
   children: ReactNode;
@@ -25,6 +26,7 @@ export function ModalDialog(props: ModalDialogProps) {
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
+      aria-describedby={props.descriptionId}
       className={DIALOG_CLASSES}
       onCancel={dismissal.handleCancel}
       onKeyDown={dismissal.handleKeyDown}

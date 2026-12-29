@@ -5,15 +5,21 @@ import { BUTTON_CLASSES } from "@/athletes/lib/buttonClasses";
 interface AthletesHeaderProps {
   onCreate: (trigger: HTMLElement) => void;
   createButtonRef?: Ref<HTMLButtonElement>;
+  headingRef?: Ref<HTMLHeadingElement>;
 }
 
 export function AthletesHeader({
   onCreate,
   createButtonRef,
+  headingRef,
 }: AthletesHeaderProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h1 tabIndex={-1} className="text-2xl font-semibold tracking-tight">
+      <h1
+        ref={headingRef}
+        tabIndex={-1}
+        className="rounded-sm text-2xl font-semibold tracking-tight outline-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-4"
+      >
         {ATHLETE_MESSAGES.title}
       </h1>
       <button

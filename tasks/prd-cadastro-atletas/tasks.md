@@ -10,5 +10,5 @@
 - [x] 6.0 Camada de dados do módulo de atletas
 - [x] 7.0 Listagem paginada de atletas
 - [x] 8.0 Cadastro e edição de atletas
-- [ ] 9.0 Exclusão de atletas e jornada por teclado
+- [x] 9.0 Exclusão de atletas e jornada por teclado
 - [ ] 10.0 Testes E2E de atletas

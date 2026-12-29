@@ -53,6 +53,18 @@ export type SaveResult =
   | { outcome: "not-found" }
   | { outcome: "unavailable" };
 
+export type DeleteResult =
+  | { outcome: "deleted" }
+  | { outcome: "not-found" }
+  | { outcome: "unavailable" };
+
+export interface DialogFeedback {
+  closeDialog: (focusTarget?: HTMLElement | null) => void;
+  announceSuccess: (text: string) => void;
+  announceError: (text: string) => void;
+  reload: () => void;
+}
+
 export interface StatusMessageState {
   kind: "success" | "error";
   text: string;

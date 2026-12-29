@@ -9,26 +9,28 @@ const DOCUMENT_TITLE = `${ATHLETE_MESSAGES.title} · SDD Finance`;
 
 export default function AthletesView() {
   const screen = useAthletesScreen();
-  const { dialogs, handlers, pagination } = screen;
+  const { dialogs, saving, deletion, pagination } = screen;
   const actions = { onEdit: dialogs.openEdit, onDelete: dialogs.openDelete };
   return (
     <div className="space-y-6">
       <title>{DOCUMENT_TITLE}</title>
       <AthletesHeader
         onCreate={dialogs.openCreate}
-        createButtonRef={screen.createButtonRef}
+        createButtonRef={saving.createButtonRef}
+        headingRef={deletion.headingRef}
       />
       <AthletesContent
         state={screen.pageState}
         actions={actions}
         onCreate={dialogs.openCreate}
-        onRetry={handlers.reload}
+        onRetry={screen.reload}
         onPageChange={pagination.setPageNumber}
       />
       <AthleteDialogs
         dialog={dialogs.dialog}
-        onSave={handlers.saveAthlete}
-        onClose={handlers.cancel}
+        onSave={saving.saveAthlete}
+        onDeletionFinish={deletion.finishDeletion}
+        onClose={screen.cancel}
       />
       <StatusMessage message={screen.status.message} />
     </div>

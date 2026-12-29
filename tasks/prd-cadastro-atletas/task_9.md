@@ -40,12 +40,12 @@ Desvios: apenas os das skills, descritos acima.
 
 ## Subtarefas
 
-- [ ] 9.1 Criar `useDeleteAthlete` (`remove`, `isDeleting`, `error` e `DeleteResult`).
-- [ ] 9.2 Criar `DeleteAthleteDialog` sobre o `ModalDialog`.
-- [ ] 9.3 Estender `useAthletesScreen` com as reações de exclusão e ligar "Excluir {nome}" na `AthletesView`.
-- [ ] 9.4 Revisar a ordem de tabulação e os estilos de foco visível na listagem, na paginação e nos dois diálogos.
-- [ ] 9.5 Escrever o cenário de exclusão do TI-29 e os testes TI-30 a TI-32.
-- [ ] 9.6 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm test` em `e2e/`, garantindo que tudo passa e que a cobertura é de no mínimo 80%.
+- [x] 9.1 Criar `useDeleteAthlete` (`remove`, `isDeleting`, `error` e `DeleteResult`).
+- [x] 9.2 Criar `DeleteAthleteDialog` sobre o `ModalDialog`.
+- [x] 9.3 Estender `useAthletesScreen` com as reações de exclusão e ligar "Excluir {nome}" na `AthletesView`.
+- [x] 9.4 Revisar a ordem de tabulação e os estilos de foco visível na listagem, na paginação e nos dois diálogos.
+- [x] 9.5 Escrever o cenário de exclusão do TI-29 e os testes TI-30 a TI-32.
+- [x] 9.6 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm test` em `e2e/`, garantindo que tudo passa e que a cobertura é de no mínimo 80%.
 
 ## Detalhes de implementação
 
@@ -73,10 +73,10 @@ Nenhum caso de teste de unidade da TechSpec é específico desta tarefa: `useDel
 
 ### Testes de integração
 
-- [ ] TI-29 — "Não encontrado" ao editar ou excluir atualiza a listagem (cenário de exclusão; o de edição foi feito na tarefa 8.0)
-- [ ] TI-30 — Exclusão pede confirmação com o nome
-- [ ] TI-31 — Exclusão do último item da página 2 leva à página 1
-- [ ] TI-32 — Jornada apenas por teclado
+- [x] TI-29 — "Não encontrado" ao editar ou excluir atualiza a listagem (cenário de exclusão; o de edição foi feito na tarefa 8.0)
+- [x] TI-30 — Exclusão pede confirmação com o nome
+- [x] TI-31 — Exclusão do último item da página 2 leva à página 1
+- [x] TI-32 — Jornada apenas por teclado
 
 ## Arquivos relevantes
 
