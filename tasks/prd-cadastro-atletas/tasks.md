@@ -8,7 +8,7 @@
 - [x] 4.0 API REST de atletas documentada
 - [x] 5.0 Preparação do frontend
 - [x] 6.0 Camada de dados do módulo de atletas
-- [ ] 7.0 Listagem paginada de atletas
+- [x] 7.0 Listagem paginada de atletas
 - [ ] 8.0 Cadastro e edição de atletas
 - [ ] 9.0 Exclusão de atletas e jornada por teclado
 - [ ] 10.0 Testes E2E de atletas

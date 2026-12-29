@@ -43,14 +43,14 @@ Desvios: apenas os das skills, descritos acima.
 
 ## Subtarefas
 
-- [ ] 7.1 Criar o ícone `assets/athlete-avatar.svg` e o componente `AthleteAvatar`.
-- [ ] 7.2 Criar `AthleteRowActions`, `AthleteRow` e `AthletesTable`.
-- [ ] 7.3 Criar `AthletesPagination`.
-- [ ] 7.4 Criar `AthletesLoading`, `AthletesLoadError` e `AthletesEmptyState`.
-- [ ] 7.5 Criar `AthletesHeader` e `AthletesContent`.
-- [ ] 7.6 Completar a `AthletesView` com `<title>`, cabeçalho e conteúdo, combinando `usePageParam` e `useAthletesPage`.
-- [ ] 7.7 Escrever os testes TU-27, TU-28 e TI-20 a TI-23.
-- [ ] 7.8 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm test` em `e2e/`, garantindo que tudo passa.
+- [x] 7.1 Criar o ícone `assets/athlete-avatar.svg` e o componente `AthleteAvatar`.
+- [x] 7.2 Criar `AthleteRowActions`, `AthleteRow` e `AthletesTable`.
+- [x] 7.3 Criar `AthletesPagination`.
+- [x] 7.4 Criar `AthletesLoading`, `AthletesLoadError` e `AthletesEmptyState`.
+- [x] 7.5 Criar `AthletesHeader` e `AthletesContent`.
+- [x] 7.6 Completar a `AthletesView` com `<title>`, cabeçalho e conteúdo, combinando `usePageParam` e `useAthletesPage`.
+- [x] 7.7 Escrever os testes TU-27, TU-28 e TI-20 a TI-23.
+- [x] 7.8 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm test` em `e2e/`, garantindo que tudo passa.
 
 ## Detalhes de implementação
 
@@ -74,15 +74,15 @@ Consulte no `techspec.md`:
 
 ### Testes de unidade
 
-- [ ] TU-27 — `AthleteRow` exibe avatar decorativo, nome, rótulo da posição, data e ações nomeadas com o atleta
-- [ ] TU-28 — `AthletesPagination` mostra "Página X de Y", total e desabilita os extremos
+- [x] TU-27 — `AthleteRow` exibe avatar decorativo, nome, rótulo da posição, data e ações nomeadas com o atleta
+- [x] TU-28 — `AthletesPagination` mostra "Página X de Y", total e desabilita os extremos
 
 ### Testes de integração
 
-- [ ] TI-20 — Listagem exibe linha com avatar, nome, posição e data
-- [ ] TI-21 — Navegação entre páginas com 23 atletas
-- [ ] TI-22 — Estado vazio com ação para o primeiro cadastro
-- [ ] TI-23 — Erro de carregamento com nova tentativa bem-sucedida
+- [x] TI-20 — Listagem exibe linha com avatar, nome, posição e data
+- [x] TI-21 — Navegação entre páginas com 23 atletas
+- [x] TI-22 — Estado vazio com ação para o primeiro cadastro
+- [x] TI-23 — Erro de carregamento com nova tentativa bem-sucedida
 
 ## Arquivos relevantes
 
