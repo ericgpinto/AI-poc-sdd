@@ -19,6 +19,10 @@ spring:
         jdbc:
           time_zone: UTC
 
+logging:
+  pattern:
+    level: "%5p [%X{correlationId:-}] %kvp"
+
 springdoc:
   override-with-generic-response: false
   swagger-ui:
