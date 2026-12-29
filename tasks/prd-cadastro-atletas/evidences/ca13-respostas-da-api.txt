@@ -1,0 +1,9 @@
+Requisições diretas à API (sem a interface). 'created' = atletas criados pela requisição.
+vazio              400 created=0 {"detail":"Corrija os campos indicados e tente novamente.","instance":"/api/athletes","status":400,"title":"Dados inválidos","type":"about:blank","errors":[{"field":"name","message":"Informe um nome c
+espacos            400 created=0 {"detail":"Corrija os campos indicados e tente novamente.","instance":"/api/athletes","status":400,"title":"Dados inválidos","type":"about:blank","errors":[{"field":"name","message":"Informe um nome c
+Lateral            400 created=0 {"detail":"Corrija os campos indicados e tente novamente.","instance":"/api/athletes","status":400,"title":"Dados inválidos","type":"about:blank","errors":[{"field":"position","message":"Escolha uma d
+sem nome           400 created=0 {"detail":"Corrija os campos indicados e tente novamente.","instance":"/api/athletes","status":400,"title":"Dados inválidos","type":"about:blank","errors":[{"field":"name","message":"Informe o nome do
+sem posicao        400 created=0 {"detail":"Corrija os campos indicados e tente novamente.","instance":"/api/athletes","status":400,"title":"Dados inválidos","type":"about:blank","errors":[{"field":"position","message":"Escolha a pos
+101                400 created=0 {"detail":"Corrija os campos indicados e tente novamente.","instance":"/api/athletes","status":400,"title":"Dados inválidos","type":"about:blank","errors":[{"field":"name","message":"Informe um nome c
+PUT vazio 400 4361726c6f7320536f757a61 MIDFIELDER
+PUT Lateral 400 4361726c6f7320536f757a61 MIDFIELDER

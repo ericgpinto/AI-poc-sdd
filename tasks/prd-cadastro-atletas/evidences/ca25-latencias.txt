@@ -1,0 +1,11 @@
+Latência em ms (p95, máximo), backend real com 10.000 atletas, 100 amostras por linha.
+athletes 10000
+list page 0 p95/max ms (6.5, 9.5)
+list page 499 p95/max ms (6.4, 7.9)
+list page 999 p95/max ms (6.0, 7.2)
+create p95/max (4.1, 9.2)
+update p95/max (3.9, 5.1)
+delete p95/max (3.0, 4.3)
+PASS CA-25 tela da página 1 exibida (438 ms)
+PASS CA-25 tela da página 500 exibida (851 ms)
+PASS CA-25 tela da página 1000 exibida (833 ms)

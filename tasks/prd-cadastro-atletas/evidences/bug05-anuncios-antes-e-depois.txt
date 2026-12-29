@@ -1,0 +1,3 @@
+MutationObserver na região role=status, duas exclusões em menos de 5 s.
+Antes da correção: ["Atleta excluído com sucesso."] (só a primeira exclusão gerou alteração no DOM)
+Depois da correção: cada uma das duas exclusões adiciona o texto à região viva (2 nós adicionados).
