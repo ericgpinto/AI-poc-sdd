@@ -17,7 +17,7 @@ final class AthleteApiDocs {
     static final String TAG_DESCRIPTION = "Cadastro de atletas";
     static final String LIST_SUMMARY = "Lista uma página de atletas, do cadastro mais recente para o mais antigo";
     static final String CREATE_SUMMARY = "Cadastra um atleta";
-    static final String UPDATE_SUMMARY = "Altera o nome e a posição de um atleta";
+    static final String UPDATE_SUMMARY = "Altera o nome, a posição e a nota de um atleta";
     static final String DELETE_SUMMARY = "Exclui um atleta permanentemente";
     static final String PAGE_PARAMETER = "Índice da página, a partir de 0";
     static final String ID_PARAMETER = "Identificador do atleta";

@@ -16,12 +16,13 @@ public class AthleteMapper {
     private static final ZoneId REGISTRATION_ZONE = ZoneId.of("America/Sao_Paulo");
 
     public AthleteProfile toProfile(final AthleteRequest request) {
-        return new AthleteProfile(request.name(), request.position(), null);
+        return new AthleteProfile(request.name(), request.position(), request.rating());
     }
 
     public AthleteResponse toResponse(final AthleteEntity entity) {
         final LocalDate registeredOn = entity.getCreatedAt().atZone(REGISTRATION_ZONE).toLocalDate();
-        return new AthleteResponse(entity.getId(), entity.getName(), entity.getPosition(), registeredOn);
+        return new AthleteResponse(
+                entity.getId(), entity.getName(), entity.getPosition(), entity.getRating(), registeredOn);
     }
 
     public AthletePageResponse toPageResponse(final Page<AthleteEntity> page) {

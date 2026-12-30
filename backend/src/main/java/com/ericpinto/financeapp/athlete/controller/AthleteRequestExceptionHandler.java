@@ -1,6 +1,7 @@
 package com.ericpinto.financeapp.athlete.controller;
 
 import com.ericpinto.financeapp.athlete.dto.InvalidField;
+import com.ericpinto.financeapp.athlete.dto.ValidRating;
 import com.ericpinto.financeapp.athlete.enums.AthleteField;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Comparator;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import tools.jackson.databind.exc.InvalidFormatException;
+import tools.jackson.databind.exc.MismatchedInputException;
 
 @Slf4j
 @RestControllerAdvice(assignableTypes = AthleteController.class)
@@ -35,8 +37,14 @@ public class AthleteRequestExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ProblemDetail handleUnreadableBody(
             final HttpMessageNotReadableException exception, final HttpServletRequest request) {
-        if (!isUnknownPosition(exception.getCause())) return AthleteProblemFactory.malformedRequest(request);
-        return refuse(List.of(new InvalidField(AthleteField.POSITION, UNKNOWN_POSITION_MESSAGE)), request);
+        final Throwable cause = exception.getCause();
+        if (isUnknownPosition(cause)) {
+            return refuse(List.of(new InvalidField(AthleteField.POSITION, UNKNOWN_POSITION_MESSAGE)), request);
+        }
+        if (isNonNumericRating(cause)) {
+            return refuse(List.of(new InvalidField(AthleteField.RATING, ValidRating.NOT_NUMERIC_MESSAGE)), request);
+        }
+        return AthleteProblemFactory.malformedRequest(request);
     }
 
     @ExceptionHandler({MethodArgumentTypeMismatchException.class, HandlerMethodValidationException.class})
@@ -46,8 +54,16 @@ public class AthleteRequestExceptionHandler {
 
     private static boolean isUnknownPosition(final Throwable cause) {
         return cause instanceof InvalidFormatException invalidFormat
-                && invalidFormat.getPath().stream()
-                        .anyMatch(reference -> AthleteField.POSITION.property().equals(reference.getPropertyName()));
+                && refersTo(invalidFormat, AthleteField.POSITION);
+    }
+
+    private static boolean isNonNumericRating(final Throwable cause) {
+        return cause instanceof MismatchedInputException mismatch && refersTo(mismatch, AthleteField.RATING);
+    }
+
+    private static boolean refersTo(final MismatchedInputException exception, final AthleteField field) {
+        return exception.getPath().stream()
+                .anyMatch(reference -> field.property().equals(reference.getPropertyName()));
     }
 
     private static ProblemDetail refuse(final List<InvalidField> fields, final HttpServletRequest request) {

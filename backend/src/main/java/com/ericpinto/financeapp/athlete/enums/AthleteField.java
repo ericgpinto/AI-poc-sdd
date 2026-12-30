@@ -5,7 +5,8 @@ import java.util.Locale;
 
 public enum AthleteField {
     NAME,
-    POSITION;
+    POSITION,
+    RATING;
 
     public static AthleteField fromProperty(final String property) {
         return valueOf(property.toUpperCase(Locale.ROOT));

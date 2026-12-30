@@ -46,7 +46,7 @@ class AthleteServiceTest {
     @Test
     void givenValidRequest_whenCreate_thenSavesTrimmedDataWithTheClockInstant() {
         when(repository.save(any(AthleteEntity.class))).then(returnsFirstArg());
-        final AthleteResponse response = service.create(new AthleteRequest("  Ana Lima  ", Position.GOALKEEPER));
+        final AthleteResponse response = service.create(new AthleteRequest("  Ana Lima  ", Position.GOALKEEPER, null));
         final ArgumentCaptor<AthleteEntity> saved = ArgumentCaptor.forClass(AthleteEntity.class);
         verify(repository).save(saved.capture());
         assertThat(saved.getValue())
@@ -58,7 +58,8 @@ class AthleteServiceTest {
     @Test
     void givenExistingAthlete_whenUpdate_thenChangesDataAndKeepsCreatedAt() {
         final AthleteEntity athlete = existingAthlete();
-        final AthleteResponse response = service.update(ID, new AthleteRequest("Carlos A. Souza", Position.FORWARD));
+        final AthleteResponse response =
+                service.update(ID, new AthleteRequest("Carlos A. Souza", Position.FORWARD, null));
         assertThat(athlete)
                 .extracting(AthleteEntity::getName, AthleteEntity::getPosition, AthleteEntity::getCreatedAt)
                 .containsExactly("Carlos A. Souza", Position.FORWARD, REGISTRATION);
@@ -69,7 +70,7 @@ class AthleteServiceTest {
     @Test
     void givenUnknownId_whenUpdate_thenThrowsNotFoundWithoutTheName() {
         when(repository.findById(ID)).thenReturn(Optional.empty());
-        assertThatThrownBy(() -> service.update(ID, new AthleteRequest("Ana Lima", Position.PIVOT)))
+        assertThatThrownBy(() -> service.update(ID, new AthleteRequest("Ana Lima", Position.PIVOT, null)))
                 .isInstanceOf(AthleteNotFoundException.class)
                 .hasMessageContaining(ID.toString())
                 .hasMessageNotContaining("Ana Lima");

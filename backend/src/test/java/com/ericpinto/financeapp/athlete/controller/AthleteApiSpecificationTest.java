@@ -75,7 +75,7 @@ class AthleteApiSpecificationTest {
                 .bodyJson()
                 .extractingPath("$.components.schemas.InvalidField.properties.field.enum")
                 .asArray()
-                .containsExactly("name", "position");
+                .containsExactly("name", "position", "rating");
     }
 
     @Test

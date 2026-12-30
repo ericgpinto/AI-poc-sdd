@@ -48,15 +48,15 @@ Desvio justificado: a nota ausente é `null`, e não `Optional`, porque é um co
 
 ## Subtarefas
 
-- [ ] 2.1 Criar `ValidRating`, `RatingValidator` e `RatingDeserializer` e acrescentar `rating` a `AthleteRequest`, com os testes TU-01 a TU-04.
-- [ ] 2.2 Acrescentar `rating` a `AthleteResponse` e incluir a nota em `AthleteMapper.toResponse` e `toProfile`, com o TU-08.
-- [ ] 2.3 Adaptar os testes existentes aos novos construtores de `AthleteRequest` e `AthleteResponse` e ao JSON estrito com `rating`.
-- [ ] 2.4 Escrever os testes do serviço TU-09, TU-10 e TU-11.
-- [ ] 2.5 Acrescentar `RATING` a `AthleteField` e tratar a falha de tipo da nota em `AthleteRequestExceptionHandler`, com os testes TI-01 a TI-05.
-- [ ] 2.6 Escrever os testes de fluxo com banco real TI-06 e TI-07.
-- [ ] 2.7 Documentar a nota no OpenAPI e atualizar `UPDATE_SUMMARY`, com o TI-12 e o enum de `InvalidField.field` em `AthleteApiSpecificationTest`.
-- [ ] 2.8 Incluir atletas com e sem nota em `AthleteListPerformanceTest` e criar `AthleteWritePerformanceTest`, que juntos cobrem o TI-11.
-- [ ] 2.9 Executar `./gradlew check` em `backend/`, com cobertura de no mínimo 80%, e `npm test` em `e2e/`, para confirmar que o frontend atual continua funcionando.
+- [x] 2.1 Criar `ValidRating`, `RatingValidator` e `RatingDeserializer` e acrescentar `rating` a `AthleteRequest`, com os testes TU-01 a TU-04.
+- [x] 2.2 Acrescentar `rating` a `AthleteResponse` e incluir a nota em `AthleteMapper.toResponse` e `toProfile`, com o TU-08.
+- [x] 2.3 Adaptar os testes existentes aos novos construtores de `AthleteRequest` e `AthleteResponse` e ao JSON estrito com `rating`.
+- [x] 2.4 Escrever os testes do serviço TU-09, TU-10 e TU-11.
+- [x] 2.5 Acrescentar `RATING` a `AthleteField` e tratar a falha de tipo da nota em `AthleteRequestExceptionHandler`, com os testes TI-01 a TI-05.
+- [x] 2.6 Escrever os testes de fluxo com banco real TI-06 e TI-07.
+- [x] 2.7 Documentar a nota no OpenAPI e atualizar `UPDATE_SUMMARY`, com o TI-12 e o enum de `InvalidField.field` em `AthleteApiSpecificationTest`.
+- [x] 2.8 Incluir atletas com e sem nota em `AthleteListPerformanceTest` e criar `AthleteWritePerformanceTest`, que juntos cobrem o TI-11.
+- [x] 2.9 Executar `./gradlew check` em `backend/`, com cobertura de no mínimo 80%, e `npm test` em `e2e/`, para confirmar que o frontend atual continua funcionando.
 
 ## Detalhes de implementação
 
@@ -100,26 +100,26 @@ Pontos de atenção:
 
 ### Testes de unidade
 
-- [ ] TU-01 — Validação aceita nota nula, 0, 0.0, 0.1, 7, 9.9, 10 e 10.0
-- [ ] TU-02 — Validação recusa -0.1, -1, 10.1, 11 e 1e999999999
-- [ ] TU-03 — Validação recusa 4.85, 7.50 e 1e-999999999
-- [ ] TU-04 — Validação de 10.05 e -0.05 informa só a faixa
-- [ ] TU-08 — `AthleteMapper` diferencia nota 0.0 de nota ausente
-- [ ] TU-09 — `AthleteService.create` grava a nota informada
-- [ ] TU-10 — `AthleteService.update` altera e remove a nota
-- [ ] TU-11 — Logs do serviço não registram a nota
+- [x] TU-01 — Validação aceita nota nula, 0, 0.0, 0.1, 7, 9.9, 10 e 10.0
+- [x] TU-02 — Validação recusa -0.1, -1, 10.1, 11 e 1e999999999
+- [x] TU-03 — Validação recusa 4.85, 7.50 e 1e-999999999
+- [x] TU-04 — Validação de 10.05 e -0.05 informa só a faixa
+- [x] TU-08 — `AthleteMapper` diferencia nota 0.0 de nota ausente
+- [x] TU-09 — `AthleteService.create` grava a nota informada
+- [x] TU-10 — `AthleteService.update` altera e remove a nota
+- [x] TU-11 — Logs do serviço não registram a nota
 
 ### Testes de integração
 
-- [ ] TI-01 — Contrato JSON do cadastro com nota, com `null` e sem o campo
-- [ ] TI-02 — `POST` e `PUT` recusam `"8.5"`, `"abc"`, `""`, `" "`, `true`, `{}` e `[8.5]`
-- [ ] TI-03 — `POST` e `PUT` recusam notas fora da faixa e com duas casas
-- [ ] TI-04 — Nome vazio e nota 11 são recusados juntos
-- [ ] TI-05 — Nota recusada não aparece no log
-- [ ] TI-06 — Cadastrar, alterar e remover a nota persiste e não muda a ordem
-- [ ] TI-07 — Requisição com nota inválida não altera o banco
-- [ ] TI-11 — p95 de listar, cadastrar e alterar com 10.000 atletas, com e sem nota
-- [ ] TI-12 — OpenAPI descreve a nota
+- [x] TI-01 — Contrato JSON do cadastro com nota, com `null` e sem o campo
+- [x] TI-02 — `POST` e `PUT` recusam `"8.5"`, `"abc"`, `""`, `" "`, `true`, `{}` e `[8.5]`
+- [x] TI-03 — `POST` e `PUT` recusam notas fora da faixa e com duas casas
+- [x] TI-04 — Nome vazio e nota 11 são recusados juntos
+- [x] TI-05 — Nota recusada não aparece no log
+- [x] TI-06 — Cadastrar, alterar e remover a nota persiste e não muda a ordem
+- [x] TI-07 — Requisição com nota inválida não altera o banco
+- [x] TI-11 — p95 de listar, cadastrar e alterar com 10.000 atletas, com e sem nota
+- [x] TI-12 — OpenAPI descreve a nota
 
 ## Arquivos relevantes
 

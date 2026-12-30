@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.ericpinto.financeapp.athlete.service.AthleteService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -39,6 +41,16 @@ class AthleteLoggingTest {
     void givenARequest_whenLogged_thenTheLineCarriesACorrelationId(final CapturedOutput output) {
         refuseARequest();
         assertThat(output).containsPattern("\\[[0-9a-f-]{36}] .*Request refused by validation");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"73.25", "\"sigilosa\""})
+    void givenARefusedRating_whenLogged_thenOnlyTheFieldNameIsPrinted(
+            final String rating, final CapturedOutput output) {
+        assertThat(mvc.post().uri("/api/athletes").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\": \"Ana\", \"position\": \"PIVOT\", \"rating\": %s}".formatted(rating)))
+                .hasStatus4xxClientError();
+        assertThat(output).contains("fields=\"[rating]\"").doesNotContain("73.25", "sigilosa");
     }
 
     private void refuseARequest() {
