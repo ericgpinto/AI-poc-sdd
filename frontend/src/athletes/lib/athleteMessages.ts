@@ -21,6 +21,10 @@ export const ATHLETE_MESSAGES = {
   nameTooShort: "Informe um nome com pelo menos 2 caracteres.",
   nameTooLong: "Informe um nome com no máximo 100 caracteres.",
   positionRequired: "Escolha a posição do atleta.",
+  ratingNotNumeric: "Informe a nota em números, por exemplo 7,5.",
+  ratingOutOfRange: "Informe uma nota de 0,0 a 10,0.",
+  ratingTooPrecise:
+    "Informe a nota com no máximo uma casa decimal, por exemplo 7,5.",
   created: "Atleta cadastrado com sucesso.",
   updated: "Atleta atualizado com sucesso.",
   deleted: "Atleta excluído com sucesso.",

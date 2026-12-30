@@ -1,7 +1,7 @@
 import { validateAthleteInput } from "@/athletes/lib/athleteValidation";
 
 function validateName(name: string) {
-  return validateAthleteInput({ name, position: "MIDFIELDER" });
+  return validateAthleteInput({ name, position: "MIDFIELDER", rating: "" });
 }
 
 describe("validateAthleteInput", () => {
@@ -27,16 +27,35 @@ describe("validateAthleteInput", () => {
       const name = "a".repeat(length);
       expect(validateName(`  ${name}  `)).toEqual({
         isValid: true,
-        input: { name, position: "MIDFIELDER" },
+        input: { name, position: "MIDFIELDER", rating: null },
       });
     },
   );
 
   it("given no position, then requires one", () => {
-    const result = validateAthleteInput({ name: "Ana Lima", position: "" });
+    const result = validateAthleteInput({
+      name: "Ana Lima",
+      position: "",
+      rating: "",
+    });
     expect(result).toEqual({
       isValid: false,
       errors: { position: "Escolha a posição do atleta." },
+    });
+  });
+
+  it("given an empty name and a rating of 11, then reports both fields", () => {
+    const result = validateAthleteInput({
+      name: "",
+      position: "MIDFIELDER",
+      rating: "11",
+    });
+    expect(result).toEqual({
+      isValid: false,
+      errors: {
+        name: "Informe o nome do atleta.",
+        rating: "Informe uma nota de 0,0 a 10,0.",
+      },
     });
   });
 });

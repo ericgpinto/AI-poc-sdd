@@ -5,6 +5,7 @@ export interface Athlete {
   id: string;
   name: string;
   position: Position;
+  rating: number | null;
   registeredOn: string;
 }
 
@@ -19,16 +20,19 @@ export interface AthletePage {
 export interface AthleteInput {
   name: string;
   position: Position;
+  rating: number | null;
 }
 
 export interface AthleteFormValues {
   name: string;
   position: Position | "";
+  rating: string;
 }
 
 export interface AthleteFieldErrors {
   name?: string;
   position?: string;
+  rating?: string;
 }
 
 export type AthletesPageState =

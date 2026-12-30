@@ -15,7 +15,7 @@ type Submit = (input: AthleteInput) => Promise<SaveResult>;
 
 function Harness({ onSubmit }: { onSubmit: Submit }) {
   const form = useAthleteForm({
-    initial: { name: "", position: "" },
+    initial: { name: "", position: "", rating: "" },
     onSubmit,
   });
   return <AthleteForm form={form} onCancel={() => {}} />;
@@ -49,6 +49,7 @@ describe("useAthleteForm", () => {
     expect(onSubmit).toHaveBeenCalledWith({
       name: "Ana Lima",
       position: "GOALKEEPER",
+      rating: null,
     });
     expect(button("Salvar")).toBeDisabled();
     expect(button("Cancelar")).toBeDisabled();

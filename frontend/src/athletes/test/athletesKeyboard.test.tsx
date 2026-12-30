@@ -41,6 +41,7 @@ describe("keyboard-only journey", () => {
     expect(service.create).toHaveBeenCalledWith({
       name: "Bia Reis",
       position: "WINGER",
+      rating: null,
     });
     expect(button("Novo atleta")).toHaveFocus();
   });
@@ -53,6 +54,7 @@ describe("keyboard-only journey", () => {
     expect(service.update).toHaveBeenCalledWith(ANA.id, {
       name: "Ana Lima Souza",
       position: "GOALKEEPER",
+      rating: null,
     });
     expect(button("Editar Ana Lima")).toHaveFocus();
   });

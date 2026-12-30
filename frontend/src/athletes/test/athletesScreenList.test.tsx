@@ -12,6 +12,7 @@ const CARLOS: Athlete = {
   id: "0e7a1d52-8c3b-4f6a-a1e4-6d2b9c0f7a33",
   name: "Carlos Souza",
   position: "MIDFIELDER",
+  rating: null,
   registeredOn: "2026-03-15",
 };
 
