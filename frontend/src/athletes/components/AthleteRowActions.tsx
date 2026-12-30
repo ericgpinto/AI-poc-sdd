@@ -16,7 +16,7 @@ export function AthleteRowActions({
   actions,
 }: AthleteRowActionsProps) {
   return (
-    <div className="flex gap-2 sm:justify-end">
+    <div className="flex gap-2 md:justify-end">
       <button
         type="button"
         className={BUTTON_CLASSES.secondary}
