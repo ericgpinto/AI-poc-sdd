@@ -24,7 +24,7 @@ export class ScreenErrorBoundary extends Component<
   override render() {
     if (!this.state.hasError) return this.props.children;
     return (
-      <p role="alert" className="text-red-800">
+      <p role="alert" className="text-error">
         {SCREEN_ERROR_MESSAGE}
       </p>
     );

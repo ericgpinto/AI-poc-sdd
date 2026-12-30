@@ -29,8 +29,7 @@ describe("AthleteRow", () => {
 
   it("given the avatar, then it is hidden from assistive technologies", () => {
     const { container } = renderRow();
-    const avatar = container.querySelector("img");
-    expect(avatar).toHaveAttribute("alt", "");
+    const avatar = container.querySelector("svg");
     expect(avatar).toHaveAttribute("aria-hidden", "true");
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });

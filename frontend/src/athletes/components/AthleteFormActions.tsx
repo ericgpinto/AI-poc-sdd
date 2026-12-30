@@ -1,5 +1,5 @@
 import { ATHLETE_MESSAGES } from "@/athletes/lib/athleteMessages";
-import { BUTTON_CLASSES } from "@/athletes/lib/buttonClasses";
+import { BUTTON_CLASSES } from "@/shared/lib/buttonClasses";
 
 interface AthleteFormActionsProps {
   isSubmitting: boolean;

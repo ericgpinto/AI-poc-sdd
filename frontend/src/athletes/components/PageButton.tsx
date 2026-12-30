@@ -1,5 +1,5 @@
 import type { Ref } from "react";
-import { BUTTON_CLASSES } from "@/athletes/lib/buttonClasses";
+import { BUTTON_CLASSES } from "@/shared/lib/buttonClasses";
 
 interface PageButtonProps {
   label: string;

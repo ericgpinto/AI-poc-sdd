@@ -13,7 +13,7 @@ export function AthletesTable({ athletes, actions }: AthletesTableProps) {
     <table
       role="table"
       aria-label={ATHLETE_MESSAGES.title}
-      className="w-full overflow-hidden rounded-xl bg-white text-left text-sm shadow-sm max-sm:block"
+      className="w-full overflow-hidden rounded-xl bg-surface text-left text-sm shadow-sm ring-1 ring-surface-edge max-sm:block"
     >
       <AthletesTableHead />
       <tbody role="rowgroup" className="max-sm:block">

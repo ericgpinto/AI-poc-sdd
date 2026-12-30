@@ -34,7 +34,7 @@ describe("athletes screen list", () => {
     const row = await screen.findByRole("row", { name: /Carlos Souza/ });
     expect(within(row).getByText("Meia")).toBeVisible();
     expect(within(row).getByText("15/03/2026")).toBeVisible();
-    expect(row.querySelector("img")).toHaveAttribute("aria-hidden", "true");
+    expect(row.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     expect(within(row).queryByRole("img")).not.toBeInTheDocument();
   });
 

@@ -15,7 +15,7 @@ export function AthletesTableHead() {
   return (
     <thead
       role="rowgroup"
-      className="bg-slate-100 text-slate-700 max-sm:sr-only"
+      className="bg-surface-muted text-ink-soft max-sm:sr-only"
     >
       <tr role="row">
         {COLUMNS.map((column) => (
