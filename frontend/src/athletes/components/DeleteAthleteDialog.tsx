@@ -32,7 +32,7 @@ export function DeleteAthleteDialog(props: DeleteAthleteDialogProps) {
       onClose={onClose}
     >
       <div className="space-y-4">
-        <p id={messageId} className="wrap-anywhere text-slate-600">
+        <p id={messageId} className="wrap-anywhere text-ink-muted">
           {deleteConfirmationMessage(athlete.name)}
         </p>
         <DialogError message={error} />

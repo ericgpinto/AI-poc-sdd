@@ -1,1 +1,73 @@
 @import "tailwindcss";
+
+@theme {
+  --color-canvas: var(--color-slate-50);
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-slate-100);
+  --color-surface-edge: transparent;
+  --color-scrim: var(--color-slate-900);
+  --color-ink: var(--color-slate-900);
+  --color-ink-soft: var(--color-slate-700);
+  --color-ink-muted: var(--color-slate-600);
+  --color-line: var(--color-slate-200);
+  --color-line-control: var(--color-slate-300);
+  --color-line-field: var(--color-slate-500);
+  --color-accent: var(--color-emerald-800);
+  --color-accent-hover: var(--color-emerald-900);
+  --color-focus: var(--color-emerald-700);
+  --color-danger: var(--color-red-700);
+  --color-danger-surface: var(--color-red-50);
+  --color-danger-line: var(--color-red-300);
+  --color-destructive: var(--color-red-700);
+  --color-destructive-hover: var(--color-red-800);
+  --color-error: var(--color-red-800);
+  --color-error-strong: var(--color-red-900);
+  --color-success: var(--color-emerald-900);
+  --color-success-surface: var(--color-emerald-50);
+  --color-success-line: var(--color-emerald-300);
+  --color-avatar: #e2e8f0;
+  --color-avatar-figure: #64748b;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: var(--color-canvas);
+  --color-canvas: var(--color-slate-950);
+  --color-surface: var(--color-slate-900);
+  --color-surface-muted: var(--color-slate-800);
+  --color-surface-edge: var(--color-slate-700);
+  --color-scrim: var(--color-black);
+  --color-ink: var(--color-slate-100);
+  --color-ink-soft: var(--color-slate-200);
+  --color-ink-muted: var(--color-slate-300);
+  --color-line: var(--color-slate-800);
+  --color-line-control: var(--color-slate-600);
+  --color-line-field: var(--color-slate-400);
+  --color-accent: var(--color-emerald-700);
+  --color-accent-hover: var(--color-emerald-800);
+  --color-focus: var(--color-emerald-400);
+  --color-danger: var(--color-red-400);
+  --color-danger-surface: var(--color-red-950);
+  --color-danger-line: var(--color-red-800);
+  --color-destructive: var(--color-red-600);
+  --color-destructive-hover: var(--color-red-700);
+  --color-error: var(--color-red-300);
+  --color-error-strong: var(--color-red-100);
+  --color-success: var(--color-emerald-100);
+  --color-success-surface: var(--color-emerald-950);
+  --color-success-line: var(--color-emerald-700);
+  --color-avatar: var(--color-slate-700);
+  --color-avatar-figure: var(--color-slate-400);
+}
+
+:root[data-theme-switching],
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after,
+:root[data-theme-switching] *::backdrop {
+  transition: none !important;
+}

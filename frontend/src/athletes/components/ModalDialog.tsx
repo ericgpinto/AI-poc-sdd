@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, type ReactNode } from "react";
 import { useDialogDismissal } from "@/athletes/hooks/useDialogDismissal";
 
 const DIALOG_CLASSES =
-  "m-auto w-[min(28rem,calc(100%-2rem))] rounded-xl bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-900/50";
+  "m-auto w-[min(28rem,calc(100%-2rem))] rounded-xl bg-surface p-6 text-ink shadow-xl ring-1 ring-surface-edge backdrop:bg-scrim/50";
 
 interface ModalDialogProps {
   title: string;

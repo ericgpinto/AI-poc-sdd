@@ -6,8 +6,8 @@ import { POSITION_LABELS } from "@/athletes/lib/positions";
 import type { Athlete, AthleteActions } from "@/athletes/types/athlete";
 
 const ROW_CLASSES =
-  "border-t border-slate-200 max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:gap-x-4 max-sm:gap-y-3 max-sm:p-4";
-const CELL_CLASSES = "text-slate-600 sm:px-4 sm:py-3";
+  "border-t border-line max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:gap-x-4 max-sm:gap-y-3 max-sm:p-4";
+const CELL_CLASSES = "text-ink-muted sm:px-4 sm:py-3";
 
 interface AthleteRowProps {
   athlete: Athlete;
@@ -20,7 +20,7 @@ export function AthleteRow({ athlete, actions }: AthleteRowProps) {
       <td role="cell" className="max-sm:w-full sm:px-4 sm:py-3">
         <div className="flex items-center gap-3">
           <AthleteAvatar />
-          <span className="min-w-0 font-medium wrap-anywhere text-slate-900">
+          <span className="min-w-0 font-medium wrap-anywhere text-ink">
             {athlete.name}
           </span>
         </div>

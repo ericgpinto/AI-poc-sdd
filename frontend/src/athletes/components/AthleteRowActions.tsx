@@ -3,7 +3,7 @@ import {
   deleteAthleteLabel,
   editAthleteLabel,
 } from "@/athletes/lib/athleteMessages";
-import { BUTTON_CLASSES } from "@/athletes/lib/buttonClasses";
+import { BUTTON_CLASSES } from "@/shared/lib/buttonClasses";
 import type { Athlete, AthleteActions } from "@/athletes/types/athlete";
 
 interface AthleteRowActionsProps {

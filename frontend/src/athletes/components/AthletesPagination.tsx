@@ -21,7 +21,7 @@ export function AthletesPagination(props: AthletesPaginationProps) {
   const { previousRef, nextRef } = usePaginationFocus(pageNumber);
   return (
     <nav aria-label={ATHLETE_MESSAGES.paginationLabel} className={NAV_CLASSES}>
-      <p className="text-slate-600">{athleteCount(page.totalElements)}</p>
+      <p className="text-ink-muted">{athleteCount(page.totalElements)}</p>
       <div className="flex flex-wrap items-center gap-3">
         <PageButton
           ref={previousRef}
