@@ -47,14 +47,14 @@ Desvios: nenhum.
 
 ## Subtarefas
 
-- [ ] 3.1 Acrescentar `rating` aos tipos de `types/athlete.ts` e as três mensagens de erro a `athleteMessages.ts`.
-- [ ] 3.2 Criar `lib/athleteRating.ts`, com os testes TU-12 a TU-19.
-- [ ] 3.3 Incluir a nota em `validateAthleteInput`, com o TU-20.
-- [ ] 3.4 Criar `lib/athleteFormValues.ts` e usá-lo em `AthleteFormDialog`, no lugar da lógica atual, com os testes TU-21 e TI-20.
-- [ ] 3.5 Incluir `rating` em `isAthlete` e `"rating"` em `InvalidField.field`, com os testes TU-25 e TU-26.
-- [ ] 3.6 Atualizar as fixtures, os literais e os corpos esperados nos testes existentes.
-- [ ] 3.7 Acrescentar `rating` a `SAMPLE` em `e2e/tests/support/mockApi.ts`.
-- [ ] 3.8 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm run typecheck && npm test` em `e2e/`, garantindo que tudo passa e que a cobertura é de no mínimo 80%.
+- [x] 3.1 Acrescentar `rating` aos tipos de `types/athlete.ts` e as três mensagens de erro a `athleteMessages.ts`.
+- [x] 3.2 Criar `lib/athleteRating.ts`, com os testes TU-12 a TU-19.
+- [x] 3.3 Incluir a nota em `validateAthleteInput`, com o TU-20.
+- [x] 3.4 Criar `lib/athleteFormValues.ts` e usá-lo em `AthleteFormDialog`, no lugar da lógica atual, com os testes TU-21 e TI-20.
+- [x] 3.5 Incluir `rating` em `isAthlete` e `"rating"` em `InvalidField.field`, com os testes TU-25 e TU-26.
+- [x] 3.6 Atualizar as fixtures, os literais e os corpos esperados nos testes existentes.
+- [x] 3.7 Acrescentar `rating` a `SAMPLE` em `e2e/tests/support/mockApi.ts`.
+- [x] 3.8 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm run typecheck && npm test` em `e2e/`, garantindo que tudo passa e que a cobertura é de no mínimo 80%.
 
 ## Detalhes de implementação
 
@@ -100,22 +100,22 @@ Pontos de atenção:
 
 ### Testes de unidade
 
-- [ ] TU-12 — `parseRating` aceita vírgula, ponto, inteiros, limites e espaços nas extremidades
-- [ ] TU-13 — `parseRating` trata vazio e só espaços como sem nota
-- [ ] TU-14 — `parseRating` recusa "abc", "8,", ",5", "1.000,5" e "1e1"
-- [ ] TU-15 — `parseRating` recusa "-1", "10,1" e "11"
-- [ ] TU-16 — `parseRating` recusa "4,85" e "7,50"
-- [ ] TU-17 — `parseRating` informa a faixa antes das casas decimais
-- [ ] TU-18 — `formatRating` usa vírgula e uma casa
-- [ ] TU-19 — As 101 notas possíveis sobrevivem à ida e volta entre texto e número
-- [ ] TU-20 — `validateAthleteInput` reúne erros de nome e nota
-- [ ] TU-21 — `toFormValues` preenche a nota da edição
-- [ ] TU-25 — `isAthlete` exige nota numérica ou nula
-- [ ] TU-26 — Erro 400 com `field: "rating"` vira erro do campo
+- [x] TU-12 — `parseRating` aceita vírgula, ponto, inteiros, limites e espaços nas extremidades
+- [x] TU-13 — `parseRating` trata vazio e só espaços como sem nota
+- [x] TU-14 — `parseRating` recusa "abc", "8,", ",5", "1.000,5" e "1e1"
+- [x] TU-15 — `parseRating` recusa "-1", "10,1" e "11"
+- [x] TU-16 — `parseRating` recusa "4,85" e "7,50"
+- [x] TU-17 — `parseRating` informa a faixa antes das casas decimais
+- [x] TU-18 — `formatRating` usa vírgula e uma casa
+- [x] TU-19 — As 101 notas possíveis sobrevivem à ida e volta entre texto e número
+- [x] TU-20 — `validateAthleteInput` reúne erros de nome e nota
+- [x] TU-21 — `toFormValues` preenche a nota da edição
+- [x] TU-25 — `isAthlete` exige nota numérica ou nula
+- [x] TU-26 — Erro 400 com `field: "rating"` vira erro do campo
 
 ### Testes de integração
 
-- [ ] TI-20 — Alterar só a posição mantém a nota
+- [x] TI-20 — Alterar só a posição mantém a nota
 
 ## Arquivos relevantes
 
