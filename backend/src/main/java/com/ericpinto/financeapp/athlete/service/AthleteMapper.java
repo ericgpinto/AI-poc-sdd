@@ -1,8 +1,10 @@
 package com.ericpinto.financeapp.athlete.service;
 
 import com.ericpinto.financeapp.athlete.dto.AthletePageResponse;
+import com.ericpinto.financeapp.athlete.dto.AthleteRequest;
 import com.ericpinto.financeapp.athlete.dto.AthleteResponse;
 import com.ericpinto.financeapp.athlete.persistence.AthleteEntity;
+import com.ericpinto.financeapp.athlete.persistence.AthleteProfile;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
@@ -12,6 +14,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class AthleteMapper {
     private static final ZoneId REGISTRATION_ZONE = ZoneId.of("America/Sao_Paulo");
+
+    public AthleteProfile toProfile(final AthleteRequest request) {
+        return new AthleteProfile(request.name(), request.position(), null);
+    }
 
     public AthleteResponse toResponse(final AthleteEntity entity) {
         final LocalDate registeredOn = entity.getCreatedAt().atZone(REGISTRATION_ZONE).toLocalDate();

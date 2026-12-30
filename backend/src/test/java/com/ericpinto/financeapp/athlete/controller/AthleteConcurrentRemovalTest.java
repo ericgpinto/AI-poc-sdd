@@ -8,6 +8,7 @@ import static org.mockito.Mockito.mockingDetails;
 import com.ericpinto.financeapp.TestcontainersConfiguration;
 import com.ericpinto.financeapp.athlete.enums.Position;
 import com.ericpinto.financeapp.athlete.persistence.AthleteEntity;
+import com.ericpinto.financeapp.athlete.persistence.AthleteProfile;
 import com.ericpinto.financeapp.athlete.persistence.AthleteRepository;
 import java.time.Instant;
 import java.util.UUID;
@@ -70,7 +71,7 @@ class AthleteConcurrentRemovalTest {
 
     private UUID registerAthleteRemovedRightAfterBeingRead() {
         final UUID id = repository.saveAndFlush(AthleteEntity.register(
-                "Ana Lima", Position.PIVOT, Instant.parse("2026-01-15T12:00:00Z"))).getId();
+                new AthleteProfile("Ana Lima", Position.PIVOT, null), Instant.parse("2026-01-15T12:00:00Z"))).getId();
         doAnswer(invocation -> {
             final Object found = mockingDetails(repository).getMockCreationSettings()
                     .getDefaultAnswer()

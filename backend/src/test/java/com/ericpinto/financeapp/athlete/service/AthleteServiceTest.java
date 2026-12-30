@@ -13,6 +13,7 @@ import com.ericpinto.financeapp.athlete.dto.AthleteResponse;
 import com.ericpinto.financeapp.athlete.enums.Position;
 import com.ericpinto.financeapp.athlete.exception.AthleteNotFoundException;
 import com.ericpinto.financeapp.athlete.persistence.AthleteEntity;
+import com.ericpinto.financeapp.athlete.persistence.AthleteProfile;
 import com.ericpinto.financeapp.athlete.persistence.AthleteRepository;
 import java.time.Clock;
 import java.time.Instant;
@@ -90,7 +91,8 @@ class AthleteServiceTest {
     }
 
     private AthleteEntity existingAthlete() {
-        final AthleteEntity athlete = AthleteEntity.register("Carlos Souza", Position.MIDFIELDER, REGISTRATION);
+        final AthleteProfile profile = new AthleteProfile("Carlos Souza", Position.MIDFIELDER, null);
+        final AthleteEntity athlete = AthleteEntity.register(profile, REGISTRATION);
         when(repository.findById(ID)).thenReturn(Optional.of(athlete));
         return athlete;
     }

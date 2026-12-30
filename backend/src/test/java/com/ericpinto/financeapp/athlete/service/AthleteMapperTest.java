@@ -6,6 +6,7 @@ import com.ericpinto.financeapp.athlete.dto.AthletePageResponse;
 import com.ericpinto.financeapp.athlete.dto.AthleteResponse;
 import com.ericpinto.financeapp.athlete.enums.Position;
 import com.ericpinto.financeapp.athlete.persistence.AthleteEntity;
+import com.ericpinto.financeapp.athlete.persistence.AthleteProfile;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -40,7 +41,8 @@ class AthleteMapperTest {
     }
 
     private static AthleteEntity athleteCreatedAt(final Instant createdAt) {
-        final AthleteEntity athlete = AthleteEntity.register("Ana Lima", Position.GOALKEEPER, createdAt);
+        final AthleteProfile profile = new AthleteProfile("Ana Lima", Position.GOALKEEPER, null);
+        final AthleteEntity athlete = AthleteEntity.register(profile, createdAt);
         ReflectionTestUtils.setField(athlete, "id", ID);
         return athlete;
     }

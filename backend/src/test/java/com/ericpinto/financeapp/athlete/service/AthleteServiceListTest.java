@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 import com.ericpinto.financeapp.athlete.dto.AthletePageResponse;
 import com.ericpinto.financeapp.athlete.enums.Position;
 import com.ericpinto.financeapp.athlete.persistence.AthleteEntity;
+import com.ericpinto.financeapp.athlete.persistence.AthleteProfile;
 import com.ericpinto.financeapp.athlete.persistence.AthleteRepository;
 import java.time.Clock;
 import java.time.Instant;
@@ -86,6 +87,7 @@ class AthleteServiceListTest {
     }
 
     private static AthleteEntity athlete() {
-        return AthleteEntity.register("Ana Lima", Position.GOALKEEPER, Instant.parse("2026-01-02T12:00:00Z"));
+        return AthleteEntity.register(
+                new AthleteProfile("Ana Lima", Position.GOALKEEPER, null), Instant.parse("2026-01-02T12:00:00Z"));
     }
 }

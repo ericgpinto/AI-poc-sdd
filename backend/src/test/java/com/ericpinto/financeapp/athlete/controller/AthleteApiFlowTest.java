@@ -7,6 +7,7 @@ import com.ericpinto.financeapp.athlete.dto.AthletePageResponse;
 import com.ericpinto.financeapp.athlete.dto.AthleteResponse;
 import com.ericpinto.financeapp.athlete.enums.Position;
 import com.ericpinto.financeapp.athlete.persistence.AthleteEntity;
+import com.ericpinto.financeapp.athlete.persistence.AthleteProfile;
 import com.ericpinto.financeapp.athlete.persistence.AthleteRepository;
 import java.io.UnsupportedEncodingException;
 import java.time.Instant;
@@ -53,7 +54,8 @@ class AthleteApiFlowTest {
     @Test
     void givenInvalidRequests_whenSent_thenNothingIsCreatedOrChanged() {
         final AthleteEntity athlete = repository.saveAndFlush(
-                AthleteEntity.register("Ana Lima", Position.PIVOT, Instant.parse("2026-01-15T12:00:00Z")));
+                AthleteEntity.register(
+                        new AthleteProfile("Ana Lima", Position.PIVOT, null), Instant.parse("2026-01-15T12:00:00Z")));
         assertThat(mvc.post().uri(PATH).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"name\": \" \", \"position\": \"PIVOT\"}"))
                 .hasStatus(HttpStatus.BAD_REQUEST);
