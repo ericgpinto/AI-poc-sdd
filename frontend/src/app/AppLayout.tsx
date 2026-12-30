@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router";
 import { ATHLETES_PATH } from "@/app/paths";
+import { ThemeToggle } from "@/theme/components/ThemeToggle";
 
 const APP_NAME = "SDD Finance";
 const LINK_CLASSES =
@@ -13,11 +14,14 @@ export function AppLayout() {
           <span className="text-lg font-semibold tracking-tight">
             {APP_NAME}
           </span>
-          <nav aria-label="Principal">
-            <NavLink to={ATHLETES_PATH} className={LINK_CLASSES}>
-              Atletas
-            </NavLink>
-          </nav>
+          <div className="flex items-center gap-2">
+            <nav aria-label="Principal">
+              <NavLink to={ATHLETES_PATH} className={LINK_CLASSES}>
+                Atletas
+              </NavLink>
+            </nav>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 py-8">

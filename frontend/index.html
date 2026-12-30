@@ -4,6 +4,26 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (() => {
+        const STORAGE_KEY = "sdd-finance:theme";
+        const DARK_QUERY = "(prefers-color-scheme: dark)";
+        const readChoice = () => {
+          try {
+            return sessionStorage.getItem(STORAGE_KEY);
+          } catch {
+            return null;
+          }
+        };
+        const choice = readChoice();
+        const isChoice = choice === "light" || choice === "dark";
+        const system = matchMedia(DARK_QUERY).matches ? "dark" : "light";
+        const theme = isChoice ? choice : system;
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="color-scheme"]').content = theme;
+      })();
+    </script>
     <title>SDD Finance</title>
   </head>
   <body>
