@@ -39,6 +39,9 @@ export const ATHLETE_MESSAGES = {
   nameLabel: "Nome",
   positionLabel: "Posição",
   positionPlaceholder: "Selecione a posição",
+  ratingLabel: "Nota",
+  optionalMark: "(opcional)",
+  ratingHint: "De 0,0 a 10,0, com uma casa decimal.",
   confirmDelete: "Excluir atleta",
 } as const;
 

@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { FieldError } from "@/athletes/components/FieldError";
 import { PositionOptions } from "@/athletes/components/PositionOptions";
 import { ATHLETE_MESSAGES } from "@/athletes/lib/athleteMessages";
 import { FIELD_CLASSES } from "@/athletes/lib/fieldClasses";
@@ -33,11 +34,7 @@ export function AthletePositionField(props: AthletePositionFieldProps) {
       >
         <PositionOptions />
       </select>
-      {error && (
-        <p id={errorId} className={FIELD_CLASSES.error}>
-          {error}
-        </p>
-      )}
+      <FieldError id={errorId} message={error} />
     </div>
   );
 }

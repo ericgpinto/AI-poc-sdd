@@ -19,7 +19,7 @@ describe("AthleteFormDialog", () => {
 
   it("given an athlete, then offers no way to change the registration date", () => {
     const { container } = renderEditDialog();
-    expect(container.querySelectorAll("input, select")).toHaveLength(2);
+    expect(container.querySelectorAll("input, select")).toHaveLength(3);
     expect(container.querySelector('input[type="date"]')).toBeNull();
     expect(screen.queryByLabelText(/data/i)).not.toBeInTheDocument();
   });

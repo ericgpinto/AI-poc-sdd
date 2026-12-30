@@ -6,6 +6,7 @@ import {
   button,
   nameField,
   positionField,
+  ratingField,
 } from "@/athletes/test/athleteFormDriver";
 import { activate } from "@/athletes/test/keyboardDriver";
 import { renderAthletesView } from "@/athletes/test/renderAthletesView";
@@ -44,6 +45,16 @@ describe("keyboard-only journey", () => {
       rating: null,
     });
     expect(button("Novo atleta")).toHaveFocus();
+  });
+
+  it("given the position field, when Tab is pressed, then reaches the rating", async () => {
+    const user = openScreen();
+    await screen.findByRole("table");
+    await activate(user, "Novo atleta");
+    await user.tab();
+    expect(positionField()).toHaveFocus();
+    await user.tab();
+    expect(ratingField()).toHaveFocus();
   });
 
   it("given a row, when editing by keyboard, then saves and returns to the action", async () => {

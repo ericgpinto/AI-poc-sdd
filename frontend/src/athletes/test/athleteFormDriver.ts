@@ -13,6 +13,10 @@ export function positionField() {
   return screen.getByRole("combobox", { name: "Posição" });
 }
 
+export function ratingField() {
+  return screen.getByRole("textbox", { name: "Nota (opcional)" });
+}
+
 export async function fillAthleteForm(
   user: UserEvent,
   name: string,
