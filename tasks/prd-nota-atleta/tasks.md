@@ -7,4 +7,4 @@
 - [x] 3.0 Regras e contrato da nota no frontend
 - [x] 4.0 Campo Nota no cadastro e na edição
 - [x] 5.0 Nota na listagem
-- [ ] 6.0 Testes E2E da nota
+- [x] 6.0 Testes E2E da nota

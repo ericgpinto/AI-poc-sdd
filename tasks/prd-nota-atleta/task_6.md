@@ -38,13 +38,13 @@ Desvios: nenhum.
 
 ## Subtarefas
 
-- [ ] 6.1 Aceitar uma nota opcional em `register`, em `support/athletes.ts`, e acrescentar o localizador do campo Nota a `support/screen.ts`.
-- [ ] 6.2 Criar `support/ratingJourney.ts` e `athleteRating.spec.ts`, com o E2E-01.
-- [ ] 6.3 Escrever o E2E-02, reaproveitando `support/keyboard.ts`.
-- [ ] 6.4 Escrever o E2E-03, com a listagem e o formulário nos dois temas.
-- [ ] 6.5 Escrever o E2E-04 e o E2E-05, com a verificação da largura mínima do nome.
-- [ ] 6.6 Criar `support/paletteRating.ts` e incluí-lo em `support/palette.ts`, com o E2E-06.
-- [ ] 6.7 Executar `npm run typecheck && npm test` em `e2e/` e, por fim, `./gradlew check` em `backend/` e `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/`, garantindo que tudo passa.
+- [x] 6.1 Aceitar uma nota opcional em `register`, em `support/athletes.ts`, e acrescentar o localizador do campo Nota a `support/screen.ts`.
+- [x] 6.2 Criar `support/ratingJourney.ts` e `athleteRating.spec.ts`, com o E2E-01.
+- [x] 6.3 Escrever o E2E-02, reaproveitando `support/keyboard.ts`.
+- [x] 6.4 Escrever o E2E-03, com a listagem e o formulário nos dois temas.
+- [x] 6.5 Escrever o E2E-04 e o E2E-05, com a verificação da largura mínima do nome.
+- [x] 6.6 Criar `support/paletteRating.ts` e incluí-lo em `support/palette.ts`, com o E2E-06.
+- [x] 6.7 Executar `npm run typecheck && npm test` em `e2e/` e, por fim, `./gradlew check` em `backend/` e `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/`, garantindo que tudo passa.
 
 ## Detalhes de implementação
 
@@ -80,12 +80,12 @@ Pontos de atenção:
 
 ### Testes E2E
 
-- [ ] E2E-01 — Cadastrar com nota, ver na listagem, alterar e remover
-- [ ] E2E-02 — Cadastrar com nota usando só o teclado
-- [ ] E2E-03 — axe na listagem com e sem nota e no formulário com e sem erro na nota, nos dois temas
-- [ ] E2E-04 — Listagem em 360, 640, 768 e 1280 px, nos dois temas
-- [ ] E2E-05 — Em 360 px, a nota continua associada à coluna
-- [ ] E2E-06 — Cores da nota, de "Sem avaliação", da orientação e de "(opcional)" nos dois temas
+- [x] E2E-01 — Cadastrar com nota, ver na listagem, alterar e remover
+- [x] E2E-02 — Cadastrar com nota usando só o teclado
+- [x] E2E-03 — axe na listagem com e sem nota e no formulário com e sem erro na nota, nos dois temas
+- [x] E2E-04 — Listagem em 360, 640, 768 e 1280 px, nos dois temas
+- [x] E2E-05 — Em 360 px, a nota continua associada à coluna
+- [x] E2E-06 — Cores da nota, de "Sem avaliação", da orientação e de "(opcional)" nos dois temas
 
 ## Arquivos relevantes
 
