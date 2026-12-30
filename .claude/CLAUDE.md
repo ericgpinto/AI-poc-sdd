@@ -118,6 +118,7 @@ Playwright (Chromium). The config starts the backend (`./gradlew bootRun`, which
 - Follow the Spring rules in @.claude/rules/spring.md for all code in `backend/` (constructor injection without `@Autowired`, transactions, error handling, data access).
 - Follow the Spring infrastructure rules in @.claude/rules/spring-infrastructure.md for all code in `backend/` (external integrations, configuration and secrets, observability, Spring tests).
 - Follow the folder structure in @.claude/rules/folder-structure.md (organized by module).
+- Frontend colors come from the semantic tokens in `frontend/src/index.css`, each with a light and a dark value (`bg-surface`, `text-ink-muted`). Do not use palette classes (`bg-white`, `text-slate-600`) in components; a new color needs a new token with both values.
 - Run commands from the correct subfolder; there is nothing to run at the repo root.
 - Before finishing a change, verify it: backend → `./gradlew check`; frontend → `npm run typecheck && npm run lint && npm run test:coverage`; user-facing flows → also `npm test` in `e2e/`.
 - Do not edit generated folders (`backend/build`, `backend/.gradle`, `frontend/dist`, `frontend/node_modules`).
