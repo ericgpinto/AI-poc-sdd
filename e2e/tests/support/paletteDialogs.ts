@@ -1,5 +1,5 @@
 import { RED, SLATE } from "./colors";
-import { API } from "./mockApi";
+import { API, SAMPLE } from "./mockApi";
 import { button } from "./paletteButtons";
 import { DARK_FIELD, FIELD, INVALID_FORM_SWATCHES } from "./paletteForm";
 import type { PaletteScreen } from "./paletteTypes";
@@ -32,7 +32,7 @@ export const DIALOG_SCREENS: PaletteScreen[] = [
     open: async (page) => {
       await API.list(page);
       await openAthletes(page);
-      await screenControls(page).edit("Ana Lima").click();
+      await screenControls(page).edit(SAMPLE.name).click();
       await formControls(page, "Editar atleta").save.click();
     },
     swatches: [
@@ -55,7 +55,7 @@ export const DIALOG_SCREENS: PaletteScreen[] = [
     open: async (page) => {
       await API.list(page);
       await openAthletes(page);
-      await screenControls(page).delete("Ana Lima").click();
+      await screenControls(page).delete(SAMPLE.name).click();
     },
     swatches: [
       {
