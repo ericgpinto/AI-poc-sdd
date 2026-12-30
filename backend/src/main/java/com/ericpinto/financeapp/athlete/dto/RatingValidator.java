@@ -7,8 +7,8 @@ import java.math.BigDecimal;
 import java.util.Objects;
 
 public class RatingValidator implements ConstraintValidator<ValidRating, BigDecimal> {
-    private static final BigDecimal MIN_RATING = BigDecimal.ZERO;
-    private static final BigDecimal MAX_RATING = BigDecimal.TEN;
+    private static final BigDecimal MIN_RATING = new BigDecimal(ValidRating.MIN_RATING);
+    private static final BigDecimal MAX_RATING = new BigDecimal(ValidRating.MAX_RATING);
 
     @Override
     public boolean isValid(final BigDecimal rating, final ConstraintValidatorContext context) {

@@ -22,8 +22,8 @@ public record AthleteRequest(
         @NotNull(message = AthleteRequest.POSITION_REQUIRED_MESSAGE)
         Position position,
         @Schema(types = {"number", "null"}, description = AthleteRequest.RATING_DESCRIPTION,
-                example = AthleteRequest.RATING_EXAMPLE, minimum = AthleteRequest.MIN_RATING,
-                maximum = AthleteRequest.MAX_RATING, multipleOf = AthleteRequest.RATING_STEP)
+                example = AthleteRequest.RATING_EXAMPLE, minimum = ValidRating.MIN_RATING,
+                maximum = ValidRating.MAX_RATING, multipleOf = AthleteRequest.RATING_STEP)
         @ValidRating
         @JsonDeserialize(using = RatingDeserializer.class)
         BigDecimal rating) {
@@ -42,8 +42,6 @@ public record AthleteRequest(
     static final String RATING_DESCRIPTION =
             "Nota de 0 a 10, com no máximo uma casa decimal; ausente ou nula significa sem nota";
     static final String RATING_EXAMPLE = "8.5";
-    static final String MIN_RATING = "0";
-    static final String MAX_RATING = "10";
     static final double RATING_STEP = 0.1;
 
     public AthleteRequest {
