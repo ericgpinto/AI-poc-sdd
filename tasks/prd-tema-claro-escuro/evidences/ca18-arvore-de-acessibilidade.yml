@@ -1,0 +1,15 @@
+# tema claro
+- banner:
+  - text: SDD Finance
+  - navigation "Principal":
+    - link "Atletas":
+      - /url: /atletas
+  - button "Ativar tema escuro"
+
+# depois de acionar (tema escuro)
+- banner:
+  - text: SDD Finance
+  - navigation "Principal":
+    - link "Atletas":
+      - /url: /atletas
+  - button "Ativar tema claro"

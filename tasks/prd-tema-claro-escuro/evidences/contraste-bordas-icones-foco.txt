@@ -1,0 +1,28 @@
+== tema light
+icone do botao de tema: 10.36
+borda do botao de tema: 1.49
+figura do avatar x fundo do avatar: 4.76
+foco em menu: 5.36
+foco em botao de tema: 5.36
+foco em Novo atleta: 5.13
+foco em Editar: 5.36
+foco em Excluir: 5.36
+borda do campo Nome: 4.76
+borda do campo Posicao: 4.76
+foco no campo Nome: 5.36
+borda de campo invalido: 6.42
+color-scheme: {"html":"light","select":"light","options":"light","optionColor":"oklch(0.208 0.042 265.755)"}
+== tema dark
+icone do botao de tema: 14.46
+borda do botao de tema: 2.35
+figura do avatar x fundo do avatar: 6.78
+foco em menu: 9.20
+foco em botao de tema: 9.20
+foco em Novo atleta: 10.40
+foco em Editar: 9.20
+foco em Excluir: 9.20
+borda do campo Nome: 6.78
+borda do campo Posicao: 6.78
+foco no campo Nome: 9.20
+borda de campo invalido: 6.17
+color-scheme: {"html":"dark","select":"dark","options":"dark","optionColor":"oklch(0.968 0.007 247.896)"}

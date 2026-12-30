@@ -1,0 +1,4 @@
+Build de produção; CSS atrasado 1,5 s e JavaScript 3 s; todos os quadros pintados (CDP screencast).
+sistema-escuro: 5 quadros, luminancia media por quadro (0-255) = 0, 11, 13, 18, 30
+escolha-escura-sistema-claro: 5 quadros, luminancia media por quadro (0-255) = 30, 11, 13, 18, 30
+controle-tema-claro: 5 quadros, luminancia media por quadro (0-255) = 0, 255, 249, 247, 246

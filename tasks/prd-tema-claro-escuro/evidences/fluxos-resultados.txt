@@ -1,0 +1,12 @@
+CA-01: claro -> dark -> light
+CA-02: sistema dark -> dark
+CA-02: sistema light -> light
+CA-04: sistema claro -> escuro: dark, sem recarregar=true
+CA-05: após recarga e mudança do sistema: light
+CA-06: após navegar e recarregar: dark
+CA-08: aba 1=dark, aba 2=light
+CA-08: após alternar na aba 2: aba 1=dark, aba 2=light
+CA-07: nova aba após fechar a escura: light
+CA-16: linhas=10
+CA-21: light: rolagem horizontal=0px, botão={"x":300,"y":12,"width":44,"height":44}
+CA-21: dark: rolagem horizontal=0px, botão={"x":300,"y":12,"width":44,"height":44}

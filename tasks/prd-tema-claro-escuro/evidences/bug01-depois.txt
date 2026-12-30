@@ -1,0 +1,3 @@
+voltar esperado=dark {"theme":"dark","label":"Ativar tema claro","stored":"dark","fromCache":true}
+avancar esperado=light {"theme":"light","label":"Ativar tema escuro","stored":"light","fromCache":true}
+sistema esperado=dark {"theme":"dark","label":"Ativar tema claro","stored":null,"fromCache":true}

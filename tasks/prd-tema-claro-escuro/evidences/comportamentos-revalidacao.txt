@@ -1,0 +1,16 @@
+CA-03 {"theme":"light","label":"Ativar tema escuro","stored":null,"bg":"rgb(255, 255, 255)","focus":"BODY"}
+CA-05 escolheu claro {"theme":"light","label":"Ativar tema escuro","stored":"light","bg":"rgb(255, 255, 255)","focus":"Ativar tema escuro"}
+CA-05 reload {"theme":"light","label":"Ativar tema escuro","stored":"light","bg":"rgb(255, 255, 255)","focus":"BODY"}
+CA-05 sistema muda {"theme":"light","label":"Ativar tema escuro","stored":"light","bg":"rgb(255, 255, 255)","focus":"BODY"}
+CA-06 raiz redireciona {"url":"http://localhost:5123/atletas","theme":"light","label":"Ativar tema escuro","stored":"light","bg":"rgb(255, 255, 255)","focus":"BODY"}
+CA-14 {"theme":"dark","label":"Ativar tema claro","stored":"dark","bg":"oklch(0.208 0.042 265.755)","focus":"Ativar tema claro","page":"Página 2 de 3","same":true,"newRequests":0,"scroll":[200,200]}
+CA-14 clique {"theme":"light","label":"Ativar tema escuro","stored":"light","bg":"rgb(255, 255, 255)","focus":"Ativar tema escuro","newRequests":0}
+CA-15 {"theme":"dark","label":"Ativar tema claro","stored":null,"bg":"oklch(0.208 0.042 265.755)","focus":"INPUT","open":true,"value":"Ana Lima","focused":true,"caret":3,"newRequests":0}
+CA-15 erros preservados {"theme":"light","error":true,"value":"Ana Lima"}
+RF18 mensagem visivel {"theme":"dark","visible":true}
+CA-18 ["- banner:\n  - text: SDD Finance\n  - navigation \"Principal\":\n    - link \"Atletas\":\n      - /url: /atletas\n  - button \"Ativar tema escuro\"","- banner:\n  - text: SDD Finance\n  - navigation \"Principal\":\n    - link \"Atletas\":\n      - /url: /atletas\n  - button \"Ativar tema claro\""]
+CA-19 ordem light ["Atletas [solid 2px]","Ativar tema escuro [solid 2px]","Novo atleta [solid 2px]","Editar Yasmin Duarte [solid 2px]"]
+CA-19 ordem dark ["Atletas [solid 2px]","Ativar tema claro [solid 2px]","Novo atleta [solid 2px]","Editar Yasmin Duarte [solid 2px]"]
+rota desconhecida {"theme":"dark","text":""}
+CA-10 bloqueado light {"initial":{"theme":"light","label":"Ativar tema escuro","stored":"BLOCKED:SecurityError","bg":"rgb(255, 255, 255)","focus":"BODY"},"toggled":{"theme":"dark","label":"Ativar tema claro","stored":"BLOCKED:SecurityError","bg":"oklch(0.208 0.042 265.755)","focus":"Ativar tema claro"},"back":{"theme":"light","label":"Ativar tema escuro","stored":"BLOCKED:SecurityError","bg":"rgb(255, 255, 255)","focus":"Ativar tema escuro"},"reload":{"theme":"light","label":"Ativar tema escuro","stored":"BLOCKED:SecurityError","bg":"rgb(255, 255, 255)","focus":"BODY"},"alerts":[""],"errors":[]}
+CA-10 bloqueado dark {"initial":{"theme":"dark","label":"Ativar tema claro","stored":"BLOCKED:SecurityError","bg":"oklch(0.208 0.042 265.755)","focus":"BODY"},"toggled":{"theme":"light","label":"Ativar tema escuro","stored":"BLOCKED:SecurityError","bg":"rgb(255, 255, 255)","focus":"Ativar tema escuro"},"back":{"theme":"dark","label":"Ativar tema claro","stored":"BLOCKED:SecurityError","bg":"oklch(0.208 0.042 265.755)","focus":"Ativar tema claro"},"reload":{"theme":"dark","label":"Ativar tema claro","stored":"BLOCKED:SecurityError","bg":"oklch(0.208 0.042 265.755)","focus":"BODY"},"alerts":[""],"errors":[]}

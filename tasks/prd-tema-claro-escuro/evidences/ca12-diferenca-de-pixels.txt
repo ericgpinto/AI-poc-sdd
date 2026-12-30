@@ -1,0 +1,26 @@
+alteracao-1280                     header=(1009, 12, 1136, 56) body_bbox=None body_px=0
+alteracao-360                      header=(217, 12, 344, 56) body_bbox=None body_px=0
+cadastro-com-erros-1280            header=(1009, 12, 1136, 56) body_bbox=None body_px=0
+cadastro-com-erros-360             header=(217, 12, 344, 56) body_bbox=None body_px=0
+carregando-1280                    header=(1009, 12, 1136, 56) body_bbox=None body_px=0
+carregando-360                     header=(217, 12, 344, 56) body_bbox=None body_px=0
+carregando-tela-1280               header=(1009, 12, 1136, 56) body_bbox=None body_px=0
+carregando-tela-360                header=(217, 12, 344, 56) body_bbox=None body_px=0
+erro-ao-carregar-1280              header=(1009, 12, 1136, 56) body_bbox=None body_px=0
+erro-ao-carregar-360               header=(217, 12, 344, 56) body_bbox=None body_px=0
+erro-no-dialogo-1280               header=(1009, 12, 1136, 56) body_bbox=None body_px=0
+erro-no-dialogo-360                header=(217, 12, 344, 56) body_bbox=None body_px=0
+exclusao-1280                      header=(1009, 12, 1136, 56) body_bbox=None body_px=0
+exclusao-360                       header=(217, 12, 344, 56) body_bbox=None body_px=0
+falha-de-tela-1280                 header=(1009, 12, 1136, 56) body_bbox=None body_px=0
+falha-de-tela-360                  header=(217, 12, 344, 56) body_bbox=None body_px=0
+lista-1280                         header=(1009, 12, 1136, 56) body_bbox=None body_px=0
+lista-360                          header=(217, 12, 344, 56) body_bbox=None body_px=0
+lista-pagina-2-1280                header=None body_bbox=None body_px=0
+lista-pagina-2-360                 header=None body_bbox=None body_px=0
+mensagem-de-erro-1280              header=(1009, 12, 1136, 56) body_bbox=None body_px=0
+mensagem-de-erro-360               header=(217, 12, 344, 56) body_bbox=None body_px=0
+mensagem-de-sucesso-1280           header=(1009, 12, 1136, 56) body_bbox=None body_px=0
+mensagem-de-sucesso-360            header=(217, 12, 344, 56) body_bbox=None body_px=0
+vazio-1280                         header=(1009, 12, 1136, 56) body_bbox=None body_px=0
+vazio-360                          header=(217, 12, 344, 56) body_bbox=None body_px=0
