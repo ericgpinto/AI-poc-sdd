@@ -13,6 +13,8 @@ import java.lang.annotation.Target;
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ValidRating {
+    String MIN_RATING = "0";
+    String MAX_RATING = "10";
     String NOT_NUMERIC_MESSAGE = "Informe a nota em números, por exemplo 7,5.";
     String RANGE_MESSAGE = "Informe uma nota de 0,0 a 10,0.";
     String DECIMAL_PLACES_MESSAGE = "Informe a nota com no máximo uma casa decimal, por exemplo 7,5.";
