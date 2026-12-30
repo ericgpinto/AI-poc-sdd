@@ -1,0 +1,6 @@
+light cadastro: ordem=Nome [solid 2px] > Posição [solid 2px] > Cancelar [solid 2px] > Salvar [solid 2px]; Esc fecha e devolve o foco=true
+light alteracao: ordem=Nome [solid 2px] > Posição [solid 2px] > Cancelar [solid 2px] > Salvar [solid 2px]; Esc fecha e devolve o foco=true
+light exclusao: ordem=Cancelar [solid 2px] > Excluir atleta [solid 2px]; Esc fecha e devolve o foco=true
+dark cadastro: ordem=Nome [solid 2px] > Posição [solid 2px] > Cancelar [solid 2px] > Salvar [solid 2px]; Esc fecha e devolve o foco=true
+dark alteracao: ordem=Nome [solid 2px] > Posição [solid 2px] > Cancelar [solid 2px] > Salvar [solid 2px]; Esc fecha e devolve o foco=true
+dark exclusao: ordem=Cancelar [solid 2px] > Excluir atleta [solid 2px]; Esc fecha e devolve o foco=true
