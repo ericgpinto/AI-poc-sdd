@@ -11,6 +11,7 @@ export const SAMPLE = {
   id: "5b0c6f7e-2a4d-4d0e-9f38-1c2a7d9e4b11",
   name: "Ana Lima",
   position: "GOALKEEPER",
+  rating: null,
   registeredOn: "2026-03-15",
 };
 

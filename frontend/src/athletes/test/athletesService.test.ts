@@ -2,7 +2,11 @@ import { athletesService } from "@/athletes/services/athletesService";
 import { ANA, athletePage } from "@/athletes/test/athleteFixtures";
 import { fetchMock, respondWith, stubFetch } from "@/shared/test/fetchStub";
 
-const INPUT = { name: "Ana Lima", position: "GOALKEEPER" } as const;
+const INPUT = {
+  name: "Ana Lima",
+  position: "GOALKEEPER",
+  rating: null,
+} as const;
 
 function lastRequest() {
   const [url, init] = fetchMock.mock.lastCall ?? [];

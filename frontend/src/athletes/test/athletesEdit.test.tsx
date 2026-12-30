@@ -41,6 +41,7 @@ describe("athlete edition", () => {
     expect(update).toHaveBeenCalledWith("athlete-10", {
       name: "Carlos A. Souza",
       position: "FORWARD",
+      rating: null,
     });
     expect(
       await screen.findByText("Atleta atualizado com sucesso."),

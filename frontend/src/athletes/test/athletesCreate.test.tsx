@@ -37,6 +37,7 @@ describe("athlete registration", () => {
     expect(create).toHaveBeenCalledWith({
       name: "Ana Lima",
       position: "GOALKEEPER",
+      rating: null,
     });
     expect(await screen.findByText("Página 1 de 3")).toBeVisible();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

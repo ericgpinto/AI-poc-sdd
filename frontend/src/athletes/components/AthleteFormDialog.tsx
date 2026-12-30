@@ -1,15 +1,13 @@
 import { AthleteForm } from "@/athletes/components/AthleteForm";
 import { ModalDialog } from "@/athletes/components/ModalDialog";
 import { useAthleteForm } from "@/athletes/hooks/useAthleteForm";
+import { toFormValues } from "@/athletes/lib/athleteFormValues";
 import { ATHLETE_MESSAGES } from "@/athletes/lib/athleteMessages";
 import type {
   Athlete,
-  AthleteFormValues,
   AthleteInput,
   SaveResult,
 } from "@/athletes/types/athlete";
-
-const BLANK_VALUES: AthleteFormValues = { name: "", position: "" };
 
 interface AthleteFormDialogProps {
   athlete?: Athlete;
@@ -19,9 +17,7 @@ interface AthleteFormDialogProps {
 
 export function AthleteFormDialog(props: AthleteFormDialogProps) {
   const { athlete, onSubmit, onClose } = props;
-  const initial = athlete
-    ? { name: athlete.name, position: athlete.position }
-    : BLANK_VALUES;
+  const initial = toFormValues(athlete);
   const form = useAthleteForm({ initial, onSubmit });
   const title = athlete
     ? ATHLETE_MESSAGES.editTitle

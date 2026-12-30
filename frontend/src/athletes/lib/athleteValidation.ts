@@ -1,4 +1,5 @@
 import { ATHLETE_MESSAGES } from "@/athletes/lib/athleteMessages";
+import { parseRating } from "@/athletes/lib/athleteRating";
 import type {
   AthleteFieldErrors,
   AthleteFormValues,
@@ -24,10 +25,14 @@ export function validateAthleteInput(
 ): AthleteValidation {
   const name = values.name.trim();
   const { position } = values;
+  const parsed = parseRating(values.rating);
   const errors: AthleteFieldErrors = {
     name: nameError(name),
     position: position ? undefined : ATHLETE_MESSAGES.positionRequired,
+    rating: parsed.isValid ? undefined : parsed.error,
   };
-  if (errors.name || !position) return { isValid: false, errors };
-  return { isValid: true, input: { name, position } };
+  if (errors.name || !position || !parsed.isValid) {
+    return { isValid: false, errors };
+  }
+  return { isValid: true, input: { name, position, rating: parsed.rating } };
 }
