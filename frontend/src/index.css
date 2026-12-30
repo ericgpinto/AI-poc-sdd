@@ -9,6 +9,7 @@
   --color-ink: var(--color-slate-900);
   --color-ink-soft: var(--color-slate-700);
   --color-ink-muted: var(--color-slate-600);
+  --color-ink-subtle: var(--color-slate-500);
   --color-line: var(--color-slate-200);
   --color-line-control: var(--color-slate-300);
   --color-line-field: var(--color-slate-500);
@@ -44,6 +45,7 @@
   --color-ink: var(--color-slate-100);
   --color-ink-soft: var(--color-slate-200);
   --color-ink-muted: var(--color-slate-300);
+  --color-ink-subtle: var(--color-slate-400);
   --color-line: var(--color-slate-800);
   --color-line-control: var(--color-slate-600);
   --color-line-field: var(--color-slate-400);

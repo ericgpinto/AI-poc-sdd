@@ -13,10 +13,10 @@ export function AthletesTable({ athletes, actions }: AthletesTableProps) {
     <table
       role="table"
       aria-label={ATHLETE_MESSAGES.title}
-      className="w-full overflow-hidden rounded-xl bg-surface text-left text-sm shadow-sm ring-1 ring-surface-edge max-sm:block"
+      className="w-full overflow-hidden rounded-xl bg-surface text-left text-sm shadow-sm ring-1 ring-surface-edge max-md:block"
     >
       <AthletesTableHead />
-      <tbody role="rowgroup" className="max-sm:block">
+      <tbody role="rowgroup" className="max-md:block">
         {athletes.map((athlete) => (
           <AthleteRow key={athlete.id} athlete={athlete} actions={actions} />
         ))}
