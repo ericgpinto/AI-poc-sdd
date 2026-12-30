@@ -5,12 +5,20 @@ import {
   blockStorage,
   currentTheme,
   resetThemeState,
+  STORAGE_KEY,
 } from "@/theme/test/themeState";
 
 function renderTheme() {
   const { result } = renderHook(() => useTheme());
   const toggle = () => act(() => result.current.toggleTheme());
   return { result, toggle };
+}
+
+function restoreFromHistory() {
+  const event = new PageTransitionEvent("pageshow", { persisted: true });
+  act(() => {
+    window.dispatchEvent(event);
+  });
 }
 
 beforeEach(resetThemeState);
@@ -54,5 +62,23 @@ describe("useTheme", () => {
     expect(result.current.theme).toBe("dark");
     toggle();
     expect(result.current.theme).toBe("light");
+  });
+
+  it("given a choice made in a later page, when restored from history, then applies it", () => {
+    stubSystemTheme("light");
+    const { result } = renderTheme();
+    sessionStorage.setItem(STORAGE_KEY, "dark");
+    restoreFromHistory();
+    expect(result.current.theme).toBe("dark");
+    expect(currentTheme()).toBe("dark");
+  });
+
+  it("given a blocked storage, when restored from history, then keeps the choice", () => {
+    stubSystemTheme("light");
+    blockStorage();
+    const { result, toggle } = renderTheme();
+    toggle();
+    restoreFromHistory();
+    expect(result.current.theme).toBe("dark");
   });
 });

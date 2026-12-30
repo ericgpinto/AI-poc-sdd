@@ -22,3 +22,15 @@ export function saveThemeChoice(theme: Theme): void {
     return;
   }
 }
+
+export function subscribeToRestoredChoice(
+  onRestore: (choice: Theme) => void,
+): () => void {
+  const handlePageShow = (event: PageTransitionEvent) => {
+    if (!event.persisted) return;
+    const choice = readThemeChoice();
+    if (choice) onRestore(choice);
+  };
+  window.addEventListener("pageshow", handlePageShow);
+  return () => window.removeEventListener("pageshow", handlePageShow);
+}
