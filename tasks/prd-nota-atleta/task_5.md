@@ -45,12 +45,12 @@ Desvios: nenhum.
 
 ## Subtarefas
 
-- [ ] 5.1 Criar o token `--color-ink-subtle` em `src/index.css`, com valor claro e escuro.
-- [ ] 5.2 Acrescentar o texto "Sem avaliação" e o nome da coluna a `athleteMessages.ts` e criar `AthleteRatingCell`, com o TU-23.
-- [ ] 5.3 Acrescentar a coluna a `AthletesTableHead` e a célula a `AthleteRow`, com o TU-24.
-- [ ] 5.4 Trocar `sm:` e `max-sm:` por `md:` e `max-md:` em `AthleteRow`, `AthleteRowActions`, `AthletesTable` e `AthletesTableHead`.
-- [ ] 5.5 Conferir a listagem no navegador em 360, 640, 767, 768 e 1280 px, nos dois temas, com nota "10,0", sem nota e com nome de 100 caracteres.
-- [ ] 5.6 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm test` em `e2e/`, garantindo que tudo passa e que a cobertura é de no mínimo 80%.
+- [x] 5.1 Criar o token `--color-ink-subtle` em `src/index.css`, com valor claro e escuro.
+- [x] 5.2 Acrescentar o texto "Sem avaliação" e o nome da coluna a `athleteMessages.ts` e criar `AthleteRatingCell`, com o TU-23.
+- [x] 5.3 Acrescentar a coluna a `AthletesTableHead` e a célula a `AthleteRow`, com o TU-24.
+- [x] 5.4 Trocar `sm:` e `max-sm:` por `md:` e `max-md:` em `AthleteRow`, `AthleteRowActions`, `AthletesTable` e `AthletesTableHead`.
+- [x] 5.5 Conferir a listagem no navegador em 360, 640, 767, 768 e 1280 px, nos dois temas, com nota "10,0", sem nota e com nome de 100 caracteres.
+- [x] 5.6 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm test` em `e2e/`, garantindo que tudo passa e que a cobertura é de no mínimo 80%.
 
 ## Detalhes de implementação
 
@@ -89,8 +89,8 @@ Pontos de atenção:
 
 ### Testes de unidade
 
-- [ ] TU-23 — `AthleteRatingCell` exibe a nota ou a ausência
-- [ ] TU-24 — A tabela exibe "Nota" entre "Posição" e "Data de cadastro"
+- [x] TU-23 — `AthleteRatingCell` exibe a nota ou a ausência
+- [x] TU-24 — A tabela exibe "Nota" entre "Posição" e "Data de cadastro"
 
 As larguras, as cores e a associação da nota à coluna em telas estreitas (CA-20 e CA-21) são verificadas pelos testes E2E-04, E2E-05 e E2E-06, na tarefa 6.0.
 
