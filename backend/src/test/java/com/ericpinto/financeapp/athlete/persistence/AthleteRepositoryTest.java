@@ -71,8 +71,7 @@ class AthleteRepositoryTest {
     private static List<AthleteEntity> athletesWithTiedInstants() {
         return IntStream.range(0, TOTAL_ATHLETES)
                 .mapToObj(index -> AthleteEntity.register(
-                        "Athlete %d".formatted(index),
-                        Position.MIDFIELDER,
+                        new AthleteProfile("Athlete %d".formatted(index), Position.MIDFIELDER, null),
                         FIRST_REGISTRATION.plusSeconds(index / TIED_GROUP_SIZE)))
                 .toList();
     }

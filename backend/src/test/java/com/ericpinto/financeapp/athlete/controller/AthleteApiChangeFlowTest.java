@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.ericpinto.financeapp.TestcontainersConfiguration;
 import com.ericpinto.financeapp.athlete.enums.Position;
 import com.ericpinto.financeapp.athlete.persistence.AthleteEntity;
+import com.ericpinto.financeapp.athlete.persistence.AthleteProfile;
 import com.ericpinto.financeapp.athlete.persistence.AthleteRepository;
 import java.time.Instant;
 import java.util.List;
@@ -69,7 +70,8 @@ class AthleteApiChangeFlowTest {
     private List<AthleteEntity> registerAthletes(final int total) {
         return repository.saveAllAndFlush(IntStream.range(0, total)
                 .mapToObj(index -> AthleteEntity.register(
-                        "Athlete %d".formatted(index), Position.PIVOT, FIRST_REGISTRATION.plusSeconds(index)))
+                        new AthleteProfile("Athlete %d".formatted(index), Position.PIVOT, null),
+                        FIRST_REGISTRATION.plusSeconds(index)))
                 .toList());
     }
 }

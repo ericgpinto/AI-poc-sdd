@@ -8,6 +8,7 @@ import static org.mockito.Mockito.when;
 import com.ericpinto.financeapp.athlete.dto.AthleteRequest;
 import com.ericpinto.financeapp.athlete.enums.Position;
 import com.ericpinto.financeapp.athlete.persistence.AthleteEntity;
+import com.ericpinto.financeapp.athlete.persistence.AthleteProfile;
 import com.ericpinto.financeapp.athlete.persistence.AthleteRepository;
 import java.time.Clock;
 import java.time.Instant;
@@ -32,7 +33,8 @@ class AthleteServiceLoggingTest {
     void givenWriteOperations_whenLogged_thenTheAthleteNameNeverAppears(final CapturedOutput output) {
         final AthleteService service =
                 new AthleteService(repository, new AthleteMapper(), Clock.fixed(Instant.EPOCH, ZoneOffset.UTC));
-        final AthleteEntity athlete = AthleteEntity.register("Ana Lima", Position.PIVOT, Instant.EPOCH);
+        final AthleteProfile profile = new AthleteProfile("Ana Lima", Position.PIVOT, null);
+        final AthleteEntity athlete = AthleteEntity.register(profile, Instant.EPOCH);
         when(repository.save(any(AthleteEntity.class))).then(returnsFirstArg());
         when(repository.findById(ID)).thenReturn(Optional.of(athlete));
         service.create(new AthleteRequest("Ana Lima", Position.PIVOT));

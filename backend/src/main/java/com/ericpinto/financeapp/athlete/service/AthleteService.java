@@ -44,8 +44,7 @@ public class AthleteService {
     @Transactional
     public AthleteResponse create(final AthleteRequest request) {
         final Instant now = Instant.now(clock);
-        final AthleteEntity saved =
-                repository.save(AthleteEntity.register(request.name(), request.position(), now));
+        final AthleteEntity saved = repository.save(AthleteEntity.register(mapper.toProfile(request), now));
         log.atInfo()
                 .addKeyValue(ID_KEY, saved.getId())
                 .addKeyValue(POSITION_KEY, saved.getPosition())
@@ -56,7 +55,7 @@ public class AthleteService {
     @Transactional
     public AthleteResponse update(final UUID id, final AthleteRequest request) {
         final AthleteEntity athlete = findExisting(id, AthleteOperation.UPDATE);
-        athlete.update(request.name(), request.position());
+        athlete.update(mapper.toProfile(request));
         log.atInfo()
                 .addKeyValue(ID_KEY, id)
                 .addKeyValue(POSITION_KEY, athlete.getPosition())
