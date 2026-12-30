@@ -2,6 +2,7 @@ import { expect, type Page } from "@playwright/test";
 import { DIALOG_SCREENS } from "./paletteDialogs";
 import { LIST_SCREEN } from "./paletteList";
 import { MESSAGE_SCREENS } from "./paletteMessages";
+import { RATING_SCREENS } from "./paletteRating";
 import { ROUTE_SCREENS } from "./paletteRoute";
 import { leaveCurrentPage } from "./paletteShell";
 import { STATE_SCREENS } from "./paletteStates";
@@ -15,6 +16,7 @@ export const PALETTE = [
   ...STATE_SCREENS,
   ...ROUTE_SCREENS,
   ...MESSAGE_SCREENS,
+  ...RATING_SCREENS,
 ];
 
 async function interact(page: Page, swatch: Swatch) {

@@ -14,7 +14,7 @@ const DEFAULT_POSITION = "MIDFIELDER";
 const REGISTRATION_ZONE = "America/Sao_Paulo";
 
 export interface AthleteSeeder {
-  register: (name: string) => Promise<void>;
+  register: (name: string, rating?: number) => Promise<void>;
 }
 
 export function uniqueName(title: string) {
@@ -53,8 +53,8 @@ export const test = base.extend<{ athletes: AthleteSeeder }>({
         if (isRegistration(response)) created.push(readId(response));
       });
       await use({
-        register: async (name) => {
-          const data = { name, position: DEFAULT_POSITION };
+        register: async (name, rating) => {
+          const data = { name, position: DEFAULT_POSITION, rating };
           const response = await request.post(ATHLETES_API, { data });
           expect(response.status()).toBe(CREATED_STATUS);
           created.push(readId(response));
