@@ -23,6 +23,8 @@ const LIST = {
   totalPages: 2,
 };
 const EMPTY = { ...LIST, content: [], totalElements: 0, totalPages: 0 };
+const UNRATED = { ...SAMPLE, id: "0c9d3b52-77a1-4b7e-8a55-6f2f1e0b9d34" };
+const RATED = { ...LIST, content: [{ ...SAMPLE, rating: 8.5 }, UNRATED] };
 
 type Handler = (route: Route) => Promise<void> | void;
 
@@ -38,6 +40,8 @@ const listed: Handler = (route) => route.fulfill({ json: LIST });
 
 export const API = {
   list: (page: Page) => serve(page, listed, fail),
+  rated: (page: Page) =>
+    serve(page, (route) => route.fulfill({ json: RATED }), fail),
   empty: (page: Page) =>
     serve(page, (route) => route.fulfill({ json: EMPTY }), fail),
   pending: (page: Page) => serve(page, () => {}, fail),

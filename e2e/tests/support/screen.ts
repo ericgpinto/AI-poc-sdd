@@ -45,6 +45,7 @@ export function formControls(page: Page, title: string) {
     dialog,
     name: dialog.getByRole("textbox", { name: "Nome" }),
     position: dialog.getByRole("combobox", { name: "Posição" }),
+    rating: dialog.getByRole("textbox", { name: "Nota (opcional)" }),
     save: dialog.getByRole("button", { name: "Salvar" }),
   };
 }
