@@ -5,6 +5,9 @@ const OUT_OF_RANGE = "Informe uma nota de 0,0 a 10,0.";
 const TOO_PRECISE =
   "Informe a nota com no máximo uma casa decimal, por exemplo 7,5.";
 
+const TOTAL_RATINGS = 101;
+const TENTHS_PER_POINT = 10;
+
 describe("parseRating", () => {
   it.each([
     ["4,8", 4.8],
@@ -75,8 +78,11 @@ describe("formatRating", () => {
     expect(formatRating(rating)).toBe(text);
   });
 
-  it("given each of the 101 ratings, then reads back the same number", () => {
-    const ratings = Array.from({ length: 101 }, (_, tenths) => tenths / 10);
+  it("given every rating from 0,0 to 10,0, then reads back the same number", () => {
+    const ratings = Array.from(
+      { length: TOTAL_RATINGS },
+      (_, tenths) => tenths / TENTHS_PER_POINT,
+    );
     const readBack = ratings.map((rating) => parseRating(formatRating(rating)));
     expect(readBack).toEqual(
       ratings.map((rating) => ({ isValid: true, rating })),
