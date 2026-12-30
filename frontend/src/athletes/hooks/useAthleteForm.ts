@@ -11,14 +11,21 @@ interface UseAthleteFormOptions {
   onSubmit: SubmitAthlete;
 }
 
-export function useAthleteForm({ initial, onSubmit }: UseAthleteFormOptions) {
+function useFormValues(initial: AthleteFormValues) {
   const [values, setValues] = useState(initial);
-  const { errors, submitError, isSubmitting, showErrors, submit } =
-    useFormSubmission(onSubmit);
   const setName = (name: string) =>
     setValues((current) => ({ ...current, name }));
   const setPosition = (position: Position | "") =>
     setValues((current) => ({ ...current, position }));
+  const setRating = (rating: string) =>
+    setValues((current) => ({ ...current, rating }));
+  return { values, setName, setPosition, setRating };
+}
+
+export function useAthleteForm({ initial, onSubmit }: UseAthleteFormOptions) {
+  const { values, setName, setPosition, setRating } = useFormValues(initial);
+  const { errors, submitError, isSubmitting, showErrors, submit } =
+    useFormSubmission(onSubmit);
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -33,6 +40,7 @@ export function useAthleteForm({ initial, onSubmit }: UseAthleteFormOptions) {
     isSubmitting,
     setName,
     setPosition,
+    setRating,
     handleSubmit,
   };
 }

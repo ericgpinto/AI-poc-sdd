@@ -1,6 +1,7 @@
 import { AthleteFormActions } from "@/athletes/components/AthleteFormActions";
 import { AthleteNameField } from "@/athletes/components/AthleteNameField";
 import { AthletePositionField } from "@/athletes/components/AthletePositionField";
+import { AthleteRatingField } from "@/athletes/components/AthleteRatingField";
 import { DialogError } from "@/athletes/components/DialogError";
 import type { AthleteFormState } from "@/athletes/hooks/useAthleteForm";
 
@@ -21,6 +22,11 @@ export function AthleteForm({ form, onCancel }: AthleteFormProps) {
         value={form.values.position}
         error={form.errors.position}
         onChange={form.setPosition}
+      />
+      <AthleteRatingField
+        value={form.values.rating}
+        error={form.errors.rating}
+        onChange={form.setRating}
       />
       <DialogError message={form.submitError} />
       <AthleteFormActions
