@@ -30,9 +30,10 @@ class AthleteListPerformanceTest {
     private static final int P95_INDEX = SAMPLES * 95 / 100 - 1;
     private static final Duration LIMIT = Duration.ofSeconds(1);
     private static final String SEED = """
-            INSERT INTO athlete (id, name, position, created_at)
+            INSERT INTO athlete (id, name, position, created_at, rating)
             SELECT gen_random_uuid(), 'Athlete ' || number, 'PIVOT',
-                   TIMESTAMPTZ '2026-01-15 12:00:00Z' + number * INTERVAL '1 second'
+                   TIMESTAMPTZ '2026-01-15 12:00:00Z' + number * INTERVAL '1 second',
+                   CASE WHEN number % 2 = 0 THEN (number % 101) / 10.0 END
             FROM generate_series(1, ?) AS number
             """;
 

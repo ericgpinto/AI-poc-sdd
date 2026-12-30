@@ -62,7 +62,7 @@ class AthleteRequestTest {
 
     @Test
     void givenMissingPosition_whenValidated_thenReportsOneViolationOnPosition() {
-        assertThat(validator.validate(new AthleteRequest("Ana Lima", null)))
+        assertThat(validator.validate(new AthleteRequest("Ana Lima", null, null)))
                 .extracting(violation -> violation.getPropertyPath().toString(), violation -> violation.getMessage())
                 .containsExactly(tuple("position", "Escolha a posição do atleta."));
     }
@@ -80,6 +80,6 @@ class AthleteRequestTest {
     }
 
     private static AthleteRequest requestNamed(final String name) {
-        return new AthleteRequest(name, Position.GOALKEEPER);
+        return new AthleteRequest(name, Position.GOALKEEPER, null);
     }
 }

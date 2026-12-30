@@ -35,9 +35,9 @@ class AthleteControllerCreateTest {
 
     @Test
     void givenValidBody_whenCreated_thenReturnsTheAthleteWith201() {
-        final AthleteRequest request = new AthleteRequest("Ana Lima", Position.GOALKEEPER);
+        final AthleteRequest request = new AthleteRequest("Ana Lima", Position.GOALKEEPER, null);
         final AthleteResponse response = new AthleteResponse(
-                ID, "Ana Lima", Position.GOALKEEPER, LocalDate.parse("2026-03-15"));
+                ID, "Ana Lima", Position.GOALKEEPER, null, LocalDate.parse("2026-03-15"));
         when(service.create(request)).thenReturn(response);
         assertThat(mvc.post().uri(PATH).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"name\": \"  Ana Lima  \", \"position\": \"GOALKEEPER\"}"))
@@ -45,7 +45,7 @@ class AthleteControllerCreateTest {
                 .bodyJson()
                 .isStrictlyEqualTo("""
                         {"id": "5b0c6f7e-2a4d-4d0e-9f38-1c2a7d9e4b11", "name": "Ana Lima",
-                         "position": "GOALKEEPER", "registeredOn": "2026-03-15"}
+                         "position": "GOALKEEPER", "rating": null, "registeredOn": "2026-03-15"}
                         """);
     }
 

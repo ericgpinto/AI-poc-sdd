@@ -27,7 +27,7 @@ class AthleteControllerListTest {
     private static final UUID ID = UUID.fromString("5b0c6f7e-2a4d-4d0e-9f38-1c2a7d9e4b11");
     private static final String EXPECTED_PAGE = """
             {"content": [{"id": "5b0c6f7e-2a4d-4d0e-9f38-1c2a7d9e4b11", "name": "Ana Lima",
-                          "position": "GOALKEEPER", "registeredOn": "2026-03-15"}],
+                          "position": "GOALKEEPER", "rating": null, "registeredOn": "2026-03-15"}],
              "page": 0, "size": 10, "totalElements": 1, "totalPages": 1}
             """;
 
@@ -43,7 +43,7 @@ class AthleteControllerListTest {
     @Test
     void givenAthletes_whenListed_thenReturnsThePageContract() {
         final AthleteResponse athlete =
-                new AthleteResponse(ID, "Ana Lima", Position.GOALKEEPER, LocalDate.parse("2026-03-15"));
+                new AthleteResponse(ID, "Ana Lima", Position.GOALKEEPER, null, LocalDate.parse("2026-03-15"));
         when(service.list(0)).thenReturn(new AthletePageResponse(List.of(athlete), 0, 10, 1, 1));
         assertThat(mvc.get().uri(PATH))
                 .hasStatusOk()

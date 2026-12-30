@@ -7,6 +7,7 @@ import com.ericpinto.financeapp.athlete.dto.AthleteResponse;
 import com.ericpinto.financeapp.athlete.enums.Position;
 import com.ericpinto.financeapp.athlete.persistence.AthleteEntity;
 import com.ericpinto.financeapp.athlete.persistence.AthleteProfile;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -14,6 +15,8 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -35,9 +38,18 @@ class AthleteMapperTest {
         final AthleteEntity athlete = athleteCreatedAt(Instant.parse("2026-03-15T12:00:00Z"));
         final PageImpl<AthleteEntity> page = new PageImpl<>(List.of(athlete), PageRequest.of(1, 10), 23);
         final AthleteResponse expected =
-                new AthleteResponse(ID, "Ana Lima", Position.GOALKEEPER, LocalDate.parse("2026-03-15"));
+                new AthleteResponse(ID, "Ana Lima", Position.GOALKEEPER, null, LocalDate.parse("2026-03-15"));
         assertThat(mapper.toPageResponse(page))
                 .isEqualTo(new AthletePageResponse(List.of(expected), 1, 10, 23, 3));
+    }
+
+    @ParameterizedTest
+    @NullSource
+    @ValueSource(strings = "0.0")
+    void givenZeroOrAbsentRating_whenMapped_thenTheyStayDifferent(final BigDecimal rating) {
+        final AthleteProfile profile = new AthleteProfile("Ana Lima", Position.GOALKEEPER, rating);
+        final AthleteEntity athlete = AthleteEntity.register(profile, Instant.EPOCH);
+        assertThat(mapper.toResponse(athlete).rating()).isEqualTo(rating);
     }
 
     private static AthleteEntity athleteCreatedAt(final Instant createdAt) {
