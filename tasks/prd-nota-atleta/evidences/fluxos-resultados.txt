@@ -1,0 +1,24 @@
+Verificação dos critérios no navegador (Chromium), contra o backend real do QA
+
+PASSOU CA-01 cadastrar com 8,5
+PASSOU CA-02 nota vazia ou só espaços
+PASSOU CA-03 ponto e vírgula
+PASSOU CA-04 inteiros 7 e 10
+PASSOU CA-05 limites 0, 0,0, 0,1, 9,9, 10,0
+PASSOU CA-06 0,0 x sem nota
+PASSOU CA-07 fora da faixa | "-1", "10,1", "11" no cadastro e na edição, sem requisição de escrita
+PASSOU CA-08 não numérico | "abc", "8,", ",5", "1.000,5", "1e1" no cadastro e na edição, sem requisição de escrita
+PASSOU CA-09 casas decimais | "4,85", "7,50" no cadastro e na edição, sem requisição de escrita
+PASSOU CA-10 10,05 só faixa
+PASSOU CA-11 nome vazio e nota 11
+PASSOU CA-12 6,0 para 7,5 na página 2
+PASSOU CA-13 limpar a nota
+PASSOU CA-14 alterar só a posição
+PASSOU CA-15 recusa do servidor aparece no campo (RF14)
+PASSOU CA-17 ordem e paginação
+PASSOU CA-18 somente teclado
+PASSOU CA-19 anúncio do campo
+PASSOU CA-20 nota associada à coluna
+PASSOU CA-21 larguras e temas | 320 px medido e capturado como informação extra, fora do critério
+PASSOU CA-22 axe nos dois temas
+PASSOU CONTRASTE contraste medido das cores da nota

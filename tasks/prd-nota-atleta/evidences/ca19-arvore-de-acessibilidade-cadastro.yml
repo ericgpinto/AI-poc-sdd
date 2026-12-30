@@ -1,0 +1,19 @@
+- dialog "Novo atleta":
+  - heading "Novo atleta" [level=2]
+  - text: Nome
+  - textbox "Nome" [required]: Alguem
+  - text: Posição
+  - combobox "Posição" [required]:
+    - option "Selecione a posição"
+    - option "Goleiro"
+    - option "Zagueiro"
+    - option "Ala"
+    - option "Meia" [selected]
+    - option "Atacante"
+    - option "Pivô"
+  - text: Nota (opcional)
+  - paragraph: De 0,0 a 10,0, com uma casa decimal.
+  - textbox "Nota (opcional)" [invalid]: abc
+  - paragraph: Informe a nota em números, por exemplo 7,5.
+  - button "Cancelar"
+  - button "Salvar"

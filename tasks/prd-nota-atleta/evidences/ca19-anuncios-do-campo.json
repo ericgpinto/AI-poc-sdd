@@ -1,0 +1,36 @@
+[
+  {
+    "mode": "cadastro",
+    "semErro": {
+      "role": "textbox",
+      "name": "Nota (opcional)",
+      "description": "De 0,0 a 10,0, com uma casa decimal.",
+      "invalid": "false",
+      "focused": true
+    },
+    "comErro": {
+      "role": "textbox",
+      "name": "Nota (opcional)",
+      "description": "De 0,0 a 10,0, com uma casa decimal. Informe a nota em números, por exemplo 7,5.",
+      "invalid": "true",
+      "focused": true
+    }
+  },
+  {
+    "mode": "edicao",
+    "semErro": {
+      "role": "textbox",
+      "name": "Nota (opcional)",
+      "description": "De 0,0 a 10,0, com uma casa decimal.",
+      "invalid": "false",
+      "focused": true
+    },
+    "comErro": {
+      "role": "textbox",
+      "name": "Nota (opcional)",
+      "description": "De 0,0 a 10,0, com uma casa decimal. Informe a nota em números, por exemplo 7,5.",
+      "invalid": "true",
+      "focused": true
+    }
+  }
+]

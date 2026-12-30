@@ -1,0 +1,86 @@
+RECUSAS (POST e PUT)
+ok  POST rating="8.5"                      400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  PUT  rating="8.5"                      400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  POST rating="8,5"                      400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  PUT  rating="8,5"                      400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  POST rating="abc"                      400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  PUT  rating="abc"                      400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  POST rating=""                         400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  PUT  rating=""                         400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  POST rating=" "                        400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  PUT  rating=" "                        400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  POST rating=true                       400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  PUT  rating=true                       400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  POST rating=false                      400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  PUT  rating=false                      400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  POST rating={}                         400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  PUT  rating={}                         400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  POST rating=[]                         400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  PUT  rating=[]                         400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  POST rating=[8.5]                      400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  PUT  rating=[8.5]                      400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  POST rating={"v":1}                    400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  PUT  rating={"v":1}                    400 [{"field": "rating", "message": "Informe a nota em números, por exemplo 7,5."}]
+ok  POST rating=-1                         400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  PUT  rating=-1                         400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  POST rating=-0.1                       400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  PUT  rating=-0.1                       400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  POST rating=-0.05                      400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  PUT  rating=-0.05                      400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  POST rating=10.1                       400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  PUT  rating=10.1                       400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  POST rating=10.05                      400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  PUT  rating=10.05                      400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  POST rating=11                         400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  PUT  rating=11                         400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  POST rating=100                        400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  PUT  rating=100                        400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  POST rating=1e999999999                400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  PUT  rating=1e999999999                400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  POST rating=-1e999999999               400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  PUT  rating=-1e999999999               400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  POST rating=1e2                        400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  PUT  rating=1e2                        400 [{"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]
+ok  POST rating=4.85                       400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  PUT  rating=4.85                       400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  POST rating=7.50                       400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  PUT  rating=7.50                       400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  POST rating=10.00                      400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  PUT  rating=10.00                      400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  POST rating=0.00                       400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  PUT  rating=0.00                       400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  POST rating=9.999999999999999999999    400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  PUT  rating=9.999999999999999999999    400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  POST rating=1e-999999999               400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  PUT  rating=1e-999999999               400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  POST rating=0e-5                       400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+ok  PUT  rating=0e-5                       400 [{"field": "rating", "message": "Informe a nota com no máximo uma casa decimal, por exemplo 7,5."}]
+
+DOIS CAMPOS
+400 {"detail": "Corrija os campos indicados e tente novamente.", "instance": "/api/athletes", "status": 400, "title": "Dados inválidos", "type": "about:blank", "errors": [{"field": "name", "message": "Informe um nome com 2 a 100 caracteres."}, {"field": "rating", "message": "Informe uma nota de 0,0 a 10,0."}]}
+
+NÃO É JSON
+NaN 400 Requisição malformada None
+Infinity 400 Requisição malformada None
+07 400 Requisição malformada None
++5 400 Requisição malformada None
+8,5 400 Requisição malformada None
+
+MUITOS DIGITOS
+400 Requisição malformada None
+
+ACEITOS
+ok  rating=null       200 resposta=None banco=null
+ok  rating=0          200 resposta=0.0 banco=0.0
+ok  rating=0.0        200 resposta=0.0 banco=0.0
+ok  rating=-0         200 resposta=0.0 banco=0.0
+ok  rating=-0.0       200 resposta=0.0 banco=0.0
+ok  rating=0.1        200 resposta=0.1 banco=0.1
+ok  rating=7          200 resposta=7.0 banco=7.0
+ok  rating=9.9        200 resposta=9.9 banco=9.9
+ok  rating=10         200 resposta=10.0 banco=10.0
+ok  rating=10.0       200 resposta=10.0 banco=10.0
+ok  rating=1e1        200 resposta=10.0 banco=10.0
+ok  rating=(ausente)  200 resposta=None banco=null
+
+FALHAS: 0

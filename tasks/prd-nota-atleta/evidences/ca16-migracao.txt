@@ -1,0 +1,13 @@
+CA-16: atletas cadastrados na versão anterior (fd18728, esquema V2) e lidos na atual (2988ad6, esquema V3)
+
+Migrações aplicadas:
+1|create event publication|t
+2|create athlete|t
+3|add athlete rating|t
+
+Linhas no banco (id, nome, posição, created_at) antes x depois:
+idênticas (12 linhas)
+
+Atletas com rating não nulo após a migração: 0
+API página 0: nome, posição, data, ordem e paginação iguais: True; todos com rating null: True
+API página 1: nome, posição, data, ordem e paginação iguais: True; todos com rating null: True

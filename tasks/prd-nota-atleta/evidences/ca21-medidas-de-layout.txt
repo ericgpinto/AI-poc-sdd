@@ -1,0 +1,12 @@
+{"theme":"light","width":320,"pageOverflow":0,"tableOverflow":0,"clipped":0,"nameWidths":[204,204],"missingLines":[1,1],"ratings":["Nota 0,0","Sem avaliação","Nota 10,0","Sem avaliação","Nota 10,0"],"minFont":14}
+{"theme":"light","width":360,"pageOverflow":0,"tableOverflow":0,"clipped":0,"nameWidths":[244,244],"missingLines":[1,1],"ratings":["Nota 0,0","Sem avaliação","Nota 10,0","Sem avaliação","Nota 10,0"],"minFont":14}
+{"theme":"light","width":640,"pageOverflow":0,"tableOverflow":0,"clipped":0,"nameWidths":[524,524],"missingLines":[1,1],"ratings":["Nota 0,0","Sem avaliação","Nota 10,0","Sem avaliação","Nota 10,0"],"minFont":14}
+{"theme":"light","width":767,"pageOverflow":0,"tableOverflow":0,"clipped":0,"nameWidths":[651,651],"missingLines":[1,1],"ratings":["Nota 0,0","Sem avaliação","Nota 10,0","Sem avaliação","Nota 10,0"],"minFont":14}
+{"theme":"light","width":768,"pageOverflow":0,"tableOverflow":0,"clipped":0,"nameWidths":[116,116],"missingLines":[1,1],"ratings":["0,0","Sem avaliação","10,0","Sem avaliação","10,0"],"minFont":14}
+{"theme":"light","width":1280,"pageOverflow":0,"tableOverflow":0,"clipped":0,"nameWidths":[372,372],"missingLines":[1,1],"ratings":["0,0","Sem avaliação","10,0","Sem avaliação","10,0"],"minFont":14}
+{"theme":"dark","width":320,"pageOverflow":0,"tableOverflow":0,"clipped":0,"nameWidths":[204,204],"missingLines":[1,1],"ratings":["Nota 0,0","Sem avaliação","Nota 10,0","Sem avaliação","Nota 10,0"],"minFont":14}
+{"theme":"dark","width":360,"pageOverflow":0,"tableOverflow":0,"clipped":0,"nameWidths":[244,244],"missingLines":[1,1],"ratings":["Nota 0,0","Sem avaliação","Nota 10,0","Sem avaliação","Nota 10,0"],"minFont":14}
+{"theme":"dark","width":640,"pageOverflow":0,"tableOverflow":0,"clipped":0,"nameWidths":[524,524],"missingLines":[1,1],"ratings":["Nota 0,0","Sem avaliação","Nota 10,0","Sem avaliação","Nota 10,0"],"minFont":14}
+{"theme":"dark","width":767,"pageOverflow":0,"tableOverflow":0,"clipped":0,"nameWidths":[651,651],"missingLines":[1,1],"ratings":["Nota 0,0","Sem avaliação","Nota 10,0","Sem avaliação","Nota 10,0"],"minFont":14}
+{"theme":"dark","width":768,"pageOverflow":0,"tableOverflow":0,"clipped":0,"nameWidths":[116,116],"missingLines":[1,1],"ratings":["0,0","Sem avaliação","10,0","Sem avaliação","10,0"],"minFont":14}
+{"theme":"dark","width":1280,"pageOverflow":0,"tableOverflow":0,"clipped":0,"nameWidths":[372,372],"missingLines":[1,1],"ratings":["0,0","Sem avaliação","10,0","Sem avaliação","10,0"],"minFont":14}
