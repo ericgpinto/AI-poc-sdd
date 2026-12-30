@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 import { edge, EMERALD, SLATE, WHITE } from "./colors";
-import { API } from "./mockApi";
+import { API, SAMPLE } from "./mockApi";
 import { button } from "./paletteButtons";
 import { SHELL_SWATCHES } from "./paletteShell";
 import type { PaletteScreen, Swatch } from "./paletteTypes";
@@ -43,7 +43,7 @@ const TABLE_SWATCHES: Swatch[] = [
   },
   {
     name: "athlete name",
-    target: (page) => page.getByText("Ana Lima", { exact: true }),
+    target: (page) => page.getByText(SAMPLE.name, { exact: true }),
     light: { color: SLATE[900] },
     dark: { color: SLATE[100] },
   },
@@ -88,8 +88,8 @@ export const LIST_SCREEN: PaletteScreen = {
     },
     ...TABLE_SWATCHES,
     ...button("primary", "new athlete", (p) => screenControls(p).newAthlete),
-    ...button("secondary", "edit", (p) => screenControls(p).edit("Ana Lima")),
-    ...button("danger", "delete", (p) => screenControls(p).delete("Ana Lima")),
+    ...button("secondary", "edit", (p) => screenControls(p).edit(SAMPLE.name)),
+    ...button("danger", "delete", (p) => screenControls(p).delete(SAMPLE.name)),
     ...SHELL_SWATCHES,
   ],
 };

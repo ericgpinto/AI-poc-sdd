@@ -1,5 +1,5 @@
 import { EMERALD, RED } from "./colors";
-import { API } from "./mockApi";
+import { API, SAMPLE } from "./mockApi";
 import type { PaletteScreen } from "./paletteTypes";
 import {
   deletionControls,
@@ -40,7 +40,7 @@ export const MESSAGE_SCREENS: PaletteScreen[] = [
       await openAthletes(page);
       await screenControls(page).newAthlete.click();
       const form = formControls(page, "Novo atleta");
-      await form.name.fill("Ana Lima");
+      await form.name.fill(SAMPLE.name);
       await form.position.selectOption({ label: "Goleiro" });
       await form.save.click();
     },
@@ -58,7 +58,7 @@ export const MESSAGE_SCREENS: PaletteScreen[] = [
     open: async (page) => {
       await API.missing(page);
       await openAthletes(page);
-      await screenControls(page).delete("Ana Lima").click();
+      await screenControls(page).delete(SAMPLE.name).click();
       await deletionControls(page).confirm.click();
     },
     swatches: [
