@@ -50,15 +50,15 @@ Desvios: nenhum.
 
 ## Subtarefas
 
-- [ ] 4.1 Criar `FieldError` e usá-lo em `AthleteNameField` e `AthletePositionField`, sem mudar o comportamento.
-- [ ] 4.2 Acrescentar os textos do campo a `athleteMessages.ts` e a classe `hint` a `fieldClasses.ts`.
-- [ ] 4.3 Criar `OptionalFieldLabel` e `AthleteRatingField`, com o TU-22.
-- [ ] 4.4 Acrescentar `setRating` a `useAthleteForm` e exibir o campo em `AthleteForm`, depois de Posição.
-- [ ] 4.5 Acrescentar o localizador do campo a `athleteFormDriver.ts` e atualizar a contagem de campos em `athleteFormDialog.test.tsx`, de dois para três.
-- [ ] 4.6 Escrever os testes de cadastro TI-13 a TI-17.
-- [ ] 4.7 Escrever os testes de edição TI-18 e TI-19 e confirmar que o TI-20 continua passando com o campo na tela.
-- [ ] 4.8 Escrever o TI-21.
-- [ ] 4.9 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm test` em `e2e/`, garantindo que tudo passa e que a cobertura é de no mínimo 80%.
+- [x] 4.1 Criar `FieldError` e usá-lo em `AthleteNameField` e `AthletePositionField`, sem mudar o comportamento.
+- [x] 4.2 Acrescentar os textos do campo a `athleteMessages.ts` e a classe `hint` a `fieldClasses.ts`.
+- [x] 4.3 Criar `OptionalFieldLabel` e `AthleteRatingField`, com o TU-22.
+- [x] 4.4 Acrescentar `setRating` a `useAthleteForm` e exibir o campo em `AthleteForm`, depois de Posição.
+- [x] 4.5 Acrescentar o localizador do campo a `athleteFormDriver.ts` e atualizar a contagem de campos em `athleteFormDialog.test.tsx`, de dois para três.
+- [x] 4.6 Escrever os testes de cadastro TI-13 a TI-17.
+- [x] 4.7 Escrever os testes de edição TI-18 e TI-19 e confirmar que o TI-20 continua passando com o campo na tela.
+- [x] 4.8 Escrever o TI-21.
+- [x] 4.9 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm test` em `e2e/`, garantindo que tudo passa e que a cobertura é de no mínimo 80%.
 
 ## Detalhes de implementação
 
@@ -103,19 +103,19 @@ Pontos de atenção:
 
 ### Testes de unidade
 
-- [ ] TU-22 — `AthleteRatingField` expõe rótulo, opcionalidade, orientação e erro
+- [x] TU-22 — `AthleteRatingField` expõe rótulo, opcionalidade, orientação e erro
 
 ### Testes de integração
 
-- [ ] TI-13 — Cadastrar com "8,5" e com "4.8" envia números
-- [ ] TI-14 — Cadastrar com a nota vazia ou só com espaços envia `null`
-- [ ] TI-15 — Nota inválida não é enviada e mantém o texto digitado
-- [ ] TI-16 — Nome vazio e nota "11" mostram os dois erros e podem ser corrigidos
-- [ ] TI-17 — Nota recusada pelo servidor aparece no campo Nota
-- [ ] TI-18 — Editar mostra "6,0" e salva "7,5" na mesma página
-- [ ] TI-19 — Limpar a nota na edição a remove
-- [ ] TI-20 — Alterar só a posição mantém a nota (criado na tarefa 3.0; aqui, com o campo na tela)
-- [ ] TI-21 — A tecla Tab leva de Posição para Nota
+- [x] TI-13 — Cadastrar com "8,5" e com "4.8" envia números
+- [x] TI-14 — Cadastrar com a nota vazia ou só com espaços envia `null`
+- [x] TI-15 — Nota inválida não é enviada e mantém o texto digitado
+- [x] TI-16 — Nome vazio e nota "11" mostram os dois erros e podem ser corrigidos
+- [x] TI-17 — Nota recusada pelo servidor aparece no campo Nota
+- [x] TI-18 — Editar mostra "6,0" e salva "7,5" na mesma página
+- [x] TI-19 — Limpar a nota na edição a remove
+- [x] TI-20 — Alterar só a posição mantém a nota (criado na tarefa 3.0; aqui, com o campo na tela)
+- [x] TI-21 — A tecla Tab leva de Posição para Nota
 
 ## Arquivos relevantes
 
