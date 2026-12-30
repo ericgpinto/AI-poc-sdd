@@ -1,0 +1,19 @@
+Privacidade: busca no log completo do backend do QA (fluxos, recusas e carga)
+linhas no log: 681
+ocorrências de [Ana Lima]: 0
+ocorrências de [Existente]: 0
+ocorrências de [Recusado]: 0
+ocorrências de [Exploratorio]: 0
+ocorrências de [Invalida]: 0
+ocorrências de [Base API]: 0
+ocorrências de [Perf ]: 0
+ocorrências de ["rating":]: 0
+ocorrências de [rating=[0-9]]: 0
+ocorrências de [ 4\.85]: 0
+ocorrências de [7\.50]: 0
+linhas com 'rating':
+eventos de cadastro (amostra):
+2026-12-30T11:37:25.315-03:00  INFO [63122bcb-328e-4abd-8298-8904d15c619e] athleteId="46ac8385-23a0-48bd-beca-b84372d00957" position="MIDFIELDER" 276753 --- [backend] [nio-3031-exec-7] c.e.f.athlete.service.AthleteService     : Athlete registered
+2026-12-30T11:37:25.463-03:00  INFO [70f6677e-972b-451f-adc8-42b8b65d15a6] athleteId="46ac8385-23a0-48bd-beca-b84372d00957" position="MIDFIELDER" 276753 --- [backend] [nio-3031-exec-9] c.e.f.athlete.service.AthleteService     : Athlete updated
+2026-12-30T11:37:25.589-03:00  INFO [df3fa333-145e-4e8c-8162-5a140b42f4aa] athleteId="46ac8385-23a0-48bd-beca-b84372d00957" position="MIDFIELDER" 276753 --- [backend] [nio-3031-exec-1] c.e.f.athlete.service.AthleteService     : Athlete updated
+ERROR/Exception no log: 0

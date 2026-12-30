@@ -1,0 +1,17 @@
+"07" -> salva como 7.0
+"-0" -> salva como 0.0
+"-0,0" -> salva como 0.0
+"  7,5  " -> salva como 7.5
+"7,5 " -> salva como 7.5
+"0007,5" -> salva como 7.5
+"７" -> recusada: Informe a nota em números, por exemplo 7,5.; largura excedente do diálogo 0 px
+"+5" -> recusada: Informe a nota em números, por exemplo 7,5.; largura excedente do diálogo 0 px
+"5 ,0" -> recusada: Informe a nota em números, por exemplo 7,5.; largura excedente do diálogo 0 px
+"1,0,0" -> recusada: Informe a nota em números, por exemplo 7,5.; largura excedente do diálogo 0 px
+"10,00000000000000000001" -> recusada: Informe a nota com no máximo uma casa decimal, por exemplo 7,5.; largura excedente do diálogo 0 px
+"-1,55" -> recusada: Informe uma nota de 0,0 a 10,0.; largura excedente do diálogo 0 px
+"9999999999… (5000 caracteres)" -> recusada: Informe uma nota de 0,0 a 10,0.; largura excedente do diálogo 0 px
+Enter duas vezes no campo Nota com resposta lenta -> 1 POST, 1 atleta
+Cancelar descarta o texto digitado; a edição reabre com 6,0
+Falha 503 mantém 9,5 no campo; nova tentativa salva
+Atleta removido por fora durante a edição -> mensagem de não encontrado

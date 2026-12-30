@@ -1,0 +1,12 @@
+[light] Nome | outline solid 2px oklch(0.508 0.118 165.612)
+[light] Tab -> Posição | outline solid 2px oklch(0.508 0.118 165.612)
+[light] Tab -> Nota (opcional) | outline solid 2px oklch(0.508 0.118 165.612)
+[light] Tab -> Cancelar | outline solid 2px oklch(0.508 0.118 165.612)
+[light] Tab -> Salvar | outline solid 2px oklch(0.508 0.118 165.612)
+[light] Enter salva, Esc fecha, foco volta para "Novo atleta"
+[dark] Nome | outline solid 2px oklch(0.765 0.177 163.223)
+[dark] Tab -> Posição | outline solid 2px oklch(0.765 0.177 163.223)
+[dark] Tab -> Nota (opcional) | outline solid 2px oklch(0.765 0.177 163.223)
+[dark] Tab -> Cancelar | outline solid 2px oklch(0.765 0.177 163.223)
+[dark] Tab -> Salvar | outline solid 2px oklch(0.765 0.177 163.223)
+[dark] Enter salva, Esc fecha, foco volta para "Novo atleta"

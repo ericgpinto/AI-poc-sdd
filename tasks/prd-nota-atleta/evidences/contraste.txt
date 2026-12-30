@@ -1,0 +1,2 @@
+{"theme":"light","nota":7.58,"semAvaliacao":4.76,"orientacao":7.58,"opcional":7.58,"mensagemDeErro":8.36}
+{"theme":"dark","nota":12,"semAvaliacao":6.78,"orientacao":12,"opcional":12,"mensagemDeErro":9.29}

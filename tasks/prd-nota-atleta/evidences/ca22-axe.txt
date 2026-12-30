@@ -1,0 +1,20 @@
+light | listagem vazia | nenhuma violação
+light | listagem com e sem nota | nenhuma violação
+light | cadastro sem erro | nenhuma violação
+light | cadastro com erro não numérico | nenhuma violação
+light | cadastro com erro faixa | nenhuma violação
+light | cadastro com erro casas | nenhuma violação
+light | edição sem erro | nenhuma violação
+light | edição com erro | nenhuma violação
+light | erro ao carregar 360 | nenhuma violação
+light | erro ao carregar 1280 | nenhuma violação
+dark | listagem vazia | nenhuma violação
+dark | listagem com e sem nota | nenhuma violação
+dark | cadastro sem erro | nenhuma violação
+dark | cadastro com erro não numérico | nenhuma violação
+dark | cadastro com erro faixa | nenhuma violação
+dark | cadastro com erro casas | nenhuma violação
+dark | edição sem erro | nenhuma violação
+dark | edição com erro | nenhuma violação
+dark | erro ao carregar 360 | nenhuma violação
+dark | erro ao carregar 1280 | nenhuma violação

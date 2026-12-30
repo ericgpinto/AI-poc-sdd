@@ -1,0 +1,25 @@
+- table "Atletas":
+  - rowgroup:
+    - row "Nome Posição Nota Data de cadastro Ações":
+      - columnheader "Nome"
+      - columnheader "Posição"
+      - columnheader "Nota"
+      - columnheader "Data de cadastro"
+      - columnheader "Ações"
+  - rowgroup:
+    - row "Sem Nota Meia Sem avaliação 30/12/2026 Editar Sem Nota Excluir Sem Nota":
+      - cell "Sem Nota"
+      - cell "Meia"
+      - cell "Sem avaliação"
+      - cell "30/12/2026"
+      - cell "Editar Sem Nota Excluir Sem Nota":
+        - button "Editar Sem Nota": Editar
+        - button "Excluir Sem Nota": Excluir
+    - row "Com Nota Meia 8,5 30/12/2026 Editar Com Nota Excluir Com Nota":
+      - cell "Com Nota"
+      - cell "Meia"
+      - cell "8,5"
+      - cell "30/12/2026"
+      - cell "Editar Com Nota Excluir Com Nota":
+        - button "Editar Com Nota": Editar
+        - button "Excluir Com Nota": Excluir
