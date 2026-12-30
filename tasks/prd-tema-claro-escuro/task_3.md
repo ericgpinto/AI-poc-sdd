@@ -41,14 +41,14 @@ Desvios: nenhum. A TechSpec justifica a proporção de E2E maior que a usual: o 
 
 ## Subtarefas
 
-- [ ] 3.1 Completar `support/theme.ts` com os auxiliares do botão, da troca de tema e da preferência do sistema.
-- [ ] 3.2 Escrever em `theme.spec.ts` os testes E2E-01 a E2E-03: jornada principal, sistema e abas.
-- [ ] 3.3 Escrever em `theme.spec.ts` os testes E2E-08, E2E-09 e E2E-11: tempo de troca, teclado e diálogo aberto.
-- [ ] 3.4 Escrever em `themeAppearance.spec.ts` o E2E-05, nos sete estados e nos dois temas.
-- [ ] 3.5 Escrever em `themeAppearance.spec.ts` os testes E2E-10 e E2E-12: 360 px e alto contraste.
-- [ ] 3.6 Corrigir os defeitos que os testes revelarem.
-- [ ] 3.7 Registrar em "Conventions for Claude", no `.claude/CLAUDE.md`, que as cores do frontend vêm dos tokens de `src/index.css`, com valores claro e escuro, e que classes de paleta não são usadas nos componentes.
-- [ ] 3.8 Executar a validação final: `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm run typecheck && npm test` em `e2e/`, garantindo que tudo passa.
+- [x] 3.1 Completar `support/theme.ts` com os auxiliares do botão, da troca de tema e da preferência do sistema.
+- [x] 3.2 Escrever em `theme.spec.ts` os testes E2E-01 a E2E-03: jornada principal, sistema e abas.
+- [x] 3.3 Escrever em `theme.spec.ts` os testes E2E-08, E2E-09 e E2E-11: tempo de troca, teclado e diálogo aberto.
+- [x] 3.4 Escrever em `themeAppearance.spec.ts` o E2E-05, nos sete estados e nos dois temas.
+- [x] 3.5 Escrever em `themeAppearance.spec.ts` os testes E2E-10 e E2E-12: 360 px e alto contraste.
+- [x] 3.6 Corrigir os defeitos que os testes revelarem.
+- [x] 3.7 Registrar em "Conventions for Claude", no `.claude/CLAUDE.md`, que as cores do frontend vêm dos tokens de `src/index.css`, com valores claro e escuro, e que classes de paleta não são usadas nos componentes.
+- [x] 3.8 Executar a validação final: `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm run typecheck && npm test` em `e2e/`, garantindo que tudo passa.
 
 ## Detalhes de implementação
 
@@ -85,15 +85,15 @@ Pontos de atenção:
 
 ### Testes E2E
 
-- [ ] E2E-01 — Jornada principal: trocar, navegar e recarregar
-- [ ] E2E-02 — Tema do sistema é seguido com a aplicação aberta
-- [ ] E2E-03 — Escolha vale só para a aba
-- [ ] E2E-05 — Acessibilidade em cada tema
-- [ ] E2E-08 — Interface inteira muda em até 100 ms
-- [ ] E2E-09 — Botão usado só com o teclado
-- [ ] E2E-10 — Cabeçalho em 360 px
-- [ ] E2E-11 — Botão inacessível com diálogo aberto
-- [ ] E2E-12 — Botão identificável em alto contraste
+- [x] E2E-01 — Jornada principal: trocar, navegar e recarregar
+- [x] E2E-02 — Tema do sistema é seguido com a aplicação aberta
+- [x] E2E-03 — Escolha vale só para a aba
+- [x] E2E-05 — Acessibilidade em cada tema
+- [x] E2E-08 — Interface inteira muda em até 100 ms
+- [x] E2E-09 — Botão usado só com o teclado
+- [x] E2E-10 — Cabeçalho em 360 px
+- [x] E2E-11 — Botão inacessível com diálogo aberto
+- [x] E2E-12 — Botão identificável em alto contraste
 
 ## Arquivos relevantes
 
