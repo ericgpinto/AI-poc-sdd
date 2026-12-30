@@ -46,15 +46,15 @@ Desvios: apenas o da skill `react`, descrito acima.
 
 ## Subtarefas
 
-- [ ] 2.1 Criar `types/theme.ts`, `lib/themeChoice.ts` e `lib/systemTheme.ts`, com o auxiliar `test/systemThemeStub.ts` e os testes TU-01 a TU-05.
-- [ ] 2.2 Criar `lib/applyTheme.ts`, com o TU-06.
-- [ ] 2.3 Criar `hooks/useTheme.ts`, com os testes TU-07 a TU-10.
-- [ ] 2.4 Acrescentar ao `index.html` a `<meta name="color-scheme">` e o script inicial, nessa ordem, antes do `<title>`, com os testes TI-01 e TI-02.
-- [ ] 2.5 Acrescentar a variante `icon` a `BUTTON_CLASSES`, passando o `px-4` da base para as variantes com texto.
-- [ ] 2.6 Criar `lib/themeMessages.ts`, `MoonIcon`, `SunIcon` e `ThemeToggle`, com os testes TU-11 e TU-12.
-- [ ] 2.7 Colocar o `ThemeToggle` no `AppLayout`, à direita da navegação, com os testes TI-03 a TI-06.
-- [ ] 2.8 Criar `e2e/tests/support/theme.ts` e o E2E-04 em `e2e/tests/theme.spec.ts`.
-- [ ] 2.9 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm run typecheck && npm test` em `e2e/`, garantindo que tudo passa e que a cobertura é de no mínimo 80%.
+- [x] 2.1 Criar `types/theme.ts`, `lib/themeChoice.ts` e `lib/systemTheme.ts`, com o auxiliar `test/systemThemeStub.ts` e os testes TU-01 a TU-05.
+- [x] 2.2 Criar `lib/applyTheme.ts`, com o TU-06.
+- [x] 2.3 Criar `hooks/useTheme.ts`, com os testes TU-07 a TU-10.
+- [x] 2.4 Acrescentar ao `index.html` a `<meta name="color-scheme">` e o script inicial, nessa ordem, antes do `<title>`, com os testes TI-01 e TI-02.
+- [x] 2.5 Acrescentar a variante `icon` a `BUTTON_CLASSES`, passando o `px-4` da base para as variantes com texto.
+- [x] 2.6 Criar `lib/themeMessages.ts`, `MoonIcon`, `SunIcon` e `ThemeToggle`, com os testes TU-11 e TU-12.
+- [x] 2.7 Colocar o `ThemeToggle` no `AppLayout`, à direita da navegação, com os testes TI-03 a TI-06.
+- [x] 2.8 Criar `e2e/tests/support/theme.ts` e o E2E-04 em `e2e/tests/theme.spec.ts`.
+- [x] 2.9 Executar `npm run typecheck && npm run lint && npm run test:coverage` em `frontend/` e `npm run typecheck && npm test` em `e2e/`, garantindo que tudo passa e que a cobertura é de no mínimo 80%.
 
 ## Detalhes de implementação
 
@@ -96,31 +96,31 @@ Pontos de atenção:
 
 ### Testes de unidade
 
-- [ ] TU-01 — Escolha salva é lida de volta
-- [ ] TU-02 — Valor desconhecido é ignorado
-- [ ] TU-03 — Armazenamento bloqueado não gera erro
-- [ ] TU-04 — Tema do sistema é traduzido
-- [ ] TU-05 — Mudança do sistema é avisada até o cancelamento
-- [ ] TU-06 — Tema é aplicado sem transições
-- [ ] TU-07 — Sem escolha, o hook segue o sistema
-- [ ] TU-08 — A escolha prevalece sobre o sistema
-- [ ] TU-09 — O hook alterna nos dois sentidos
-- [ ] TU-10 — O hook alterna com o armazenamento bloqueado
-- [ ] TU-11 — Nome do botão acompanha o tema
-- [ ] TU-12 — Teclado aciona o botão
+- [x] TU-01 — Escolha salva é lida de volta
+- [x] TU-02 — Valor desconhecido é ignorado
+- [x] TU-03 — Armazenamento bloqueado não gera erro
+- [x] TU-04 — Tema do sistema é traduzido
+- [x] TU-05 — Mudança do sistema é avisada até o cancelamento
+- [x] TU-06 — Tema é aplicado sem transições
+- [x] TU-07 — Sem escolha, o hook segue o sistema
+- [x] TU-08 — A escolha prevalece sobre o sistema
+- [x] TU-09 — O hook alterna nos dois sentidos
+- [x] TU-10 — O hook alterna com o armazenamento bloqueado
+- [x] TU-11 — Nome do botão acompanha o tema
+- [x] TU-12 — Teclado aciona o botão
 
 ### Testes de integração
 
-- [ ] TI-01 — Script inicial e `useTheme` escolhem o mesmo tema
-- [ ] TI-02 — Script inicial tolera armazenamento bloqueado
-- [ ] TI-03 — Botão disponível quando a listagem falha
-- [ ] TI-04 — Botão disponível durante o carregamento e a falha da tela
-- [ ] TI-05 — Trocar o tema preserva a página da listagem
-- [ ] TI-06 — Mudança do sistema preserva o formulário
+- [x] TI-01 — Script inicial e `useTheme` escolhem o mesmo tema
+- [x] TI-02 — Script inicial tolera armazenamento bloqueado
+- [x] TI-03 — Botão disponível quando a listagem falha
+- [x] TI-04 — Botão disponível durante o carregamento e a falha da tela
+- [x] TI-05 — Trocar o tema preserva a página da listagem
+- [x] TI-06 — Mudança do sistema preserva o formulário
 
 ### Testes E2E
 
-- [ ] E2E-04 — Página ainda vazia já nasce no tema certo
+- [x] E2E-04 — Página ainda vazia já nasce no tema certo
 
 ## Arquivos relevantes
 
